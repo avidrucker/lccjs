@@ -1293,11 +1293,18 @@ class Assembler {
       this.error(msg, null, 'INVALID_OPERATION');
       return;
     }
+    const errorsBefore = this.errors.length;
     const machineWord = desc.encoder(operands);
-    if (machineWord !== null) {
-      this.writeMachineWord(machineWord);
-      this.locCtr += 1;
+    if (machineWord === null && this.errors.length === errorsBefore) {
+      // An encoder bailed out without saying why. No core encoder does this;
+      // fail loudly rather than drop the instruction.
+      this.error('No machine word produced (internal assembler error)');
     }
+    // Always emit the one word pass 1 reserved (a placeholder after a reported
+    // error), so pass-2 addresses never drift from pass-1 label values when a
+    // caller collects errors instead of aborting.
+    this.writeMachineWord(machineWord === null ? 0 : machineWord);
+    this.locCtr += 1;
   }
 
   writeMachineWord(word) {
