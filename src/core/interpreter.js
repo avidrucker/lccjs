@@ -769,7 +769,10 @@ class Interpreter {
   // @todo #252:45m/DEV decomplect: lift traceMode source-emit + the post-execute register/flag diff printer (diffRegisters) out of this execution core into an observer that step() calls (step returns a delta). Blocked by #251. See #246 H1b
   step() {
     // Fetch instruction
-    this.ir = this.mem[this.pc++];
+    // The pc is 16 bits: fetching the word at 0xFFFF leaves pc = 0.
+    const fetchAddr = this.pc;
+    this.ir = this.mem[fetchAddr];
+    this.pc = (fetchAddr + 1) & 0xFFFF;
     // Decode the instruction word into a plain value (pure — writes nothing to
     // `this`), then publish those fields onto the instance the handlers read.
     // The base decode() is cached per word; a subclass that overrides decode()
@@ -788,8 +791,7 @@ class Interpreter {
 
     if (this.traceMode) {
       // Emit "  addr:   source text" before executing the instruction.
-      // this.pc already points past the fetched word (pc - 1 = instruction address).
-      const addr = this.pc - 1;
+      const addr = fetchAddr;
       const entry = this.sourceMap && this.sourceMap.addressToLine.get(addr);
       const sourceLine = entry ? entry.sourceLine : '(unknown)';
       process.stdout.write(`${addr.toString(16).padStart(3, ' ')}:   ${sourceLine}\n`);
@@ -797,7 +799,7 @@ class Interpreter {
 
     // Breakpoint check: if a breakpoint is set and current PC matches, re-enter
     // the interactive debugger (even if debugMode was disabled by 'g').
-    if (this.debugBreakpoint !== null && (this.pc - 1) === this.debugBreakpoint) {
+    if (this.debugBreakpoint !== null && fetchAddr === this.debugBreakpoint) {
       this.debugMode = true;
     }
 
@@ -1005,7 +1007,8 @@ class Interpreter {
   //   - Loop: non-step commands repeat the prompt; only Enter or an unrecognized
   //     input advances execution
   debug() {
-    const addr = this.pc - 1;
+    // Address of the instruction just fetched (pc wraps at 0xFFFF).
+    const addr = (this.pc - 1) & 0xFFFF;
     const mnemonic = this.hexToMnemonic(this.ir);
 
     // Breakpoint banner: printed once when execution stops at the breakpoint address.
