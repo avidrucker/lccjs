@@ -17,9 +17,9 @@ function sh(cwd, cmd, opts = {}) {
   return execSync(cmd, { cwd, encoding: 'utf8', stdio: 'pipe', ...opts });
 }
 
-function shCapture(cwd, cmd) {
+function shCapture(cwd, cmd, env = undefined) {
   try {
-    const out = execSync(cmd, { cwd, encoding: 'utf8', stdio: 'pipe' });
+    const out = execSync(cmd, { cwd, encoding: 'utf8', stdio: 'pipe', ...(env ? { env } : {}) });
     return { ok: true, out };
   } catch (e) {
     return { ok: false, out: (e.stdout || '') + (e.stderr || '') };
@@ -327,10 +327,16 @@ describe('close.js e2e — pre-flight rejections', () => {
 
 describe('close.js e2e — Check A: velocity row required (#359)', () => {
   test('dies pre-flight when velocity DB has no row for the ticket', () => {
-    // Use a high fake issue number that will never be in the real DB.
+    // Hermetic: a temp DB seeded from the committed velocity CSV (real schema),
+    // so the check runs even on a fresh clone with no ~/.lccjs/lccjs.db —
+    // close.js skips the check when it cannot open the DB. 99991 is not a
+    // ticket in the CSV.
     const { tmpDir, wtPath } = makeRepo('99991');
+    const env = { ...process.env, LCCJS_DB: path.join(tmpDir, 'velocity-test.db') };
+    delete env.VELOCITY_DB;
     try {
-      const { ok, out } = shCapture(wtPath, `node "${CLOSE_JS}" 99991 --no-verify-issue --skip-marker-check`);
+      sh(path.resolve(__dirname, '../..'), 'node scripts/velocity-seed.js --force', { env });
+      const { ok, out } = shCapture(wtPath, `node "${CLOSE_JS}" 99991 --no-verify-issue --skip-marker-check`, env);
       expect(ok).toBe(false);
       expect(out).toMatch(/no velocity row found/i);
       // #804: error must include a pre-filled skeleton with the ticket number
