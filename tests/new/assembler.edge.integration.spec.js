@@ -742,7 +742,7 @@ describe('Assembler Edge Integration', () => {
     }).toThrow();
   });
 
-  test('204. should throw no error for ldr instruction implicit operand', () => {
+  test('204. should assemble ldr with implicit offset6 as offset 0', () => {
     const aFilePath = 'ldrImplicitOperand.a';
     const source = realFs.readFileSync(path.join(__dirname, '../fixtures/assembler-edge/ldrImplicitOperand.a'), 'utf8');
     virtualFs[aFilePath] = source;
@@ -750,6 +750,9 @@ describe('Assembler Edge Integration', () => {
     expect(() => {
       assembler.main([aFilePath]);
     }).not.toThrow();
+    // docs/lcc-isa.md: offset6 defaults to 0 if omitted. `ldr r1, r2` is
+    // `ldr r1, r2, 0` = 0110 001 010 000000; it must not be dropped.
+    expect(assembler.outputBuffer).toEqual([0x6280, 0xf000]);
   });
 
   test('205. should throw error for ldr instruction with label and offset', () => {

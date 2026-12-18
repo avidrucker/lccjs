@@ -1772,7 +1772,8 @@ class Assembler {
     if (dr === null || baser === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
     }
-    let offset6 = this.evaluateImmediate(operands[2], -32, 31, 'offset6');
+    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
+    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
     if (offset6 === null) return null;
     let macword = OP_LDR | (dr << 9) | (baser << 6) | (offset6 & 0x3F);
     return macword;
@@ -1784,7 +1785,8 @@ class Assembler {
     if (sr === null || baser === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
     }
-    let offset6 = this.evaluateImmediate(operands[2], -32, 31, 'offset6');
+    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
+    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
     if (offset6 === null) return null;
     let macword = OP_STR | (sr << 9) | (baser << 6) | (offset6 & 0x3F);
     return macword;
