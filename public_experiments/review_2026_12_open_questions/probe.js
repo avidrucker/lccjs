@@ -51,8 +51,8 @@ if (!lccjsOnly && !ORACLE) {
 // Lines either tool prints around the program's own output.
 const BANNER = /^(Starting |lst file = |bst file = |=+ ?Output|Loading |Creating |Linking |\s*$)/;
 
-function parseRun(res, dir) {
-  const ePath = path.join(dir, 't.e');
+function parseRun(res, dir, eName = 't.e') {
+  const ePath = path.join(dir, eName);
   const eHex = fs.existsSync(ePath) ? fs.readFileSync(ePath).toString('hex') : null;
   const all = `${res.stdout || ''}\n${res.stderr || ''}`;
   const lines = all.split('\n');
@@ -77,9 +77,35 @@ function parseRun(res, dir) {
   };
 }
 
+// Multi-module case (`modules`: { 'm1.a': src, ... }): assemble each module,
+// link the .o files (both tools write link.e), then for kind 'run' execute
+// link.e. Exit codes are not trusted between steps (the oracle exits 1 after a
+// successful .o assemble, OG bug #21); each step must leave its artifact.
+// The record is the first step that left no artifact, else the last step;
+// `step` names it and eHex is link.e.
+function runModules(cmd, cmdArgs, c, dir) {
+  const spawn = (files) => spawnSync(cmd, [...cmdArgs, ...files], {
+    cwd: dir, encoding: 'utf8', timeout: TIMEOUT_MS, maxBuffer: MAX_BUFFER,
+    input: c.stdin || '', killSignal: 'SIGKILL',
+  });
+  const names = Object.keys(c.modules);
+  for (const [name, src] of Object.entries(c.modules)) fs.writeFileSync(path.join(dir, name), src);
+  for (const name of names) {
+    const res = spawn([name]);
+    if (!fs.existsSync(path.join(dir, name.replace(/\.a$/, '.o')))) return { step: `assemble ${name}`, ...parseRun(res, dir, 'link.e') };
+  }
+  const link = spawn(names.map((n) => n.replace(/\.a$/, '.o')));
+  const linked = { step: 'link', ...parseRun(link, dir, 'link.e') };
+  if (linked.eHex === null || c.kind !== 'run') return linked;
+  const run = parseRun(spawn(['link.e']), dir, 'link.e');
+  return { ...run, step: 'run', eHex: linked.eHex };
+}
+
 function runTool(cmd, cmdArgs, c) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev2612-'));
   try {
+    fs.writeFileSync(path.join(dir, 'name.nnn'), 'TestUser\n');
+    if (c.modules) return runModules(cmd, cmdArgs, c, dir);
     fs.writeFileSync(path.join(dir, 't.a'), c.src);
     fs.writeFileSync(path.join(dir, 'name.nnn'), 'TestUser\n');
     const res = spawnSync(cmd, [...cmdArgs, 't.a'], {
@@ -97,6 +123,7 @@ function compare(o, j, c) {
   if ((o.eHex === null) !== (j.eHex === null)) diffs.push('ASSEMBLES');
   else if (o.eHex !== j.eHex) diffs.push('BYTES');
   if (o.status !== j.status) diffs.push('EXIT');
+  if ((o.step || '') !== (j.step || '')) diffs.push('STEP');
   if (o.line !== j.line) diffs.push('ERR-LINE');
   if ((o.message || '') !== (j.message || '')) diffs.push('MESSAGE');
   if (c.kind === 'run' && o.output !== j.output) diffs.push('OUTPUT');
@@ -111,7 +138,7 @@ for (const c of selected) {
   const lccjs = runTool(process.execPath, [LCCJS_CLI], c);
   const oracle = lccjsOnly ? null : runTool(ORACLE, [], c);
   const diffs = oracle ? compare(oracle, lccjs, c) : null;
-  results.push({ id: c.id, group: c.group, kind: c.kind || 'asm', question: c.question, spec: c.spec, src: c.src, oracle, lccjs, diffs });
+  results.push({ id: c.id, group: c.group, kind: c.kind || 'asm', question: c.question, spec: c.spec, src: c.src, modules: c.modules, oracle, lccjs, diffs });
 
   if (oracle) {
     console.log(`${c.id} ${diffs.length ? 'DIFF ' + diffs.join(',') : 'SAME'}  ${c.question}`);

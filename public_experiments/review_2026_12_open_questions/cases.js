@@ -31,6 +31,30 @@ const FLAGS = [
 // Load a and b into r1 and r2 (from .word, so any 16-bit value), run op, print flags.
 const FLAG_PROGRAM = (op, a, b) => P('   ld r1, fa', '   ld r2, fb', `   ${op}`, ...FLAGS, `fa: .word ${a}`, `fb: .word ${b}`);
 
+
+// Two-module programs for group L. `body` is the code after `main: mov r0, 0`;
+// `pad` words sit before x/f in m2.a (out-of-range probes use a large pad).
+const LIB = (pad) => P('   .globl x', '   .globl f', '   .globl g', `   .zero ${pad}`,
+  'x: .word 11', '   .word 22', 'f: add r0, r0, 5', '   ret', 'g: mov r0, 9', '   ret');
+const MAIN = (...body) => P('   .extern x', '   .extern f', '   .extern g', '   .start main',
+  '   .zero 3', 'main: mov r0, 0', ...body, '   nl', '   halt');
+const L_ = (id, question, body, pad = 1) => ({
+  id, group: 'L', kind: 'run', question,
+  spec: 'silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)',
+  modules: { 'm1.a': MAIN(...body), 'm2.a': LIB(pad) },
+});
+const LINK_CASES = [
+  L_('L01', 'control: ld r, <extern> (prints 11)', ['   ld r1, x', '   dout r1']),
+  L_('L02', 'ld r, <extern>+1: accepted? addend kept? (lccjs prints 22)', ['   ld r1, x+1', '   dout r1']),
+  L_('L03', 'st r, <extern>: accepted? stores to x? (lccjs prints 7)', ['   mov r1, 7', '   st r1, x', '   ld r2, x', '   dout r2']),
+  L_('L04', 'lea r, <extern>: accepted? (lccjs prints 11)', ['   lea r1, x', '   ldr r2, r1, 0', '   dout r2']),
+  L_('L05', 'br <extern>: accepted? lands on g? (lccjs prints 9)', ['   lea lr, back', '   br g', 'back: dout r0']),
+  L_('L06', '.word <extern>-1 in m1: links? (lccjs prints 11)', ['   ld r1, p', '   ldr r2, r1, 1', '   dout r2', '   br q', 'p: .word x-1', 'q: nl']),
+  L_('L07', 'bl to an extern 1100 words away: error text, or silent wrap? (#1603; lccjs links silently)', ['   bl f', '   dout r0'], 1100),
+  L_('L08', 'ld from an extern 300 words away: error text, or silent wrap? (#1603; lccjs links silently)', ['   ld r1, x', '   dout r1'], 300),
+  L_('L09', 'ld r, <extern>+300 (addend past 9 bits): error, or wrap? (#1603)', ['   ld r1, x+300', '   dout r1']),
+];
+
 const cases = [
   // ── A. Omitted operands: default, error, or drop? ──────────────────────────
   { id: 'A01', group: 'A', question: 'cmp with one operand: error, or cmp r0, 0?', spec: 'silent (instruction table: sr2|imm5 required)', src: I('cmp r0') },
@@ -188,6 +212,11 @@ const cases = [
     spec: 'lcc-isa.md: "mem[--sp] = sr"',
     src: P('   push sp', '   ldr r0, sp, 0', '   hout r0', '   nl', '   mov r0, sp', '   hout r0', '   nl', '   halt'),
   },
+
+  // ── L: linking (multi-module; `modules` instead of `src`) ─────────────────
+  // m2.a defines x (.word 11, .word 22) and f/g; m1.a references them. The
+  // lccjs fuzz finding: linked code must equal the same lines as one file.
+  ...LINK_CASES,
 ];
 
 module.exports = { cases };

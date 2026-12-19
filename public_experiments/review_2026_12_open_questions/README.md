@@ -2,7 +2,7 @@
 
 _Audience: contributors · Tier: reference_
 
-104 small programs, each asking the oracle (cuh63 6.3 `lcc`) one question that
+113 small programs (104 single-file, 9 two-module), each asking the oracle (cuh63 6.3 `lcc`) one question that
 the December 2026 review of LCC.js could not settle from our own docs.
 
 Prior oracle results already settle a few cases. Group E (shift counts) was
@@ -64,6 +64,7 @@ Full per-case detail goes to `results.json`.
 | F | Line number reported for an undefined `.start` label | F01–F03 |
 | G | PC wrap from `0xFFFF` to `0` at run time | G01–G02 |
 | H | Flag semantics the docs leave open: carry after `sub`/`cmp` (borrow or not), overflow when the subtracted value is `0x8000`, shift carry with count 0, `push sp`/`pop sp`. Found by checking the interpreter against an independent model of `docs/lcc-isa.md` | H01–H11 |
+| L | Linking (two modules: `m1.a` refers to `.extern` labels defined in `m2.a`; the runner assembles both, links `m1.o m2.o` into `link.e`, runs it). Does the oracle accept `ld x+1`, `st x`, `lea x` and `br x` against an extern, and what does it do when the linked offset is out of range (#1603)? Found by the linker fuzzer | L01–L09 |
 
 Run-time cases print a letter or number that tells the possible behaviors apart:
 
