@@ -141,6 +141,12 @@ class Interpreter {
     this._pauseOnInput = false;
 
     /**
+     * When false, an exhausted inputBuffer reads as end-of-file instead of
+     * falling back to the process's real stdin (see executeBuffer readStdin).
+     */
+    this._readStdin = true;
+
+    /**
      * Options from lcc.js
      */
     this.options = {};
@@ -326,6 +332,10 @@ class Interpreter {
       userName,
       now,
       pauseOnInput = false,
+      // false: once inputBuffer is exhausted, input traps see end-of-file
+      // instead of reading the process's real stdin. The test runner uses this
+      // so a case's result never depends on how the grader's stdin is wired.
+      readStdin = true,
       maxSteps = 0,
     } = options;
 
@@ -334,6 +344,7 @@ class Interpreter {
     this.inputBuffer = inputBuffer;
     this.options = runtimeOptions;
     this._pauseOnInput = pauseOnInput;
+    this._readStdin = readStdin;
     this._resumeArgs = { buildReports, userName, now };
     this.maxSteps = maxSteps;
 
@@ -1476,6 +1487,9 @@ class Interpreter {
       this.pc--;
       const trapType = { 7: 'din', 8: 'hin', 10: 'sin' }[this.trapvec] ?? 'din';
       throw new InputPauseSignal(trapType);
+    } else if (!this._readStdin) {
+      // Same result as a real stdin at end-of-file.
+      return { inputLine: '', isSimulated: false, isEOF: true };
     } else {
       // Original code for reading from stdin
       let input = '';
@@ -1535,6 +1549,9 @@ class Interpreter {
     } else if (this._pauseOnInput) {
       this.pc--;
       throw new InputPauseSignal('ain');
+    } else if (!this._readStdin) {
+      // Same result as a real stdin at end-of-file.
+      return { char: '', isSimulated: false, isEOF: true };
     } else {
       // Read one character from stdin
       let ainBuffer = Buffer.alloc(1);
