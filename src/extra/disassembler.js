@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const { fatalExit } = require('../utils/cliExit');
+const { field, signExtend: isaSignExtend, BRANCH_NAMES, EXT_BY_EOP, TRAPS_BY_VECTOR } = require('../core/isa');
 
 // Main Disassembler Class
 class Disassembler {
@@ -172,7 +173,7 @@ class Disassembler {
             }
 
             // Handle Instruction Types
-            const opcode = (word >> 12) & 0xF;
+            const opcode = field('opcode', word);
 
             switch (opcode) {
                 case 0x4: // BL or BLR
@@ -279,334 +280,142 @@ class Disassembler {
     }
 
     // Disassembles a single machine word into its mnemonic and operands
+    // Instruction fields and names come from src/core/isa.js, shared with the
+    // assembler and the interpreter.
     disassembleInstruction(address, word) {
-        const opcode = (word >> 12) & 0xF;
-        let mnemonic = '???';
-        let operands = '';
-
-        switch (opcode) {
-            case 0x0: // BR
-                ({ mnemonic, operands } = this.disassembleBR(address, word));
-                break;
-            case 0x1: // ADD
-                ({ mnemonic, operands } = this.disassembleADD(word));
-                break;
-            case 0x2: // LD
-                ({ mnemonic, operands } = this.disassembleLD(address, word));
-                break;
-            case 0x3: // ST
-                ({ mnemonic, operands } = this.disassembleST(address, word));
-                break;
-            case 0x4: // BL/BLR
-                ({ mnemonic, operands } = this.disassembleBL(address, word));
-                break;
-            case 0x5: // AND
-                ({ mnemonic, operands } = this.disassembleAND(word));
-                break;
-            case 0x6: // LDR
-                ({ mnemonic, operands } = this.disassembleLDR(word));
-                break;
-            case 0x7: // STR
-                ({ mnemonic, operands } = this.disassembleSTR(word));
-                break;
-            case 0x8: // CMP
-                ({ mnemonic, operands } = this.disassembleCMP(word));
-                break;
-            case 0x9: // NOT
-                ({ mnemonic, operands } = this.disassembleNOT(word));
-                break;
-            case 0xA: // PUSH/POP/SRL/SRA/SLL/ROL/ROR/MUL/DIV/REM/OR/XOR/MVR/SEXT
-                ({ mnemonic, operands } = this.disassembleCase10(word));
-                break;
-            case 0xB: // SUB
-                ({ mnemonic, operands } = this.disassembleSUB(word));
-                break;
-            case 0xC: // JMP/RET
-                ({ mnemonic, operands } = this.disassembleJMPRET(word));
-                break;
-            case 0xD: // MVI
-                ({ mnemonic, operands } = this.disassembleMVI(word));
-                break;
-            case 0xE: // LEA    
-                ({ mnemonic, operands } = this.disassembleLEA(address, word));
-                break;
-            case 0xF: // TRAP
-                ({ mnemonic, operands } = this.disassembleTRAP(word));
-                break;
-            default:
-                mnemonic = '???';
-                operands = '';
+        switch (field('opcode', word)) {
+            case 0x0: return this.disassembleBR(address, word);
+            case 0x1: return this.disassembleADD(word);
+            case 0x2: return this.disassembleLD(address, word);
+            case 0x3: return this.disassembleST(address, word);
+            case 0x4: return this.disassembleBL(address, word);
+            case 0x5: return this.disassembleAND(word);
+            case 0x6: return this.disassembleLDR(word);
+            case 0x7: return this.disassembleSTR(word);
+            case 0x8: return this.disassembleCMP(word);
+            case 0x9: return this.disassembleNOT(word);
+            case 0xA: return this.disassembleCase10(word);
+            case 0xB: return this.disassembleSUB(word);
+            case 0xC: return this.disassembleJMPRET(word);
+            case 0xD: return this.disassembleMVI(word);
+            case 0xE: return this.disassembleLEA(address, word);
+            default:  return this.disassembleTRAP(word); // 0xF
         }
-
-        return { mnemonic, operands };
     }
 
-    // Disassembles BL and BLR instructions
+    // Register name for a 3-bit register number.
+    reg(n) {
+        return this.registerNames[n];
+    }
+
+    // Target of a pc-relative field: address of the next word plus the offset.
+    pcTarget(address, word, offsetField) {
+        return (address + 1 + field(offsetField, word)) & 0xFFFF;
+    }
+
+    // "baser" or "baser, offset6" (a zero offset is omitted) — blr and jmp.
+    baseWithOffset(word) {
+        const offset6 = field('offset6', word);
+        const baseR = this.reg(field('reg6', word));
+        return offset6 !== 0 ? `${baseR}, ${offset6}` : baseR;
+    }
+
+    // | bl  | 0100 1 pcoffset11 |
+    // | blr | 0100 0 00 baser offset6 |
     disassembleBL(address, word) {
-        const bit11 = (word >> 11) & 0x1;
-        if (bit11 === 0) { // BLR or JSRR
-            const baseR = (word >> 6) & 0x7;
-            const offset6 = this.signExtend(word & 0x3F, 6);
-            const operands = offset6 !== 0
-                ? `${this.registerNames[baseR]}, ${offset6}`
-                : `${this.registerNames[baseR]}`;
-            return { mnemonic: 'blr', operands };
+        if (field('bit11', word) === 0) {
+            return { mnemonic: 'blr', operands: this.baseWithOffset(word) };
         }
-        // BL
-        const pcoffset11 = this.signExtend(word & 0x7FF, 11);
-        const targetAddress = (address + 1 + pcoffset11) & 0xFFFF;
-        const targetLabel = this.getOrAssignCodeLabel(targetAddress);
+        const targetLabel = this.getOrAssignCodeLabel(this.pcTarget(address, word, 'pcoffset11'));
         return { mnemonic: 'bl', operands: `${targetLabel}` };
     }
 
-    // Disassembles BR instruction
     disassembleBR(address, word) {
-        const cc = (word >> 9) & 0x7;
-        const pcoffset9 = this.signExtend(word & 0x1FF, 9);
-        const targetAddress = (address + 1 + pcoffset9) & 0xFFFF;
-        const mnemonic = this.getBranchMnemonic(cc);
-        const operands = `${this.getOrAssignCodeLabel(targetAddress)}`;
+        const mnemonic = this.getBranchMnemonic(field('reg9', word));
+        const operands = `${this.getOrAssignCodeLabel(this.pcTarget(address, word, 'pcoffset9'))}`;
         return { mnemonic, operands };
     }
 
-    // Disassembles JMP and RET instructions
     // | jmp | 1100  000  baser offset6 | | pc = baser + offset6 |
     // | ret | 1100  000  111   offset6 | | pc = lr + offset6 |
     disassembleJMPRET(word) {
-        const baseR = (word >> 6) & 0x7;
-        const offset6 = this.signExtend(word & 0x3F, 6);
-        if (baseR === 7 && offset6 === 0) {
+        if (field('reg6', word) === 7 && field('offset6', word) === 0) {
             return { mnemonic: 'ret', operands: '' };
         }
-        // JMP
-        const operands = offset6 !== 0
-            ? `${this.registerNames[baseR]}, ${offset6}`
-            : `${this.registerNames[baseR]}`;
-        return { mnemonic: 'jmp', operands };
+        return { mnemonic: 'jmp', operands: this.baseWithOffset(word) };
     }
 
-    // Disassembles ADD instruction
-    disassembleADD(word) {
-        const dr = (word >> 9) & 0x7;
-        const sr1 = (word >> 6) & 0x7;
-        const mode = (word >> 5) & 0x1;
-        if (mode !== 0) {
-            const imm5 = this.signExtend(word & 0x1F, 5);
-            return { mnemonic: 'add', operands: `${this.registerNames[dr]}, ${this.registerNames[sr1]}, ${imm5}` };
-        }
-        const sr2 = word & 0x7;
-        return { mnemonic: 'add', operands: `${this.registerNames[dr]}, ${this.registerNames[sr1]}, ${this.registerNames[sr2]}` };
+    // add / sub / and: dr, sr1, sr2  or  dr, sr1, imm5 (bit 5 set)
+    disassembleAluThree(mnemonic, word) {
+        const dr = this.reg(field('reg9', word));
+        const sr1 = this.reg(field('reg6', word));
+        const last = field('bit5', word) !== 0 ? field('imm5', word) : this.reg(field('sr2', word));
+        return { mnemonic, operands: `${dr}, ${sr1}, ${last}` };
+    }
+
+    disassembleADD(word) { return this.disassembleAluThree('add', word); }
+    disassembleSUB(word) { return this.disassembleAluThree('sub', word); }
+    disassembleAND(word) { return this.disassembleAluThree('and', word); }
+
+    disassembleCMP(word) {
+        const sr1 = this.reg(field('reg6', word));
+        const last = field('bit5', word) !== 0 ? field('imm5', word) : this.reg(field('sr2', word));
+        return { mnemonic: 'cmp', operands: `${sr1}, ${last}` };
     }
 
     disassembleMVI(word) {
-        const dr = (word >> 9) & 0x7;
-        const imm9 = this.signExtend(word & 0x1FF, 9);
-        const operands = `${this.registerNames[dr]}, ${imm9}`;
-        const mnemonic = 'mvi';
-        return { mnemonic, operands };
+        return { mnemonic: 'mvi', operands: `${this.reg(field('reg9', word))}, ${field('pcoffset9', word)}` };
     }
 
     // | ldr | 0110  dr   baser offset6 | | dr = mem[baser + offset6] |
     // | str | 0111  sr   baser offset6 | | mem[baser + offset6] = sr |
-    disassembleLDR(word) {
-        const dr = (word >> 9) & 0x7;
-        const baseR = (word >> 6) & 0x7;
-        const offset6 = this.signExtend(word & 0x3F, 6);
-        const operands = `${this.registerNames[dr]}, ${this.registerNames[baseR]}, ${offset6}`;
-        const mnemonic = 'ldr';
-        return { mnemonic, operands };
+    disassembleMemOffset6(mnemonic, word) {
+        const r = this.reg(field('reg9', word));
+        const baseR = this.reg(field('reg6', word));
+        return { mnemonic, operands: `${r}, ${baseR}, ${field('offset6', word)}` };
     }
 
-    disassembleSTR(word) {
-        const sr = (word >> 9) & 0x7;
-        const baseR = (word >> 6) & 0x7;
-        const offset6 = this.signExtend(word & 0x3F, 6);
-        const operands = `${this.registerNames[sr]}, ${this.registerNames[baseR]}, ${offset6}`;
-        const mnemonic = 'str';
-        return { mnemonic, operands };
-    }
+    disassembleLDR(word) { return this.disassembleMemOffset6('ldr', word); }
+    disassembleSTR(word) { return this.disassembleMemOffset6('str', word); }
 
-    // Disassembles case 10 instructions
-    // case 0xA: // PUSH/POP/SRL/SRA/SLL/ROL/ROR/MUL/DIV/REM/OR/XOR/MVR/SEXT
-    /*
-    | push | 1010  sr   0000 00000 | | mem[--sp] = sr |
-    | pop | 1010  dr   0000 00001 | | dr = mem[sp++] |
-    | srl | 1010  sr   ct   00010 | nzc | sr >> ct (0 inserted on left, c=last out) |
-    | sra | 1010  sr   ct   00011 | nzc | sr >> ct (sign bit replicated, c=last out) |
-    | sll | 1010  sr   ct   00100 | nzc | sr << ct (0 inserted on right, c=last out) |
-    | rol | 1010  sr   ct   00101 | nzc | sr << ct (rotate: bit 15 → bit 0, c=last out) |
-    | ror | 1010  sr   ct   00110 | nzc | sr << ct (rotate: bit 0 → bit 15, c=last out) |
-    | mul | 1010  dr   sr 0 00111 | nz | dr = dr * sr |
-    | div | 1010  dr   sr 0 01000 | nz | dr = dr / sr |
-    | rem | 1010  dr   sr 0 01001 | nz | dr = dr % sr |
-    | or | 1010  dr   sr 0 01010 | nz | dr = dr \| sr (bitwise OR) |
-    | xor | 1010  dr   sr 0 01011 | nz | dr = dr ^ sr (bitwise exclusive OR) |
-    | mvr | 1010  dr   sr 0 01100 | | dr = sr |
-    | sext | 1010  dr   sr 0 01101 | nz | dr sign extended  (sr specifies field to extend) |
-    */
-    // ct is a 4-bit shift count field (if omitted at the assembly level, it defaults to 1).  
+    // Extended group (opcode 10); the eopcode in bits 4-0 picks the instruction.
+    // push/pop/srl/sra/sll/rol/ror print one register; mul/div/rem/or/xor/mvr/sext
+    // print two. The shift count (bits 8-5) is not printed.
     disassembleCase10(word) {
-        const eopCode = word & 0x1F;
-        const sr_dr = (word >> 9) & 0x7;
-        const sr1 = (word >> 6) & 0x7;
-        let mnemonic;
-        let operands;
-        switch(eopCode) {
-            case 0x00: // PUSH
-                mnemonic = 'push';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x01: // POP
-                mnemonic = 'pop';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x02: // SRL
-                mnemonic = 'srl';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x03: // SRA
-                mnemonic = 'sra';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x04: // SLL
-                mnemonic = 'sll';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x05: // ROL
-                mnemonic = 'rol';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x06: // ROR
-                mnemonic = 'ror';
-                operands = `${this.registerNames[sr_dr]}`;
-                break;
-            case 0x07: // MUL
-                mnemonic = 'mul';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            case 0x08: // DIV
-                mnemonic = 'div';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            case 0x09: // REM
-                mnemonic = 'rem';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            case 0x0A: // OR
-                mnemonic = 'or';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            case 0x0B: // XOR
-                mnemonic = 'xor';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            case 0x0C: // MVR
-                mnemonic = 'mvr';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            case 0x0D: // SEXT
-                mnemonic = 'sext';
-                operands = `${this.registerNames[sr_dr]}, ${this.registerNames[sr1]}`;
-                break;
-            default:
-                mnemonic = '???';
-                operands = '';
-        }
-        return { mnemonic, operands };
+        const row = EXT_BY_EOP[field('eopcode', word)];
+        if (!row) return { mnemonic: '???', operands: '' };
+        const first = this.reg(field('reg9', word));
+        const twoRegisters = row.form === 'regPair' || row.form === 'move';
+        const operands = twoRegisters ? `${first}, ${this.reg(field('reg6', word))}` : `${first}`;
+        return { mnemonic: row.mnemonic, operands };
     }
 
-    // Disassembles NOT instruction
     disassembleNOT(word) {
-        const dr = (word >> 9) & 0x7;
-        const sr1 = (word >> 6) & 0x7;
-        const operands = `${this.registerNames[dr]}, ${this.registerNames[sr1]}`;
-        const mnemonic = 'not';
-        return { mnemonic, operands };
+        return { mnemonic: 'not', operands: `${this.reg(field('reg9', word))}, ${this.reg(field('reg6', word))}` };
     }
 
-     // Disassembles SUB instruction
-     disassembleSUB(word) {
-        const dr = (word >> 9) & 0x7;
-        const sr1 = (word >> 6) & 0x7;
-        const mode = (word >> 5) & 0x1;
-        if (mode !== 0) {
-            const imm5 = this.signExtend(word & 0x1F, 5);
-            return { mnemonic: 'sub', operands: `${this.registerNames[dr]}, ${this.registerNames[sr1]}, ${imm5}` };
-        }
-        const sr2 = word & 0x7;
-        return { mnemonic: 'sub', operands: `${this.registerNames[dr]}, ${this.registerNames[sr1]}, ${this.registerNames[sr2]}` };
+    // ld / st / lea: register + data label (pc-relative 9-bit offset)
+    disassemblePcRel9(mnemonic, address, word) {
+        const dataLabel = this.getOrAssignDataLabel(this.pcTarget(address, word, 'pcoffset9'));
+        return { mnemonic, operands: `${this.reg(field('reg9', word))}, ${dataLabel}` };
     }
 
-     // Disassembles AND instruction
-     disassembleAND(word) {
-        const dr = (word >> 9) & 0x7;
-        const sr1 = (word >> 6) & 0x7;
-        const mode = (word >> 5) & 0x1;
-        if (mode !== 0) {
-            const imm5 = this.signExtend(word & 0x1F, 5);
-            return { mnemonic: 'and', operands: `${this.registerNames[dr]}, ${this.registerNames[sr1]}, ${imm5}` };
-        }
-        const sr2 = word & 0x7;
-        return { mnemonic: 'and', operands: `${this.registerNames[dr]}, ${this.registerNames[sr1]}, ${this.registerNames[sr2]}` };
-    }
+    disassembleLD(address, word) { return this.disassemblePcRel9('ld', address, word); }
+    disassembleST(address, word) { return this.disassemblePcRel9('st', address, word); }
+    disassembleLEA(address, word) { return this.disassemblePcRel9('lea', address, word); }
 
-    disassembleCMP(word) {
-        const sr1 = (word >> 6) & 0x7;
-        const mode = (word >> 5) & 0x1;
-        if (mode !== 0) {
-            const imm5 = this.signExtend(word & 0x1F, 5);
-            return { mnemonic: 'cmp', operands: `${this.registerNames[sr1]}, ${imm5}` };
-        }
-        const sr2 = word & 0x7;
-        return { mnemonic: 'cmp', operands: `${this.registerNames[sr1]}, ${this.registerNames[sr2]}` };
-    }
-
-    // Disassembles LD instruction
-    disassembleLD(address, word) {
-        const dr = (word >> 9) & 0x7;
-        const pcoffset9 = this.signExtend(word & 0x1FF, 9);
-        const dataAddress = (address + 1 + pcoffset9) & 0xFFFF;
-        const dataLabel = this.getOrAssignDataLabel(dataAddress);
-        const operands = `${this.registerNames[dr]}, ${dataLabel}`;
-        const mnemonic = 'ld';
-        return { mnemonic, operands };
-    }
-
-    disassembleST(address, word) { 
-        const sr = (word >> 9) & 0x7;
-        const pcoffset9 = this.signExtend(word & 0x1FF, 9);
-        const dataAddress = (address + 1 + pcoffset9) & 0xFFFF;
-        const dataLabel = this.getOrAssignDataLabel(dataAddress);
-        const operands = `${this.registerNames[sr]}, ${dataLabel}`;
-        const mnemonic = 'st';
-        return { mnemonic, operands };
-    }
-
-    disassembleLEA(address, word) {
-        const dr = (word >> 9) & 0x7;
-        const pcoffset9 = this.signExtend(word & 0x1FF, 9);
-        const targetAddress = (address + 1 + pcoffset9) & 0xFFFF;
-        const targetLabel = this.getOrAssignDataLabel(targetAddress);
-        const mnemonic = 'lea';
-        const operands = `${this.registerNames[dr]}, ${targetLabel}`;
-        return { mnemonic, operands };
-    }
-
-    // Disassembles TRAP instruction
     disassembleTRAP(word) {
-        const trapvect8 = word & 0xFF;
-        const dr_sr = (word >> 9) & 0x7;
+        const trapvect8 = field('trapvec', word);
         const trapInfo = this.getTrapInfo(trapvect8);
         if (!trapInfo) {
             return { mnemonic: 'trap', operands: `${trapvect8}` };
         }
-        return { mnemonic: trapInfo.mnemonic, operands: trapInfo.needsRegister ? `${this.registerNames[dr_sr]}` : '' };
+        return { mnemonic: trapInfo.mnemonic, operands: trapInfo.needsRegister ? `${this.reg(field('reg9', word))}` : '' };
     }
 
     // Handles BL (Branch and Link) Instructions
     handleBL(currentAddress, word) {
-        const pcoffset11 = this.signExtend(word & 0x7FF, 11);
-        const targetAddress = (currentAddress + 1 + pcoffset11) & 0xFFFF;
+        const targetAddress = this.pcTarget(currentAddress, word, 'pcoffset11');
         // Save link register (address of next instruction)
         const linkAddress = currentAddress + 1;
         this.linkRegisterStack.push(linkAddress);
@@ -619,10 +428,9 @@ class Disassembler {
     // Handles Data Instructions (LD, ST, LEA)
     handleDataInstruction(currentAddress, word) {
         const nextAddress = currentAddress + 1;
-        const opcode = (word >> 12) & 0xF;
-        if (![0x2, 0x3, 0xE].includes(opcode)) return;
-        const pcoffset9 = this.signExtend(word & 0x1FF, 9);
-        const dataAddress = (currentAddress + 1 + pcoffset9) & 0xFFFF;
+        const opcode = field('opcode', word);
+        if (![0x2, 0x3, 0xE].includes(opcode)) return; // ld, st, lea
+        const dataAddress = this.pcTarget(currentAddress, word, 'pcoffset9');
         // Always enqueue dataAddress for processing
         this.queue.unshift(dataAddress);
         // Enqueue next instruction address
@@ -631,8 +439,8 @@ class Disassembler {
 
     // Handles JMP and RET Instructions
     handleJMPRET(currentAddress, word) {
-        const baseR = (word >> 6) & 0x7;
-        const offset6 = this.signExtend(word & 0x3F, 6);
+        const baseR = field('reg6', word);
+        const offset6 = field('offset6', word);
         if (baseR !== 7 || offset6 !== 0) { // JMP
             this.enqueueNextAddress(currentAddress);
             return;
@@ -648,7 +456,7 @@ class Disassembler {
 
     // Handles TRAP Instructions
     handleTrap(currentAddress, word) {
-        const trapvect8 = word & 0xFF;
+        const trapvect8 = field('trapvec', word);
         if (trapvect8 === 0x00) { // halt
             this.WIPDisassembly[currentAddress].opcode = 'halt';
         }
@@ -788,8 +596,7 @@ class Disassembler {
 
     // Sign-extends a value based on the bit count
     signExtend(value, bitCount) {
-        const signBit = 1 << (bitCount - 1);
-        return (value & (signBit - 1)) - (value & signBit);
+        return isaSignExtend(value, bitCount);
     }
 
     // Converts a 16-bit unsigned value to a signed integer
@@ -797,41 +604,15 @@ class Disassembler {
         return (value & 0x8000) ? value - 0x10000 : value;
     }
 
-    // Retrieves the mnemonic for a given branch condition code
+    // Canonical branch mnemonic for a condition code (src/core/isa.js).
     getBranchMnemonic(cc) {
-        const ccMap = {
-            0: 'brz',  // Branch if Zero
-            1: 'brnz', // Branch if Not Zero
-            2: 'brn',  // Branch if Negative
-            3: 'brp',  // Branch if Positive
-            4: 'brlt', // Branch if Less Than
-            5: 'brgt', // Branch if Greater Than
-            6: 'brc',  // Branch if Carry
-            7: 'br',   // Unconditional Branch
-        };
-        return ccMap[cc] || 'br';
+        return BRANCH_NAMES[cc] || 'br';
     }
 
-    // Retrieves Trap Information Based on Trap Vector
+    // Core trap by vector (src/core/isa.js); undefined for an unknown vector.
     getTrapInfo(trapvect8) {
-        const trapMap = {
-            0x00: { mnemonic: 'halt', needsRegister: false },
-            0x01: { mnemonic: 'nl', needsRegister: false },
-            0x02: { mnemonic: 'dout', needsRegister: true },
-            0x03: { mnemonic: 'udout', needsRegister: true },
-            0x04: { mnemonic: 'hout', needsRegister: true },
-            0x05: { mnemonic: 'aout', needsRegister: true },
-            0x06: { mnemonic: 'sout', needsRegister: true },
-            0x07: { mnemonic: 'din', needsRegister: true },
-            0x08: { mnemonic: 'hin', needsRegister: true },
-            0x09: { mnemonic: 'ain', needsRegister: true },
-            0x0A: { mnemonic: 'sin', needsRegister: true },
-            0x0B: { mnemonic: 'm', needsRegister: false },
-            0x0C: { mnemonic: 'r', needsRegister: false },
-            0x0D: { mnemonic: 's', needsRegister: false },
-            0x0E: { mnemonic: 'bp', needsRegister: false },
-        };
-        return trapMap[trapvect8];
+        const row = TRAPS_BY_VECTOR[trapvect8];
+        return row ? { mnemonic: row.mnemonic, needsRegister: !!row.register } : undefined;
     }
 
     // Determines if a byte represents a printable ASCII character
