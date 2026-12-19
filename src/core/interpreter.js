@@ -369,12 +369,13 @@ class Interpreter {
         this.run();
         // Post-run displays (oracle parity: -m and -r flags)
         if (runtimeOptions.memDisplay) {
-          this.writeOutput('\n---------------------------------------------- Memory display\n');
+          let text = '\n---------------------------------------------- Memory display\n';
           for (let addr = this.loadPoint; addr <= this.memMax; addr++) {
             const word = this.mem[addr];
-            this.writeOutput(`${addr.toString(16).padStart(4, '0')}: ${word.toString(16).padStart(4, '0')}\n`);
+            text += `${addr.toString(16).padStart(4, '0')}: ${word.toString(16).padStart(4, '0')}\n`;
           }
-          this.writeOutput('--------------------------------------- End of memory display\n');
+          text += '--------------------------------------- End of memory display\n';
+          this.writeOutput(text); // one write (see executeSOUT)
         }
         if (runtimeOptions.regDisplay) {
           const nzcv = `${this.n}${this.z}${this.c}${this.v}`;
@@ -1451,15 +1452,18 @@ class Interpreter {
     this.hasJumped = true; // Set flag to indicate a jump was executed
   }
 
+  // Builds the whole string, then writes it once: one write per character
+  // made each character a separate process.stdout.write through the CLI.
   executeSOUT() {
     let address = this.r[this.sr];
     let charCode = this.mem[address];
+    let text = '';
     while (charCode !== 0) {
-      const char = String.fromCharCode(charCode);
-      this.writeOutput(char);
+      text += String.fromCharCode(charCode);
       address = (address + 1) & 0xFFFF;
       charCode = this.mem[address];
     }
+    if (text !== '') this.writeOutput(text);
   }
 
   readLineFromStdin() {
@@ -1618,11 +1622,13 @@ class Interpreter {
   }
 
   executeM() {
+    // One write for the whole dump (see executeSOUT).
+    let text = '';
     for (let addr = 0; addr <= this.memMax; addr++) {
       const content = this.mem[addr];
-      const line = `${addr.toString(16).padStart(4, '0')}: ${content.toString(16).padStart(4, '0')}`;
-      this.writeOutput(line + newline);
+      text += `${addr.toString(16).padStart(4, '0')}: ${content.toString(16).padStart(4, '0')}${newline}`;
     }
+    if (text !== '') this.writeOutput(text);
   }
 
   executeR() {
@@ -1654,8 +1660,8 @@ class Interpreter {
       this.writeOutput(`Stack empty${newline}`);
       return;
     } else {
-      this.writeOutput(`Stack:${newline}`);
-
+      // One write for the whole dump (see executeSOUT).
+      let text = `Stack:${newline}`;
       for (let addr = sp; addr < MAX_MEMORY; addr++) {
         let value = this.mem[addr];
         let addrStr = addr.toString(16).padStart(4, '0');
@@ -1664,8 +1670,9 @@ class Interpreter {
         if (addr === fp) {
           line += ' <--- fp';
         }
-        this.writeOutput(line + newline);
+        text += line + newline;
       }
+      this.writeOutput(text);
     }
   }
 
