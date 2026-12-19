@@ -1337,8 +1337,9 @@ class Assembler {
       // before returning null. Kept as guard for any future multi-error-mode path.
       this.failAssembly('Undefined label', 1, null, 'UNDEFINED_LABEL');
     }
-    let pcoffset9 = address - this.locCtr - 1;
-    if (pcoffset9 < -256 || pcoffset9 > 255) {
+    const addend = this.externAddend(label);
+    let pcoffset9 = addend !== null ? addend : address - this.locCtr - 1;
+    if (addend === null && (pcoffset9 < -256 || pcoffset9 > 255)) {
       this.error('pcoffset9 out of range', null, 'PCOFFSET9_RANGE'); // for branch instruction
       return null;
     }
@@ -1436,12 +1437,13 @@ class Assembler {
     if (address === null) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
     }
-    // The three differ below, and the differences are kept as they were: only
-    // ld gives an extern label a placeholder offset, and lea aborts on an
-    // out-of-range offset while ld and st report it and continue.
+    // An external label leaves only its addend in the field (see
+    // externAddend). Otherwise the three differ, kept as they were: lea aborts
+    // on an out-of-range offset while ld and st report it and continue.
     let pcoffset9;
-    if (m === 'ld' && this.externLabels.has(label)) {
-      pcoffset9 = 0; // Placeholder offset
+    const addend = this.externAddend(label);
+    if (addend !== null) {
+      pcoffset9 = addend;
       // Do NOT add an 'A' entry here
     } else {
       pcoffset9 = address - this.locCtr - 1;
@@ -1458,6 +1460,28 @@ class Assembler {
       }
     }
     return row.opcode | put('reg9', r) | put('pcoffset9', pcoffset9);
+  }
+
+  /**
+   * For a 9-bit pc-relative operand that names an external label (`x` or
+   * `x+n`), returns the addend n that goes in the field; otherwise null.
+   *
+   * The linker resolves an 'e' entry as
+   *   field = (field + Gaddr - refAddr - 1) & 0x1ff
+   * so the field must hold the addend alone. Computing it pc-relatively, as
+   * for a local label, would put `n - locCtr - 1` there and the linked word
+   * would point somewhere else. A local definition wins over .extern, as in
+   * evaluateOperand.
+   *
+   * @param {string} operand - label expression as joined by joinLabelOffset
+   * @returns {number|null}
+   */
+  externAddend(operand) {
+    const parsed = this.parseLabelWithOffset(operand);
+    if (parsed === null) return null;
+    if (this.symbolTable.hasOwnProperty(parsed.label)) return null;
+    if (!this.externLabels.has(parsed.label)) return null;
+    return parsed.offset;
   }
 
   // bl / call / jsr label (pc-relative 11-bit offset)

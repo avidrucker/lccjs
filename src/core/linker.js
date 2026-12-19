@@ -308,13 +308,15 @@ class Linker {
         this.error(this._undefinedExternalRefMsg(ref.label), 'UNDEFINED_EXTERN', 'lnk-011');
       }
       let Gaddr = this.globalSymbolTable[ref.label];
-      this.machineCode[ref.address] += Gaddr;
+      // Words are 16-bit: `.word x-1` stores 0xffff, so the sum wraps (as
+      // the single-file assembler's word would).
+      this.machineCode[ref.address] = (this.machineCode[ref.address] + Gaddr) & 0xffff;
     }
   }
 
   adjustLocalReferences() {
     for (let ref of this.addressAdjustmentTable) {
-      this.machineCode[ref.address] += ref.moduleStart;
+      this.machineCode[ref.address] = (this.machineCode[ref.address] + ref.moduleStart) & 0xffff;
     }
   }
 
