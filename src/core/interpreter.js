@@ -22,6 +22,7 @@ const {
   TRAP_SOUND, TRAP_SOUND_LITERAL_FLAG,
 } = require('./constants');
 const { field, BRANCH_NAMES, EXT_NAMES, TRAPS_BY_VECTOR, OPCODE_NAMES } = require('./isa');
+const { waitForStdin } = require('../utils/stdinWait');
 // Sound subsystem shared with LCC+ (#1503); core uses it only when --sounds-on is set (#1504).
 const soundEngine = require('./soundEngine');
 
@@ -1527,7 +1528,9 @@ class Interpreter {
           input += char;
         } catch (err) {
           if (err.code === 'EAGAIN') {
-            // Resource temporarily unavailable, wait a bit and retry
+            // A non-blocking stdin pipe with no data yet: wait, then retry,
+            // instead of spinning a CPU core.
+            waitForStdin();
             continue;
           } else {
             throw err;
@@ -1567,6 +1570,7 @@ class Interpreter {
           }
         } catch (err) {
           if (err.code === 'EAGAIN') {
+            waitForStdin(); // no data yet: wait, then retry (see readLineFromStdin)
             continue;
           } else {
             throw err;
