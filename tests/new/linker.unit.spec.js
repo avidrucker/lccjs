@@ -443,7 +443,8 @@ describe('Linker Unit Tests', () => {
       const linker = new Linker();
       linker.processModule(mod([], 10));
       linker.processModule(
-        mod([{ type: 'E', address: 3, label: 'x' }, { type: 'A', address: 7 }], 5),
+        // 8 words so both entries name a word inside the module (lnk-012)
+        mod([{ type: 'E', address: 3, label: 'x' }, { type: 'A', address: 7 }], 8),
       );
 
       expect(linker.externalReferenceTable11).toEqual([{ address: 13, label: 'x' }]); // 3 + 10

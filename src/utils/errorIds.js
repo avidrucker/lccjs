@@ -106,6 +106,7 @@ const LNK_ERROR_IDS = Object.freeze({
   'More than one global declaration':    { id: 'lnk-009', explainKey: 'MULTIPLE_GLOBAL' },
   'Invalid header entry':                { id: 'lnk-010', explainKey: null },
   'undefined external reference':        { id: 'lnk-011', explainKey: 'UNDEFINED_EXTERN' },
+  'Header address out of range':         { id: 'lnk-012', explainKey: 'BAD_OBJECT_HEADER' },
 });
 
 // lookupErrorId(message) — the registry id for a (possibly rendered) message, or null.
