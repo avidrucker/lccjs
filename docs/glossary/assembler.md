@@ -844,7 +844,7 @@ Range checks: `imm5` / `imm9` / `offset6` / `pcoffset9` / `pcoffset11` go throug
 
 The pcoffset fields all use the same formula: `pcoffsetN = address - locCtr - 1`. The `-1` accounts for the fact that the LCC interpreter has already advanced PC past the instruction word being executed by the time the offset is applied, so the effective branch target is "this instruction + 1 + offset". Out-of-range offsets are caught at assembly time with `"pcoffsetN out of range"` errors.
 
-**Source:** `assembler.js` — `assembleBR()`, `assembleLD()`, `assembleST()`, `assembleLEA()`, `assembleBL()`; grep `address - this.locCtr - 1`
+**Source:** `assembler.js` — `assembleBR()`, `assemblePcRel9()`, `assembleBL()`; grep `address - this.locCtr - 1`
 **See also:** [pcoffset9 in interpreter executeBR](interpreter.md#executebr), [Immediate field widths and ranges]
 
 #### Extended-opcode group (`OP_EXT = 0xA000`)
@@ -870,7 +870,7 @@ Opcode 10 is multiplexed across 14 sub-instructions via a 4-bit `eopcode` in the
 
 DIV's `0xa008` is intentional — it bypasses the usual `OP_EXT | eopcode` build because the encoder uses a hardcoded literal. The result is identical, just stylistically inconsistent.
 
-**Source:** `constants.js` — `OPCODE_EXT`, `EOP_*` (eopcodes; shared encode/decode contract); `assembler.js` — OP_EXT encoders (`assemblePUSH()`…`assembleSEXT()`); `interpreter.js` — `executeCase10()` (decoder)
+**Source:** `constants.js` — `OPCODE_EXT`, `EOP_*` (eopcodes; shared encode/decode contract); `assembler.js` — OP_EXT encoders (`assembleStack()`, `assembleShift()`, `assembleRegPair()`); `interpreter.js` — `executeCase10()` (decoder)
 **See also:** [executeCase10 (interpreter)](interpreter.md#executecase10-extended-opcode-dispatch)
 
 #### Pseudo-instructions
@@ -887,7 +887,7 @@ Five mnemonics encode to a different machine instruction than their name suggest
 
 Each one exists because the source mnemonic is convenient for assembly programmers even though the machine doesn't need a separate opcode for it.
 
-**Source:** `assembler.js` — `assembleMOV()` (mov→mvi/mvr), `assembleCEA()` (cea→add), `assembleRET()` (ret→jmp lr), `assembleBR()` (bral→br cc=7, grep `'bral'`)
+**Source:** `assembler.js` — `assembleMOV()` (mov→mvi/mvr), `assembleCEA()` (cea→add), `assembleRET()` (ret→jmp lr), `assembleBR()`; `isa.js` — `INSTRUCTIONS` (bral→br cc=7, grep `'bral'`)
 **See also:** [assembleCEA], [assembleRET], [assembleMOV], [Register conventions]
 
 #### External-label fixup asymmetries
@@ -899,7 +899,7 @@ Three encoders honor `[externLabels]` and emit external-reference records when t
 
 The asymmetry exists because `ST`/`LEA` to an external symbol doesn't have a sensible runtime semantic — you can't reasonably store to an unresolved symbol or take its address before linking. `LD` and `BL` make sense (load-from / call-to an external target). The `'A'` adjustment-entry mechanism is also asymmetric: it fires only for **local** label+offset references; external references use `'e'` / `'E'` / `'V'` instead.
 
-**Source:** `assembler.js` — `assembleLD()` (emits `'e'`), `assembleBL()` (emits `'E'`); grep `externLabels`
+**Source:** `assembler.js` — `assemblePcRel9()` (emits `'e'`), `assembleBL()` (emits `'E'`); grep `externLabels`
 **See also:** [externLabels], [externalReferences entry types]
 
 #### `assembleCMP`
@@ -920,7 +920,7 @@ Encodes all branches. Looks up a 3-bit condition code from a small table (`brz/b
 
 The three-operand arithmetic / logic triplet. Same shape: `<opcode> dr sr1 <0 00 sr2 | 1 imm5>`. Each encoder reads `dr`, `sr1`, then inspects the third operand: if `[isRegister]`, encodes the register form (bit 5 = 0, `sr2` in bits 2-0); otherwise treats it as an `imm5` literal (bit 5 = 1, `0x0020` set).
 
-**Source:** `assembler.js` — `assembleADD()`, `assembleSUB()`, `assembleAND()`
+**Source:** `assembler.js` — `assembleAluThree()`
 **See also:** [Immediate field widths and ranges], [isRegister]
 
 #### `assembleCEA`
@@ -934,35 +934,35 @@ Encodes the `cea dr, imm5` pseudo-instruction by reusing `[assembleADD]`: passes
 
 Both encoded via the extended-opcode group (`OP_EXT`). PUSH: `1010 sr 0000 00000` — eopcode 0, sr in bits 11-9. POP: `1010 dr 0000 00001` — eopcode 1, dr in bits 11-9. The destination/source semantic is just the field name; the machine treats them as opcode-decode demuxers, not separate field types.
 
-**Source:** `assembler.js` — `assemblePUSH()`, `assemblePOP()`
+**Source:** `assembler.js` — `assembleStack()`
 **See also:** [Extended-opcode group (OP_EXT)]
 
 #### Shift / rotate encoders (`assembleSRL` / `assembleSRA` / `assembleSLL` / `assembleROL` / `assembleROR`)
 
 All five take `sr` (the register to shift) and `ct` (a 4-bit shift count in bits 8-5). If `ct` is omitted at the assembly level, it defaults to 1. Eopcode distinguishes: SRL=2, SRA=3, SLL=4, ROL=5, ROR=6. The strict-vs-naive split: **SRA** uses `[evaluateImmediate]` with range 0..15 (out-of-range fails); the other four use `[evaluateImmediateNaive]` (no range check — the result is masked into bits 8-5 by the encoder).
 
-**Source:** `assembler.js` — `assembleSRL()`, `assembleSRA()`, `assembleSLL()`, `assembleROL()`, `assembleROR()`
+**Source:** `assembler.js` — `assembleShift()`
 **See also:** [Extended-opcode group (OP_EXT)], [evaluateImmediate], [evaluateImmediateNaive]
 
 #### `assembleDIV` / `assembleMUL` / `assembleREM`
 
 Three-register multi-precision arithmetic. All take `dr` (destination, bits 11-9) and `sr1` (first source, bits 8-6). DIV: encoded as raw `0xa008` (eopcode 8). MUL: eopcode 7. REM: eopcode 9. DIV / REM by zero is detected at runtime, not assembly time — the encoders just lay down the bits and the interpreter handles divide-by-zero with `"Floating point exception"`.
 
-**Source:** `assembler.js` — `assembleDIV()`, `assembleMUL()`, `assembleREM()`
+**Source:** `assembler.js` — `assembleRegPair()`
 **See also:** [Extended-opcode group (OP_EXT)], [executeCase10 (interpreter)](interpreter.md#executecase10-extended-opcode-dispatch)
 
 #### `assembleOR` / `assembleXOR` / `assembleSEXT`
 
 Three-register logic and sign-extend. OR: eopcode A. XOR: eopcode B. SEXT: eopcode D. Same `OP_EXT | dr | sr1 | eopcode` shape. SEXT's runtime behavior depends on a quirky parity-table for small field selectors — see [executeSEXT (interpreter)](interpreter.md#executesext--sext_parity_table).
 
-**Source:** `assembler.js` — `assembleOR()`, `assembleXOR()`, `assembleSEXT()`
+**Source:** `assembler.js` — `assembleRegPair()`
 **See also:** [Extended-opcode group (OP_EXT)]
 
 #### `assembleLD` / `assembleST` / `assembleLEA`
 
 PC-relative memory access trio. Same operand shape as `[.fill / .word]`: `<reg>, <expr>` where `<expr>` is `label`, `label+N`, `label - N`, or a literal. The encoder resolves the address via `[evaluateOperand]`, computes `pcoffset9 = address - locCtr - 1`, and packs it into the low 9 bits with the appropriate opcode. `assembleLD` honors `[externLabels]` (emits an `'e'` external reference); `assembleST` and `assembleLEA` do not — see [External-label fixup asymmetries].
 
-**Source:** `assembler.js` — `assembleLD()`, `assembleST()`, `assembleLEA()`
+**Source:** `assembler.js` — `assemblePcRel9()`
 **See also:** [PC-relative target arithmetic], [External-label fixup asymmetries]
 
 #### `assembleBL`
@@ -976,28 +976,28 @@ Direct call: `0100 1 pcoffset11`. The `bit11 = 1` distinguishes BL from BLR at t
 
 Register-indirect call: `0100 000 baser offset6`. The `bit11 = 0` distinguishes BLR from BL. Used for calls through function pointers — base register holds the target address; offset6 is added to it. Common pattern: `blr lr` to return-and-recall, though `ret` is more idiomatic.
 
-**Source:** `assembler.js` — `assembleBLR()`
+**Source:** `assembler.js` — `assembleBaseOffset6()`
 **See also:** [assembleBL], [Pseudo-instructions]
 
 #### `assembleLDR` / `assembleSTR`
 
 Base+offset memory access pair. LDR: `0110 dr baser offset6` (load). STR: `0111 sr baser offset6` (store). Used for stack-frame access and array indexing — `ldr r0, fp, -4` reads four bytes below the frame pointer. `offset6` is a strict-range immediate (-32..31).
 
-**Source:** `assembler.js` — `assembleLDR()`, `assembleSTR()`
+**Source:** `assembler.js` — `assembleMemOffset6()`
 **See also:** [Immediate field widths and ranges]
 
 #### `assembleJMP` / `assembleRET`
 
 Indirect-jump primitives. JMP: `1100 000 baser offset6` — unconditional jump to `r[baser] + offset6`. RET: same encoding with `baser = 7` (= lr), so the jump goes wherever the linker register points. The CLI parses `ret` as a separate mnemonic for ergonomics, but at the machine level it's just a JMP through r7.
 
-**Source:** `assembler.js` — `assembleJMP()`, `assembleRET()`
+**Source:** `assembler.js` — `assembleBaseOffset6()`, `assembleRET()`
 **See also:** [Pseudo-instructions], [executeJMP (interpreter)](interpreter.md#executeblorblr--executejmp)
 
 #### `assembleNOT`
 
 Bitwise complement: `1001 dr sr1 111111`. The low 6 bits are all 1s — that's not a meaningful sr2 field, just historical encoding padding. The decode side (`[executeNOT]`) ignores them; the assembler emits them for `.lst` / `.bst` parity with the original LCC.
 
-**Source:** `assembler.js` — `assembleNOT()`
+**Source:** `assembler.js` — `assembleRegPair()`
 **See also:** [executeNOT (interpreter)](interpreter.md#executenot)
 
 #### `assembleMOV`
@@ -1038,7 +1038,7 @@ Two LCC.js-vs-oracle deviations annotated in the per-instruction encoder code:
 
 These notes live in the encoder source rather than a separate ADR because they're highly localised — a future re-reader of `assembleMOV` benefits more from seeing the rationale inline than from a "see ADR-007" footnote.
 
-**Source:** `assembler.js` — `assembleJMP()` (grep `cuh63 6.3`), `assembleMOV()` (grep `OB-001`)
+**Source:** `assembler.js` — `assembleBaseOffset6()` (grep `cuh63 6.3`), `assembleMOV()` (grep `OB-001`)
 **See also:** [assembleMOV], [assembleJMP]
 
 #### Register conventions referenced by encoders
