@@ -3,8 +3,14 @@
 _Audience: contributors · Tier: reference_
 
 93 small programs, each asking the oracle (cuh63 6.3 `lcc`) one question that
-the December 2026 review of LCC.js could not settle from our own docs. No
-golden, fixture or `docs/parity_deviations.md` entry covers any of them yet.
+the December 2026 review of LCC.js could not settle from our own docs.
+
+Prior oracle results already settle a few cases. Group E (shift counts) was
+verified in #512, and D09 (leading zeros) in H-019 of
+`docs/research/adversarial_hypotheses.md`. Those cases stay as regression
+checks. Several other cases test hypotheses H-007, H-008, H-010 and H-011 from
+that file, which were triaged in #404 but never probed. Each case's `spec`
+field says which applies.
 
 Until the oracle answers, treat every "expected" behavior here as
 **unverified**. The review's fixes are split the same way: only cases whose
@@ -54,7 +60,7 @@ Full per-case detail goes to `results.json`.
 | B | Is every register field 3 bits? (`cmp r0, r4..r7` encodes `sr2` with `& 0x3` today) | B01–B09 |
 | C | Extra operands and trailing tokens (`xor r0, r1, 1`, `.word x +3`) | C01–C16 |
 | D | Number parsing (`3abc`, `0x1Gz`, `1.9`, `2e1`, overflow, odd prefixes) | D01–D19 |
-| E | Shift/rotate counts outside 4 bits | E01–E07 |
+| E | Shift/rotate counts outside 4 bits. **Already oracle-verified** as 4-bit truncation (#512, commit `353c280`); these cases are regression checks, not open questions | E01–E07 |
 | F | Line number reported for an undefined `.start` label | F01–F03 |
 | G | PC wrap from `0xFFFF` to `0` at run time | G01–G02 |
 
