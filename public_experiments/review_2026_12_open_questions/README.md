@@ -2,7 +2,7 @@
 
 _Audience: contributors · Tier: reference_
 
-93 small programs, each asking the oracle (cuh63 6.3 `lcc`) one question that
+104 small programs, each asking the oracle (cuh63 6.3 `lcc`) one question that
 the December 2026 review of LCC.js could not settle from our own docs.
 
 Prior oracle results already settle a few cases. Group E (shift counts) was
@@ -63,6 +63,7 @@ Full per-case detail goes to `results.json`.
 | E | Shift/rotate counts outside 4 bits. **Already oracle-verified** as 4-bit truncation (#512, commit `353c280`); these cases are regression checks, not open questions | E01–E07 |
 | F | Line number reported for an undefined `.start` label | F01–F03 |
 | G | PC wrap from `0xFFFF` to `0` at run time | G01–G02 |
+| H | Flag semantics the docs leave open: carry after `sub`/`cmp` (borrow or not), overflow when the subtracted value is `0x8000`, shift carry with count 0, `push sp`/`pop sp`. Found by checking the interpreter against an independent model of `docs/lcc-isa.md` | H01–H11 |
 
 Run-time cases print a letter or number that tells the possible behaviors apart:
 
@@ -70,6 +71,7 @@ Run-time cases print a letter or number that tells the possible behaviors apart:
 - A37 prints `9` when later addresses still match pass-1 label values.
 - G01 prints `7` only if execution wraps to address 0.
 - G02 is G01 without the wrap. It must print `7` on both tools, or the run-time harness is broken.
+- H01–H09 print four digits: N, Z, C, and L (`brlt` taken). Overflow is V = N xor L. H06–H08 are controls whose flags both conventions agree on. H10 prints `sp` after `pop sp`; H11 prints the word `push sp` stored, then the new `sp`.
 
 ## Harness check (2026-12-18)
 

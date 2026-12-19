@@ -18,6 +18,19 @@ const I = (line) => `   ${line}\n   halt\n`;          // instruction, then halt
 const D = (line) => `   halt\n   ${line}\n`;          // halt, then a data directive
 const P = (...lines) => lines.join('\n') + '\n';      // a whole program
 
+// Prints four characters after the operation under test, using only branches,
+// mvi and aout (none of which change flags): N (brn), Z (brz), C (brc), and
+// L (brlt taken, i.e. n != v). Each prints 1 or 0. v = N xor L.
+const FLAGS = [
+  '   brn f_n1', "   mov r0, '0'", '   br f_n2', "f_n1: mov r0, '1'", 'f_n2: aout',
+  '   brz f_z1', "   mov r0, '0'", '   br f_z2', "f_z1: mov r0, '1'", 'f_z2: aout',
+  '   brc f_c1', "   mov r0, '0'", '   br f_c2', "f_c1: mov r0, '1'", 'f_c2: aout',
+  '   brlt f_l1', "   mov r0, '0'", '   br f_l2', "f_l1: mov r0, '1'", 'f_l2: aout',
+  '   nl', '   halt',
+];
+// Load a and b into r1 and r2 (from .word, so any 16-bit value), run op, print flags.
+const FLAG_PROGRAM = (op, a, b) => P('   ld r1, fa', '   ld r2, fb', `   ${op}`, ...FLAGS, `fa: .word ${a}`, `fb: .word ${b}`);
+
 const cases = [
   // ── A. Omitted operands: default, error, or drop? ──────────────────────────
   { id: 'A01', group: 'A', question: 'cmp with one operand: error, or cmp r0, 0?', spec: 'silent (instruction table: sr2|imm5 required)', src: I('cmp r0') },
@@ -150,6 +163,30 @@ const cases = [
     src: P('   ld r1, flag', '   cmp r1, 0', '   brnz done', '   mov r1, 1', '   st r1, flag',
       '   br done',
       'done: mov r0, 7', '   dout', '   nl', '   halt', 'flag: .word 0'),
+  },
+
+  // ── H. Flag semantics the docs leave open ────────────────────────────────
+  // Output is four digits: N Z C L (L = brlt taken). See FLAGS above.
+  { id: 'H01', group: 'H', kind: 'run', question: 'cmp 1, 2: is c set when the first operand is below the second (borrow) or clear?', spec: 'lcc-isa.md: brc = "carry / below, i.e. less than unsigned"', src: FLAG_PROGRAM('cmp r1, r2', 1, 2) },
+  { id: 'H02', group: 'H', kind: 'run', question: 'cmp 2, 1: c with no borrow', spec: 'lcc-isa.md: brc = below', src: FLAG_PROGRAM('cmp r1, r2', 2, 1) },
+  { id: 'H03', group: 'H', kind: 'run', question: 'cmp 5, 0: c when subtracting zero (LCC.js gives 0, unlike either usual convention for "no borrow")', spec: 'silent', src: FLAG_PROGRAM('cmp r1, r2', 5, 0) },
+  { id: 'H04', group: 'H', kind: 'run', question: 'cmp 0, 0x8000: v (0 - (-32768) overflows) and whether brlt is taken (LCC.js: taken, i.e. 0 < -32768)', spec: 'lcc-isa.md: brlt = "less than, signed"', src: FLAG_PROGRAM('cmp r1, r2', 0, '0x8000') },
+  { id: 'H05', group: 'H', kind: 'run', question: 'cmp 0x8000, 0x8000: v for an equal pair (LCC.js sets v = 1)', spec: 'lcc-isa.md: brlt = less than, signed', src: FLAG_PROGRAM('cmp r1, r2', '0x8000', '0x8000') },
+  { id: 'H06', group: 'H', kind: 'run', question: 'sub 0x8000 - 1: classic signed overflow (control)', spec: 'nzcv', src: FLAG_PROGRAM('sub r3, r1, r2', '0x8000', 1) },
+  { id: 'H07', group: 'H', kind: 'run', question: 'add 0x7fff + 1: signed overflow, no carry (control)', spec: 'nzcv', src: FLAG_PROGRAM('add r3, r1, r2', '0x7fff', 1) },
+  { id: 'H08', group: 'H', kind: 'run', question: 'add 0xffff + 1: carry out, no overflow (control)', spec: 'nzcv', src: FLAG_PROGRAM('add r3, r1, r2', '0xffff', 1) },
+  { id: 'H09', group: 'H', kind: 'run', question: 'srl with count 0 after c = 1: is c kept or cleared? (scoped oracle probe "shift carry at ct=0")', spec: 'lcc-isa.md: c = last bit out', src: P('   ld r1, fa', '   ld r2, fb', '   add r3, r1, r2', '   srl r1, 0', ...FLAGS, 'fa: .word 0xffff', 'fb: .word 1') },
+  {
+    id: 'H10', group: 'H', kind: 'run',
+    question: 'pop sp: is sp the popped value, or the popped value + 1? (prints sp after popping 0x1234)',
+    spec: 'lcc-isa.md: "dr = mem[sp++]"',
+    src: P('   ld r1, v', '   push r1', '   pop sp', '   mov r0, sp', '   hout r0', '   nl', '   halt', 'v: .word 0x1234'),
+  },
+  {
+    id: 'H11', group: 'H', kind: 'run',
+    question: 'push sp: does it store sp before or after the decrement? (prints the stored word and the new sp)',
+    spec: 'lcc-isa.md: "mem[--sp] = sr"',
+    src: P('   push sp', '   ldr r0, sp, 0', '   hout r0', '   nl', '   mov r0, sp', '   hout r0', '   nl', '   halt'),
   },
 ];
 

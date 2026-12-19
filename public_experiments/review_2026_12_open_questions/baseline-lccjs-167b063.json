@@ -3,7 +3,7 @@
     "generatedAt": "2026-12-18T18:03:04.342Z",
     "oracle": null,
     "lccjsCommit": "167b063",
-    "cases": 93,
+    "cases": 104,
     "differing": null
   },
   "results": [
@@ -1678,6 +1678,204 @@
         "line": null,
         "message": null,
         "output": "7"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H01",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 1, 2: is c set when the first operand is below the second (borrow) or clear?",
+      "spec": "lcc-isa.md: brc = \"carry / below, i.e. less than unsigned\"",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 1\nfb: .word 2\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f001000200",
+        "line": null,
+        "message": null,
+        "output": "1001"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H02",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 2, 1: c with no borrow",
+      "spec": "lcc-isa.md: brc = below",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 2\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f002000100",
+        "line": null,
+        "message": null,
+        "output": "0010"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H03",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 5, 0: c when subtracting zero (LCC.js gives 0, unlike either usual convention for \"no borrow\")",
+      "spec": "silent",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 5\nfb: .word 0\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f005000000",
+        "line": null,
+        "message": null,
+        "output": "0000"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H04",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 0, 0x8000: v (0 - (-32768) overflows) and whether brlt is taken (LCC.js: taken, i.e. 0 < -32768)",
+      "spec": "lcc-isa.md: brlt = \"less than, signed\"",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0\nfb: .word 0x8000\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f000000080",
+        "line": null,
+        "message": null,
+        "output": "1001"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H05",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 0x8000, 0x8000: v for an equal pair (LCC.js sets v = 1)",
+      "spec": "lcc-isa.md: brlt = less than, signed",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0x8000\nfb: .word 0x8000\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f000800080",
+        "line": null,
+        "message": null,
+        "output": "0111"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H06",
+      "group": "H",
+      "kind": "run",
+      "question": "sub 0x8000 - 1: classic signed overflow (control)",
+      "spec": "nzcv",
+      "src": "   ld r1, fa\n   ld r2, fb\n   sub r3, r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0x8000\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f431822182442b6020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f000800100",
+        "line": null,
+        "message": null,
+        "output": "0011"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H07",
+      "group": "H",
+      "kind": "run",
+      "question": "add 0x7fff + 1: signed overflow, no carry (control)",
+      "spec": "nzcv",
+      "src": "   ld r1, fa\n   ld r2, fb\n   add r3, r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0x7fff\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244216020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f0ff7f0100",
+        "line": null,
+        "message": null,
+        "output": "1000"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H08",
+      "group": "H",
+      "kind": "run",
+      "question": "add 0xffff + 1: carry out, no overflow (control)",
+      "spec": "nzcv",
+      "src": "   ld r1, fa\n   ld r2, fb\n   add r3, r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0xffff\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244216020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f0ffff0100",
+        "line": null,
+        "message": null,
+        "output": "0110"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H09",
+      "group": "H",
+      "kind": "run",
+      "question": "srl with count 0 after c = 1: is c kept or cleared? (scoped oracle probe \"shift carry at ct=0\")",
+      "spec": "lcc-isa.md: c = last bit out",
+      "src": "   ld r1, fa\n   ld r2, fb\n   add r3, r1, r2\n   srl r1, 0\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0xffff\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4319221924421602a2020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f0ffff0100",
+        "line": null,
+        "message": null,
+        "output": "1001"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H10",
+      "group": "H",
+      "kind": "run",
+      "question": "pop sp: is sp the popped value, or the popped value + 1? (prints sp after popping 0x1234)",
+      "spec": "lcc-isa.md: \"dr = mem[sp++]\"",
+      "src": "   ld r1, v\n   push r1\n   pop sp\n   mov r0, sp\n   hout r0\n   nl\n   halt\nv: .word 0x1234\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43062200a201ac8ca104f001f000f03412",
+        "line": null,
+        "message": null,
+        "output": "1235"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H11",
+      "group": "H",
+      "kind": "run",
+      "question": "push sp: does it store sp before or after the decrement? (prints the stored word and the new sp)",
+      "spec": "lcc-isa.md: \"mem[--sp] = sr\"",
+      "src": "   push sp\n   ldr r0, sp, 0\n   hout r0\n   nl\n   mov r0, sp\n   hout r0\n   nl\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300ac806104f001f08ca104f001f000f0",
+        "line": null,
+        "message": null,
+        "output": "ffff\nffff"
       },
       "diffs": null
     }
