@@ -140,7 +140,7 @@ So the *vocabulary* is an excellent fit — escapement was built for exactly thi
 
 - escapement `README.md` and `Guide.adoc` on `main`, read 2026-06-14 (chart authoring, real/event tools, budgets, providers, `.escapement.edn`).
 - GRAPE pre-spike comment on #1255 (HTTP-only `src/escapement/llm/` tree; no CLI shell-out; Ollama keyless path; `claude -p` provider as candidate).
-- lccjs `CLAUDE.md`, `docs/claude_workflow.md` discipline, git hooks (`scripts/git-hooks/`), `claim.sh` / `puzzle:status` for the "current state" comparison.
+- lccjs `CLAUDE.md`, `docs/archive/claude_workflow.md` discipline, git hooks (`scripts/git-hooks/`), `claim.sh` / `puzzle:status` for the "current state" comparison.
 
 ## 6. Recommendation & conditions
 

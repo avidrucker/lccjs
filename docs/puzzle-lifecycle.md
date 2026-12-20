@@ -128,7 +128,7 @@ Resolving a puzzle is a deletion, not a status change. In order:
 > destroyed work in the #200/#242 incidents — cleanup ran even when the push lost a
 > parallel-agent race, leaving the close commit only local while the worktree was
 > already gone. `npm run close` exists to remove that footgun structurally; the
-> `&&`-gated fallback in [`claude_workflow.md`](./claude_workflow.md) is only for
+> `&&`-gated fallback in [`claude_workflow.md`](./archive/claude_workflow.md) is only for
 > when `close` is unavailable.
 
 After this: the marker is gone, the next `pdd` scan and `puzzle:status` no longer
@@ -173,7 +173,7 @@ npm run close N               # push-only — commit must exist first; loops reb
 
 ## See also
 
-- [`claude_workflow.md`](./claude_workflow.md) — the full per-phase agent protocol.
+- [`claude_workflow.md`](./archive/claude_workflow.md) — the full per-phase agent protocol.
 - [`puzzle-velocity.md`](./puzzle-velocity.md) — the time-tracking row you log at close.
 - [`learnings/2026-05-26-pdd-adoption.md`](./learnings/2026-05-26-pdd-adoption.md) —
   why PDD was adopted here and the 0pdd-manual decision.

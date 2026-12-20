@@ -10,7 +10,7 @@ forward-looking estimates over time.
 > ```bash
 > npm run velocity:log -- '{"ticket":N,"role":"DEV","agent":"BANANA",...}'
 > ```
-> See the close sequence in `docs/claude_workflow.md` for the full protocol.
+> See the close sequence in `docs/archive/claude_workflow.md` for the full protocol.
 
 ## Where the data is
 
@@ -75,7 +75,7 @@ I pick up the ticket as my prediction *before* doing the work.
 
 ## Concept reference (LCCjs-specific or PDD jargon)
 
-See the canonical glossary in [`claude_workflow.md` § "Concept glossary (one-liners)"](./claude_workflow.md#concept-glossary-one-liners) — PDD, Puzzle, Spike, Tracker, Worktree, fruit identity, velocity row, and more are defined there.
+See the canonical glossary in [`claude_workflow.md` § "Concept glossary (one-liners)"](./archive/claude_workflow.md#concept-glossary-one-liners) — PDD, Puzzle, Spike, Tracker, Worktree, fruit identity, velocity row, and more are defined there.
 
 ## Protocol
 

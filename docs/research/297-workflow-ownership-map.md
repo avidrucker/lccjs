@@ -4,7 +4,7 @@
 human judgment, which are AI-assisted, and which are done ad-hoc? Where are the
 cheapest improvements?
 
-**Sources:** `docs/claude_workflow.md`, `docs/puzzle-lifecycle.md`,
+**Sources:** `docs/archive/claude_workflow.md`, `docs/puzzle-lifecycle.md`,
 `docs/puzzle-velocity.md`, `docs/design-agent-worktree-identity.md`,
 `RULES.md`, `package.json` scripts, incident history in issues #200 / #242
 / #268 / #376.

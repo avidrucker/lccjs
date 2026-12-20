@@ -7,7 +7,7 @@ Tracker: [#179](https://github.com/avidrucker/lccjs/issues/179)
 ## Problem
 
 Multiple Claude agents work lccjs in parallel (the worktree-per-task workflow in
-`docs/claude_workflow.md`). But there is no way to glance at the machine and see
+`docs/archive/claude_workflow.md`). But there is no way to glance at the machine and see
 **who** is working on **what** and since **when**.
 
 - `git worktree list` shows topic branches, but the existing `worktree-issue-<N>`
@@ -45,7 +45,7 @@ We want a visible, collision-free, self-assigned agent name.
 Convention: **`<fruit>/issue-<N>-<slug>`**, e.g. `apple/issue-179-agent-identity`.
 
 The worktree lives at **`.claude/worktrees/<fruit>-issue-<N>/`**, matching the
-existing `.claude/worktrees/` location from `docs/claude_workflow.md`.
+existing `.claude/worktrees/` location from `docs/archive/claude_workflow.md`.
 
 This is backward-compatible with the existing tooling:
 `scripts/puzzle-status.js` maps a worktree to its issue with the regex
@@ -231,7 +231,7 @@ stake(F, N, slug):
 2. `scripts/puzzle-status.js` — extract the fruit from each worktree's branch and
    show it on `CLAIMED` / `IN-PROGRESS` rows (`… by apple`), so the reconciler
    finally attributes active work.
-3. `docs/claude_workflow.md` — document the convention and tell agents to claim
+3. `docs/archive/claude_workflow.md` — document the convention and tell agents to claim
    via `npm run claim` instead of bare `git worktree add`.
 
 ## Relation to existing tooling
@@ -241,4 +241,4 @@ stake(F, N, slug):
 - **`puzzle-velocity`** is unchanged — velocity rows are per puzzle, not per
   agent.
 - Supersedes the bare `worktree-issue-<N>` branch name in
-  `docs/claude_workflow.md` with `<fruit>/issue-<N>-<slug>`.
+  `docs/archive/claude_workflow.md` with `<fruit>/issue-<N>-<slug>`.

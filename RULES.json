@@ -238,7 +238,7 @@
       "text_sha": "e44bc0",
       "added": "2026-05-01",
       "added_issue": 537,
-      "comment": "Hygiene audits must exclude TIL issues from denominator. Origin #537, audit #1007; full policy: docs/claude_workflow.md → \"What NOT to post publicly\". Was RULES.md Rule 22 — now display 15 after #1059 trim.",
+      "comment": "Hygiene audits must exclude TIL issues from denominator. Origin #537, audit #1007; full policy: docs/archive/claude_workflow.md → \"What NOT to post publicly\". Was RULES.md Rule 22 — now display 15 after #1059 trim.",
       "status": "active"
     },
     {

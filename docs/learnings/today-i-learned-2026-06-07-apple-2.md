@@ -125,7 +125,7 @@ observe your code path, not an earlier abort.** (#1151)
 | `scripts/close.js` | Pure `scopeAuditDiffCommand(base)`; audit fetches + diffs `merge-base..HEAD` (#1145) |
 | `scripts/claim.js` | Pure `shouldBlockUncategorized(info, allow)`; `:633` warn → `die()`; `--allow-uncategorized` bypass (#1151) |
 | `tests/new/close.unit.spec.js`, `tests/new/claim.issue-state.spec.js` | 4 + 9 regression tests |
-| `docs/claude_workflow.md` | Noted the new claim lane gate (#1151) |
+| `docs/archive/claude_workflow.md` | Noted the new claim lane gate (#1151) |
 
 ## Related artifacts
 

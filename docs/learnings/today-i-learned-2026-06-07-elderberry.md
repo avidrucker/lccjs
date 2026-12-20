@@ -34,7 +34,7 @@ R021 + `claude_workflow.md` close step 7.)
 ## 2. After `npm run claim`, the Edit tool still writes to the *main* checkout
 
 **What happened:** I claimed a worktree for #1117, then edited `RULES.md`, `RULES.json`, and
-`docs/claude_workflow.md`. The Edit calls took absolute paths — and I passed the bare
+`docs/archive/claude_workflow.md`. The Edit calls took absolute paths — and I passed the bare
 `.../lccjs/RULES.md` (the main checkout) instead of
 `.../lccjs/.claude/worktrees/elderberry-issue-1117/RULES.md`. The edits silently landed on
 **main**. I only caught it when I ran `git -C <worktree> status` and saw an empty worktree.
@@ -99,7 +99,7 @@ upgrade.**
 | Artifact | Change |
 |---|---|
 | `RULES.md` / `RULES.json` | New rule 16 / stable id R021 — pre-close error self-audit (#1117) |
-| `docs/claude_workflow.md` | Close step 7 + "Pre-close self-audit" subsection (#1117) |
+| `docs/archive/claude_workflow.md` | Close step 7 + "Pre-close self-audit" subsection (#1117) |
 | `~/.claude/skills/log-error`, `next-best-action` | Operative encoding: self-audit section + Q6 (#1117) |
 | `errors` table | Rows 60, 64 — dogfooded misfires |
 

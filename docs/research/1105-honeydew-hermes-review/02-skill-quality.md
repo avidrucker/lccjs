@@ -75,7 +75,7 @@ hardcodes** the abstraction missed; puzzle-velocity's abstraction is complete. T
 
 | Skill | Has `## Configuration`? | Residual hardcoded lccjs values |
 |-------|:--:|--|
-| next-best-action | ❌ | `npm run close N` (7×), `docs/claude_workflow.md`, routing names (`Charlie`, `Prof. Dos Reis`), `severity:medium` labels |
+| next-best-action | ❌ | `npm run close N` (7×), `docs/archive/claude_workflow.md`, routing names (`Charlie`, `Prof. Dos Reis`), `severity:medium` labels |
 | log-error | ✅ | error_type table rows (`npm run error:log`, `velocity:log`, `npm run claim`), Claude tool names `Read/Write/Edit` in `FILE_FAIL`/`EDIT_PRECOND`, **stale default `~/.lccjs/velocity.db`** (canonical is `lccjs.db`) |
 | write-til-doc | ✅ | `npm run claim …` (no `$CLAIM_CMD`), `docs/puzzle-velocity.csv` (no `$VELOCITY_CSV`), hardcoded worktree path in recipe |
 | yegor-pm | ❌ | `npm run velocity:log`/`close`/`test`, `sqlite3 ~/.lccjs/lccjs.db`, `docs/skills.md` as "authoritative source" |

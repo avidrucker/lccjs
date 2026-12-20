@@ -1,6 +1,6 @@
 # Claude Workflow — what an AI agent does for each puzzle
 
-> **Paused (Avi asked for this, 2026-12-19):** this process is off for all agents. See the notice in [`CLAUDE.md`](../CLAUDE.md) → "Project workflow" for how to work while it is paused.
+> **Archived 2026-12-19 (Avi asked for this):** the puzzle / pmtools process this doc describes is paused. Kept for review: rules worth keeping get promoted to `CLAUDE.md` or the global rules.
 
 _Audience: AI agents, contributors · Tier: required_
 
@@ -15,14 +15,14 @@ this doc is the single source of truth to update (see "When this document is wro
 This doc describes what a Claude (or any AI agent following the project's
 conventions) does at each phase of working on a "puzzle" — a single bounded
 piece of work tied to a GitHub issue and time-tracked in
-[`puzzle-velocity.csv`](./puzzle-velocity.csv).
+[`puzzle-velocity.csv`](../puzzle-velocity.csv).
 
 It is intentionally short. Detailed protocols live in their own files:
 
-- [`puzzle-lifecycle.md`](./puzzle-lifecycle.md) — the plain, step-by-step lifecycle: how a puzzle becomes a GitHub issue here (issue-first, not 0pdd) and how the `@todo` marker signals "done"
-- [`puzzle-velocity.md`](./puzzle-velocity.md) — the time-tracking protocol + column reference + calibration history
+- [`puzzle-lifecycle.md`](../puzzle-lifecycle.md) — the plain, step-by-step lifecycle: how a puzzle becomes a GitHub issue here (issue-first, not 0pdd) and how the `@todo` marker signals "done"
+- [`puzzle-velocity.md`](../puzzle-velocity.md) — the time-tracking protocol + column reference + calibration history
 - `~/.claude/skills/puzzle-velocity/SKILL.md` — the skill that auto-triggers the protocol when an agent picks up or closes a puzzle
-- [`glossary/README.md`](./glossary/README.md) — the entry conventions for writing glossary definitions
+- [`glossary/README.md`](../glossary/README.md) — the entry conventions for writing glossary definitions
 - Memories at `~/.claude/projects/-home-avi-Documents-Study-JavaScript-lccjs/memory/` — feedback / project / reference notes the user has confirmed
 
 If you're a human reviewer wondering "what happened" or "what should happen
@@ -102,7 +102,7 @@ git status          # 2. confirm main is clean — untracked files don't carry i
    # NOT: npm run claim -- <N>         # ← missing --as causes an immediate fatal error
    ```
 
-If any file your ticket will touch is untracked or modified on main, commit or stash it first — branching from a dirty main means the worktree starts from a stale committed state. See [`docs/do-this-not-that.md`](./do-this-not-that.md) for the full `--as` rule. (#469, #386, #895)
+If any file your ticket will touch is untracked or modified on main, commit or stash it first — branching from a dirty main means the worktree starts from a stale committed state. See [`docs/do-this-not-that.md`](../do-this-not-that.md) for the full `--as` rule. (#469, #386, #895)
 
 **Before reading the issue:**
 
@@ -124,7 +124,7 @@ If any file your ticket will touch is untracked or modified on main, commit or s
 
    > **For a grooming/PM ticket, re-verify its *referenced* tickets at execution time — not just the assigned ticket at claim time.** #1159 guards the ticket you were handed; it does **not** guard the `#N`s that ticket *grooms*. When a PM/hygiene ticket's content **is** dependency metadata about another ticket X — the open/closed state of X's blockers — re-resolve **every referenced `#N`** (`gh issue view N --json state`) immediately before you edit or close, because sibling agents may be closing those very deps *during* your task. The assigned ticket can stay OPEN the whole time while the facts it grooms rot underneath you. Repro: grooming #1102's dependency block went stale twice in one session as #1005 (closed 08:39) then #1100 (closed 10:46) landed while #1102 itself never closed. (#1243, extends #1159 from claim-time/self to execution-time/referents)
 
-   > **If this is a tracker ticket, verify each child's live state** — do not trust the checkboxes in the body. Run `gh issue view N --json state -q .state` for each `#N` listed. Tracker bodies are frozen snapshots; GitHub does not auto-check boxes when children close. See [`docs/do-this-not-that.md`](../docs/do-this-not-that.md) → "Don't trust unchecked boxes." (#904, #906)
+   > **If this is a tracker ticket, verify each child's live state** — do not trust the checkboxes in the body. Run `gh issue view N --json state -q .state` for each `#N` listed. Tracker bodies are frozen snapshots; GitHub does not auto-check boxes when children close. See [`docs/do-this-not-that.md`](../do-this-not-that.md) → "Don't trust unchecked boxes." (#904, #906)
 
 4. Read referenced docs / source files needed for context.
 5. **Sweep existing in-repo evidence before forming conclusions.** For any subject ticket `#M` your work investigates, check `docs/logs/*M*`, `docs/research/*M*`, the subject's GitHub comments, and any artifact it produced *before* reconstructing the story from `git`/`gh` alone. A captured work log or prior findings doc is primary source; git archaeology is the fallback. (#1122: a review called a stale-HEAD timing bug a "confabulation" purely because `docs/logs/1076-honeydew-ticket-work-log.md` was never opened.)
@@ -171,7 +171,7 @@ If any file your ticket will touch is untracked or modified on main, commit or s
   | `REVIEW` | Code or PR review tasks |
   | `TIL` | Today-I-Learned entries (exempt from strict `ROLE:` format — use `TIL YYYY-MM-DD AGENT — description`; see #640) |
 
-  Non-standard prefixes seen in the wild and their canonical mappings: `AUDIT:` → `REVIEW`, `DECISION:` → `ARCHITECT`, `Q:` → `SPIKE`, `HUMAN REVIEW:` → `REVIEW`, `Tracker:` → `PM`. Full scannable reference: [`docs/issue-title-convention.md`](./issue-title-convention.md) (#657).
+  Non-standard prefixes seen in the wild and their canonical mappings: `AUDIT:` → `REVIEW`, `DECISION:` → `ARCHITECT`, `Q:` → `SPIKE`, `HUMAN REVIEW:` → `REVIEW`, `Tracker:` → `PM`. Full scannable reference: [`docs/issue-title-convention.md`](../issue-title-convention.md) (#657).
 
 - **Severity label calibration — apply one `severity:*` label when filing any issue.** The three labels are `severity:high`, `severity:medium`, and `severity:low`. Use this decision tree: (#643)
 
@@ -192,7 +192,7 @@ If any file your ticket will touch is untracked or modified on main, commit or s
 - **Research findings go in issue comments, not TIL docs.** When a research ticket or spike produces findings, post them as a comment on the originating GitHub issue — not as a `docs/learnings/today-i-learned-*.md` file. Only write a TIL entry when: (a) the user explicitly asks ("write a TIL", "add to learnings"), or (b) the knowledge is durable, genuinely cross-ticket, and belongs in a persistent learning log rather than on one ticket. When in doubt, use the issue comment. (#437) When a TIL entry IS appropriate, treat it as work: file an issue, claim a worktree, commit from it, log velocity, and close via `npm run close` — RULES.md 4, 5, 8, 9 apply unconditionally. (#469)
 - **Verify every `#N` before posting a comment that references it.** A research or audit comment that cites child tickets ("Filed #N for X") must use the *actual* numbers the tickets received, not the placeholders guessed while drafting. Create the child issues first, capture their real numbers from the `gh issue create` output, then write the comment. Confirm with `gh issue list --limit 5` (or `gh issue view N`) that each `#N` resolves to the intended issue — `gh` has no edit shortcut, so a wrong number means delete-and-repost. (#996)
 - **Correcting a sibling issue's description.** If I find a factual error in *another* issue's description (wrong cross-ref, stale dependency, outdated premise), I do **not** silently rewrite the body. I redline it: `~~strikethrough~~` the wrong text in place, add a `> ⚠️ **SEE COMMENTS FOR CORRECTIONS**` banner at the top, and post the correction as a comment — so the original stays visible and the fix is additive. The `yegor-tickets` skill owns this convention (#300).
-- **Issue commenting policy** — [`docs/issue-commenting-policy.md`](./issue-commenting-policy.md) is the canonical reference for when to comment or open issues. Quick summary: **required** — closing comments (step 3 of "At close" below) and blocking discovery; **permitted** — spike findings that directly answer an open question, scope-exclusion notes; **prohibited** — progress updates, intermediate findings, anything that duplicates the commit message. Solo agents must not open new issues without PM authorization or an explicit workflow step naming it. Orchestrators must document per-phase comment authorization in their workflow script. `gh issue comment *` is pre-authorized in `settings.json`; `gh issue create` is not. (#848)
+- **Issue commenting policy** — [`docs/issue-commenting-policy.md`](../issue-commenting-policy.md) is the canonical reference for when to comment or open issues. Quick summary: **required** — closing comments (step 3 of "At close" below) and blocking discovery; **permitted** — spike findings that directly answer an open question, scope-exclusion notes; **prohibited** — progress updates, intermediate findings, anything that duplicates the commit message. Solo agents must not open new issues without PM authorization or an explicit workflow step naming it. Orchestrators must document per-phase comment authorization in their workflow script. `gh issue comment *` is pre-authorized in `settings.json`; `gh issue create` is not. (#848)
 - **Verify as I go.** For code changes: assemble, run tests, exercise the change. For doc changes: re-read for accuracy and link sanity. For research: cite source line numbers so the reasoning is checkable.
 - **Register first-use skills in `docs/skills.md` in the same session.** If I invoke a skill that has no entry in `docs/skills.md`, add one before closing. Skills adopted silently leave the inventory perpetually behind usage. (#929)
 - **Wrap tool invocations with `lccrun.sh`.** Any shell call to `lcc.js`, `interpreter.js`, `linker.js`, or the oracle binary (`$LCC_ORACLE`) that could read from stdin **must** go through `scripts/lccrun.sh`:
@@ -287,12 +287,12 @@ A pause happens in two shapes:
    2. Does this close change anything that contradicts an open ticket, doc, or TIL entry? → Cross-reference or file a ticket.
    3. Is there a follow-up question or decision that needs routing to a human? → File a ticket with the `humans-only` label.
 
-   Green-light only when all three are "no" or "filed #N for it." (Addresses C-1, C-2, C-3, E-2 from [`docs/research/orchestration-failure-modes.md`](./research/orchestration-failure-modes.md), #627. Skill enforcement layer: M7 / #644.)
-5. **Research closes — file follow-up tickets for proposals.** If this is a research or spike ticket whose deliverable proposes concrete changes (new rules, doc updates, code modifications), file a follow-up DEV (or SPIKE) ticket for each distinct proposal before running the close sequence. A research close that ends with "here are N proposed changes" but no child issue is half-finished: the findings exist but have no path to implementation. Filing is not optional — a wrong ticket can be closed immediately. Cross-ref: scope-discipline failure mode taxonomy in [`docs/research/601-scope-discipline.md`](./research/601-scope-discipline.md), #615. (#621)
+   Green-light only when all three are "no" or "filed #N for it." (Addresses C-1, C-2, C-3, E-2 from [`docs/research/orchestration-failure-modes.md`](../research/orchestration-failure-modes.md), #627. Skill enforcement layer: M7 / #644.)
+5. **Research closes — file follow-up tickets for proposals.** If this is a research or spike ticket whose deliverable proposes concrete changes (new rules, doc updates, code modifications), file a follow-up DEV (or SPIKE) ticket for each distinct proposal before running the close sequence. A research close that ends with "here are N proposed changes" but no child issue is half-finished: the findings exist but have no path to implementation. Filing is not optional — a wrong ticket can be closed immediately. Cross-ref: scope-discipline failure mode taxonomy in [`docs/research/601-scope-discipline.md`](../research/601-scope-discipline.md), #615. (#621)
 6. **Surface `/next-best-action` — run it only with explicit user go-ahead.** The pre-close finding checklist answers six questions (bug/regression, process recurrence, doc contradiction, closing loop, deferred decision/external routing, error self-audit) and catches the findings most likely to evaporate at close time. But it's a token-heavy 2–3 minute pass, so **do not auto-run it and do not auto-skip it by duration**: at close, flag that it applies and run it *only* once the user approves. Don't gate on how long the turn took — a sub-minute close can still hide a fileable finding; the cost control is the approval gate, not a duration heuristic. (#644, #1279)
 7. **Pre-close error self-audit (mandatory — `copper-civet`):** Before the velocity log and closing commit, re-read your session history from the point you claimed the ticket to now and enumerate every loggable error (the `log-error` triggers — failed tool/Bash/git/`gh`/claim calls, hook blocks, denied permissions, schema/validation failures, *including* ones you retried and resolved). For each, confirm an `errors` row already exists (`sqlite3 ~/.lccjs/lccjs.db "SELECT id,error_type FROM errors WHERE ticket=N"`) or log it now via `npm run error:log`. Then state the outcome explicitly in your closing comment — one of *"error self-audit: N row(s) logged"* or *"error self-audit: no loggable errors this session."* This is the [Option D mechanism from #1117](#error-logging): `close.js` can't see the transcript, but you can, so the audit is yours to run. The explicit statement is what turns silence into a checkable acknowledgement — without it, "I hit no errors" and "I forgot to log" look identical (the #1108 repro). Reflexive case: if the audit catches an error you should have logged earlier, log it now (and, once #1118 lands, also log a `COMPLIANCE_FAIL` row recording that error logging was missed-then-caught).
 
-**The close sequence** (full protocol in [`puzzle-velocity.md`](./puzzle-velocity.md)):
+**The close sequence** (full protocol in [`puzzle-velocity.md`](../puzzle-velocity.md)):
 
 > **`npm run close` does not commit.** It only pushes what is already committed.
 > All changes must be in a commit before step 3 — a dirty working tree aborts
@@ -344,7 +344,7 @@ Do **not** `git commit --amend` to backfill the SHA — amend orphans the origin
 
 **After the push:**
 
-3. **Post a closing comment on the issue** — always, regardless of whether there is a tracker. For research tickets: 1–3 sentences summarising the finding and the DEV child (if filed). For DEV tickets: one line noting what changed and the commit SHA. Use an issue comment, not a body edit (comments are append-only; body edits race with parallel agents). If there is a tracker checkbox, update it in the same comment. **Use past-tense headings** so it is unambiguous that work is already done — e.g. "What was found:", "What was done:", "What changed:" — not tense-neutral labels like "Fix:" or "Root cause:" that read equally as to-do items (see [`do-this-not-that.md`](./do-this-not-that.md) → "Closing commits").
+3. **Post a closing comment on the issue** — always, regardless of whether there is a tracker. For research tickets: 1–3 sentences summarising the finding and the DEV child (if filed). For DEV tickets: one line noting what changed and the commit SHA. Use an issue comment, not a body edit (comments are append-only; body edits race with parallel agents). If there is a tracker checkbox, update it in the same comment. **Use past-tense headings** so it is unambiguous that work is already done — e.g. "What was found:", "What was done:", "What changed:" — not tense-neutral labels like "Fix:" or "Root cause:" that read equally as to-do items (see [`do-this-not-that.md`](../do-this-not-that.md) → "Closing commits").
 4. Mark any related TaskCreate tasks as complete via TaskUpdate.
 5. **Worktree teardown + main sync** — handled automatically by `npm run close` (confirms commit on `origin/main`, removes worktree + branch, then fast-forward-pulls the main checkout). Do **not** run `git pull` after close — close handles the sync. (#352) To avoid the cosmetic getcwd error entirely, run `node scripts/close.js N --branch <branch>` from the main repo root instead of `npm run close N` from inside the worktree. If you run from inside the worktree, the getcwd error is cosmetic — the close itself still succeeded; verify via `CLOSE OK` in stdout and do **not** re-run close on that basis. close.js prints `Shell re-root: cd <path>` just before exit; use that path if you need to issue further commands from main. (#352, #360, #379, #413) If using the fallback path, confirm first (`git branch -r --contains HEAD` → `origin/main`), then run the `&&`-gated chain above. This is **mandatory**: a worktree left after close looks like a live claim to every other agent and to `puzzle:status`.
 6. Report what changed in 1-2 sentences. Include the velocity Δ if it's interesting.
@@ -361,13 +361,13 @@ Do **not** `git commit --amend` to backfill the SHA — amend orphans the origin
 
 ## What I track in the velocity log
 
-One row per closed puzzle, written via `npm run velocity:log`. Full column reference: [`docs/velocity-schema.md`](./velocity-schema.md).
+One row per closed puzzle, written via `npm run velocity:log`. Full column reference: [`docs/velocity-schema.md`](../velocity-schema.md).
 
 ---
 
 ## Error logging
 
-When a non-trivial error occurs during puzzle work, log it to `~/.lccjs/lccjs.db` using `npm run error:log`. Full protocol: `~/.claude/skills/log-error/SKILL.md`. Schema reference: [`docs/errors-schema.md`](./errors-schema.md).
+When a non-trivial error occurs during puzzle work, log it to `~/.lccjs/lccjs.db` using `npm run error:log`. Full protocol: `~/.claude/skills/log-error/SKILL.md`. Schema reference: [`docs/errors-schema.md`](../errors-schema.md).
 
 **Log when:** a tool call fails with work impact, `npm run claim` fails, a git/gh/DB operation fails, or a hook blocks a commit.
 
@@ -505,7 +505,7 @@ inside a token like `AT_TODO`). Rules:
 - **phantom marker** — a `@todo` or `@inprogress` marker whose backing GitHub issue is already closed. Shows as `STALE` in `npm run puzzle:status`. Must be deleted from source; leaving it inflates the open-puzzle count and misleads other agents.
 - **fruit identity** — the per-session agent name (APPLE, BANANA, CHERRY, …) used as the worktree branch prefix and the `agent` column in the velocity log. Assigned by the human orchestrator via `--as <fruit>` on `npm run claim`; never auto-named (#386).
 - **`closed_commit`** — the git SHA of the closing commit. Left empty in the velocity row because `git rebase` rewrites the SHA before push, orphaning any pre-push capture. Recover post-push: `git log --grep "Closes #N" -1 --format=%h`.
-- **claim ref** — `refs/claims/issue-N`, a server-side advisory lock staked on the remote at claim and deleted at close, so two agents in *separate clones* can't claim the same issue. A session that dies before closing strands it; `npm run claim` then warns with a `git push origin :refs/claims/issue-N` sweep command. When (and when not) to run that sweep — and the live-lock hazard if you sweep an actively-worked issue — is in [`docs/claim-ref-housekeeping.md`](./claim-ref-housekeeping.md).
+- **claim ref** — `refs/claims/issue-N`, a server-side advisory lock staked on the remote at claim and deleted at close, so two agents in *separate clones* can't claim the same issue. A session that dies before closing strands it; `npm run claim` then warns with a `git push origin :refs/claims/issue-N` sweep command. When (and when not) to run that sweep — and the live-lock hazard if you sweep an actively-worked issue — is in [`docs/claim-ref-housekeeping.md`](../claim-ref-housekeeping.md).
 
 ---
 

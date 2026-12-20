@@ -55,7 +55,7 @@ on:
       - 'docs/cuh63-line-length-silent-split-bug-report.md'
       - 'docs/cuh63-o-assemble-exit-code-bug-report.md'
       # workflow docs
-      - 'docs/claude_workflow.md'
+      - 'docs/archive/claude_workflow.md'
       # build script itself
       - 'scripts/build-site.js'
   workflow_dispatch:

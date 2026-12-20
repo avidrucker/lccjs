@@ -153,7 +153,7 @@ the second. The third needs no annotation.
   the sequencing-constraint check described in §3 above. The protocol is defined here;
   the skill update is a separate WRITER task.
 - **File a child ticket** to add `sequenced` to the GitHub label set and document it
-  in `docs/claude_workflow.md`. Without the label, the cheap pre-filter in §3 can't
+  in `docs/archive/claude_workflow.md`. Without the label, the cheap pre-filter in §3 can't
   work.
 - The `puzzle-clusters.csv` heuristic (§4) is currently sparse. As more tickets are
   filed and clusters identified, the cluster file should grow to cover the active

@@ -13,7 +13,7 @@ Produce lccjs' authoritative end-to-end ticket-lifecycle spec (every phase: trig
 - The ONLY sanctioned difference between repos is the invocation surface (`npm run <cmd>` vs `pmtools <cmd>`). Anything else that differs is a **finding** → file a follow-up ticket; never silently "reconcile" it.
 
 ## Your sources — derive the spec from the CODE/scripts, not from memory
-- `docs/claude_workflow.md` — the canonical workflow protocol (per-puzzle phases, claim mechanics, the close sequence, tool-failure discipline). Start here, but cross-check it against the scripts below — the doc may lag the code.
+- `docs/archive/claude_workflow.md` — the canonical workflow protocol (per-puzzle phases, claim mechanics, the close sequence, tool-failure discipline). Start here, but cross-check it against the scripts below — the doc may lag the code.
 - `scripts/close.js` — the real close ordering and guards (velocity-row guard, keyword/subject guard, marker-deleted scan, on-origin-main gate, the detached-subprocess teardown). This is the authoritative ordering for the close phase.
 - `scripts/claim.js` — identity (`--as <fruit>`), worktree stake, claim mechanics, marker flip.
 - `scripts/velocity-log.js`, the preflight script, and the `npm run` wiring in `package.json` (`claim` / `preflight` / `velocity:log` / `close` → which script each maps to, and the `--` arg-forwarding quirk).

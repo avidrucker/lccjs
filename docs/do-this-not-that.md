@@ -21,12 +21,12 @@ New here and asking "what can go wrong with worktrees / parallel agents?" — st
 - [Adding an npm dep in a worktree](#adding-an-npm-dep-in-a-worktree) — never `--ignore-scripts` (also [`project-gotchas.md` §7](./project-gotchas.md)).
 
 **The protocol & the hard rules (canonical homes — not duplicated here):**
-- [`claude_workflow.md`](./claude_workflow.md) — the full per-puzzle protocol: claim mechanics, the close sequence, the pre-close error self-audit.
+- [`claude_workflow.md`](./archive/claude_workflow.md) — the full per-puzzle protocol: claim mechanics, the close sequence, the pre-close error self-audit.
 - [`RULES.md`](../RULES.md) — the hard rules: worktree-per-task, one-commit close, and the rest.
 
 **Two footguns that are easy to re-learn:**
 1. **The worktree-write trap** (#1169) — calling Write/Edit/Patch with a **main-checkout absolute path** while working a claimed worktree strands the new file *untracked on `main`*; the only symptom is a later `git add … did not match any files` in the worktree. Write to the worktree's own path instead. Full entry under [Worktree discipline](#worktree-discipline). (Hit FIG #1130, INCABERRY #1162, ELDERBERRY #1167 in one day.)
-2. **`npm run close` exiting 1 after `CLOSE OK` is success** — a `getcwd` / `could not get current working directory` error printed *after* the `CLOSE OK` line is cosmetic: the close already completed and the worktree's cwd vanished from under the shell. Do **not** re-run close on that basis — verify `CLOSE OK` in stdout and move on. To avoid the error entirely, run `node scripts/close.js N --branch <branch>` from the main repo root instead of `npm run close N` from inside the worktree. Canonical: [`claude_workflow.md`](./claude_workflow.md) close sequence. (Distinct from the *manual* remove-from-inside case under [Worktree discipline](#worktree-discipline).)
+2. **`npm run close` exiting 1 after `CLOSE OK` is success** — a `getcwd` / `could not get current working directory` error printed *after* the `CLOSE OK` line is cosmetic: the close already completed and the worktree's cwd vanished from under the shell. Do **not** re-run close on that basis — verify `CLOSE OK` in stdout and move on. To avoid the error entirely, run `node scripts/close.js N --branch <branch>` from the main repo root instead of `npm run close N` from inside the worktree. Canonical: [`claude_workflow.md`](./archive/claude_workflow.md) close sequence. (Distinct from the *manual* remove-from-inside case under [Worktree discipline](#worktree-discipline).)
 
 ---
 
@@ -241,7 +241,7 @@ New here and asking "what can go wrong with worktrees / parallel agents?" — st
 
 - **Do:** write `[your email]`, `[Prof. Dos Reis's email]`, `[sender email]` whenever an address, token, or other PII would otherwise appear in a GitHub issue body, comment, or commit message.
 - **Don't:** paste a real email address, API key, password, OAuth/personal-access token, phone number, or other personally identifying detail into issue bodies, comments, or commit messages.
-- **Why:** GitHub issues, comments, and commits are public and indexed by web crawlers — a leaked address or token is permanent even after deletion. Repo *files* meant as offline artifacts (e.g. `docs/cuh63-*.md`) may carry real author attribution; inline issue/comment/commit text never does. (origin #537, audit #1007; durable rule: `RULES.md` #22; full policy: `docs/claude_workflow.md` → "What NOT to post publicly")
+- **Why:** GitHub issues, comments, and commits are public and indexed by web crawlers — a leaked address or token is permanent even after deletion. Repo *files* meant as offline artifacts (e.g. `docs/cuh63-*.md`) may carry real author attribution; inline issue/comment/commit text never does. (origin #537, audit #1007; durable rule: `RULES.md` #22; full policy: `docs/archive/claude_workflow.md` → "What NOT to post publicly")
 
 ---
 

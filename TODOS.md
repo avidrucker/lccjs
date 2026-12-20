@@ -19,7 +19,7 @@ This file is the current actionable backlog. Completed historical refactor steps
 
 ## Parallel-Agent Coordination
 
-- [x] agent identity on worktree branches: self-assigned fruit names for parallel-agent visibility (#179 closed — `scripts/claim.js` / `npm run claim`, `puzzle-status.js` agent attribution, convention in `docs/claude_workflow.md` + `docs/design-agent-worktree-identity.md`)
+- [x] agent identity on worktree branches: self-assigned fruit names for parallel-agent visibility (#179 closed — `scripts/claim.js` / `npm run claim`, `puzzle-status.js` agent attribution, convention in `docs/archive/claude_workflow.md` + `docs/design-agent-worktree-identity.md`)
 - [x] make claim auto session-scoped: stop reassigning a still-alive agent's fruit via a `<fruit>/session` sentinel branch (#194 closed — `dbe180d` — sentinel branch + branch-namespace scan in `takenFruits()` + 7-day stale sweep; 8 new unit tests). Surfaced by the #193 spike → `docs/research/claim-fruit-session-scope.md`.
 - [x] document worktree/claim naming + mandatory `--as` for concurrent fan-out, correct the "branch namespace is the source of truth" claim, and add the `[A-Za-z0-9._-]`-only naming rule that keeps the pdd-gate excludes working (#195 closed — folds #232)
 - [x] claim.js silently auto-fruits when local main is stale — ignores `CLAUDE_AGENT_NAME` on a pre-#212 checkout (#228 closed — stale-main guard in `scripts/claim.js`: fetch + `rev-list main..origin/main`, abort with a pull hint unless `--allow-stale-main`; pure `assessBaseStaleness()` seam + tests). Surfaced by #223.
