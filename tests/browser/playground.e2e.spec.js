@@ -1,8 +1,8 @@
 // Playground end-to-end tests — requires Playwright + a built bundle.
 //
 // Install once:
-//   npm install
-//   npx playwright install chromium
+//   pnpm install
+//   pnpm exec playwright install chromium
 //
 // Run:
 //   npm run test:browser

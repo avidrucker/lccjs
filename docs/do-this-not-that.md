@@ -74,9 +74,9 @@ New here and asking "what can go wrong with worktrees / parallel agents?" — st
 
 **Let install scripts run; never `--ignore-scripts`**
 
-- **Do:** `npm install <pkg> --save-dev` in the worktree (let native builds run), then commit `package.json` + `package-lock.json` and run `npm install` on the main checkout to sync it.
+- **Do:** `pnpm add -D <pkg>` in the worktree (let native builds run), then commit `package.json` + `pnpm-lock.yaml` and run `pnpm install` on the main checkout to sync it. If the new package has a build script, add it to `allowBuilds` in `pnpm-workspace.yaml`.
 - **Don't:** add `--ignore-scripts` to dodge Playwright's browser download — it also skips `better-sqlite3`'s native build, so `npm test` then reds ~16 db-touching suites with `Could not locate the bindings file` (install exits 0, so it looks like a regression but isn't).
-- **Why:** see [`docs/project-gotchas.md`](./project-gotchas.md) §7. If you already ran `--ignore-scripts`, recover with `npm rebuild better-sqlite3`. (#1252 / #1256)
+- **Why:** see [`docs/project-gotchas.md`](./project-gotchas.md) §7. If you already ran `--ignore-scripts`, recover with `pnpm rebuild better-sqlite3`. (#1252 / #1256)
 
 ---
 

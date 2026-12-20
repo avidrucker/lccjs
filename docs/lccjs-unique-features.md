@@ -35,7 +35,7 @@ yet implemented — these are called out explicitly so nothing here is oversold.
 | [Syntax-highlighting tooling](#7-syntax-highlighting-tooling) | Shipped | Lezer grammar + Shiki themes |
 | [LCC+ extended toolchain](#8-lcc-extended-toolchain) | Shipped (no linker yet) | `node src/plus/lccplus.js file.ap` |
 | [Programmatic in-memory API](#9-programmatic-in-memory-api) | Shipped | `require('...')` — see `docs/api.md` |
-| [Zero runtime dependencies](#10-zero-runtime-dependencies) | Shipped | `npm install` (dev deps only) |
+| [Zero runtime dependencies](#10-zero-runtime-dependencies) | Shipped | `pnpm install` (dev deps only) |
 | [Oracle differential test suite](#11-oracle-differential-testing) | Shipped | `npm run test:oracle` |
 | LCC+ linker (multi-module `.ap`) | **Planned** | — not yet implemented |
 
@@ -241,11 +241,11 @@ playground).
 ## 10. Zero runtime dependencies
 
 **What it is.** The toolchain is pure Node.js with **no runtime dependencies** —
-Node ≥18 is all you need to run any of it. `npm install` pulls only *dev* deps
+Node ≥18 is all you need to run any of it. `pnpm install` pulls only *dev* deps
 (jest, webpack, etc.) for building and testing. Nothing to compile, no native
 add-ons.
 
-**How to invoke.** `npm install` once (for dev/test tooling), then run any CLI
+**How to invoke.** `pnpm install` once (for dev/test tooling), then run any CLI
 entry point directly with `node`.
 
 **Status.** **Shipped.**

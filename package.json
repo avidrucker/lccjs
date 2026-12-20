@@ -1,7 +1,8 @@
 {
   "name": "lccjs",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.0.0",
+    "npm": "please-use-pnpm-install"
   },
   "scripts": {
     "test": "jest --runInBand tests/new",
