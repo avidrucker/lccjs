@@ -1,5 +1,7 @@
 # Claude Workflow — what an AI agent does for each puzzle
 
+> **Paused (Avi asked for this, 2026-12-19):** this process is off for all agents. See the notice in [`CLAUDE.md`](../CLAUDE.md) → "Project workflow" for how to work while it is paused.
+
 _Audience: AI agents, contributors · Tier: required_
 
 **Why this file exists (vs. `CLAUDE.md`):** `CLAUDE.md` is the lean, always-in-context

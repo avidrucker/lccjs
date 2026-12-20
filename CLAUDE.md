@@ -69,6 +69,8 @@ A central activity here is differential testing against the **original LCC binar
 
 ## Project workflow (non-obvious, enforced by convention)
 
+> **Paused (Avi asked for this, 2026-12-19):** the puzzle / pmtools process is off for all agents until Avi turns it back on: claims (`npm run claim`), `npm run close`, velocity and error logging, `@todo`/`@inprogress` markers, and puzzle scans. Its rules moved to [`retired-rules.md`](./retired-rules.md). Work each task in its own worktree and branch, commit with Conventional Commits and a `Closes #N` footer, and land it with `git push origin HEAD:main`. The rest of this section and `docs/claude_workflow.md` describe the paused process.
+
 This repo runs a **Puzzle-Driven Development** discipline with multiple agents working concurrently. Before doing any puzzle work, **read [`docs/claude_workflow.md`](./docs/claude_workflow.md)** — it owns the full protocol (the per-puzzle phases, worktree claim mechanics, the close sequence, tool-failure discipline, and the PDD-scan `at_todo` trap). The skill inventory at **[`docs/skills.md`](./docs/skills.md)** lists every Claude Code skill used in this project, what it does, and when to invoke it. The essentials for orientation:
 
 - **Worktree-per-task is the expected default**, even for small/docs edits — multiple agents touch this repo at once. Run `git worktree list` first to avoid clobbering, and close trunk-based via `git push origin HEAD:main`.
