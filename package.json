@@ -28,7 +28,7 @@
     "audit:closes": "node scripts/audit-closes.js",
     "file-issue": "node scripts/file-issue.js",
     "lccrun": "bash scripts/lccrun.sh",
-    "build": "npm run build:browser && npm run build:site",
+    "build": "pnpm run build:browser && pnpm run build:site",
     "build:site": "node scripts/build-site.js",
     "glossary:check": "node scripts/check-glossary-symbols.js",
     "build:browser": "webpack --config webpack.browser.config.js",
