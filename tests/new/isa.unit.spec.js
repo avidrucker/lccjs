@@ -146,11 +146,33 @@ describe('disassembled text reassembles to the same word', () => {
   });
 
   // Known gap: the disassembler prints shifts without their count, so
-  // `srl r6, 9` comes back as `srl sp`, which reassembles with the default
-  // count of 1 (#1599). Remove `.failing` when the disassembler prints the count.
-  test.failing.each(SHIFT_SAMPLES)('%s r6, 9 (shift count is dropped)', (m) => {
+  // #1599: `srl r6, 9` came back as `srl sp`, which reassembles with the
+  // default count of 1. The disassembler now prints the count, always (count 1
+  // included: explicit beats relying on the assembler default).
+  test.each(SHIFT_SAMPLES)('%s r6, 9 round-trips (count printed)', (m) => {
     const word = encode(`${m} r6, 9`);
     const { mnemonic, operands } = disassemble(word);
+    expect(operands).toBe('sp, 9');
+    expect(encode(`${mnemonic} ${operands}`)).toBe(word);
+  });
+
+  const SHIFT_COUNTS = SHIFT_SAMPLES.flatMap(([m]) => Array.from({ length: 16 }, (_, ct) => [m, ct]));
+  test.each(SHIFT_COUNTS)('%s r1, %i round-trips', (m, ct) => {
+    const word = encode(`${m} r1, ${ct}`);
+    const { mnemonic, operands } = disassemble(word);
+    expect([mnemonic, operands]).toEqual([m, `r1, ${ct}`]);
+    expect(encode(`${mnemonic} ${operands}`)).toBe(word);
+  });
+
+  // Control: the other extended forms print as before (one or two registers).
+  test.each([
+    ['push r3', 'push', 'r3'], ['pop r3', 'pop', 'r3'],
+    ['mul r1, r2', 'mul', 'r1, r2'], ['div r1, r2', 'div', 'r1, r2'], ['rem r1, r2', 'rem', 'r1, r2'],
+    ['or r1, r2', 'or', 'r1, r2'], ['xor r1, r2', 'xor', 'r1, r2'], ['mvr r1, r2', 'mvr', 'r1, r2'],
+    ['sext r1, r2', 'sext', 'r1, r2'],
+  ])('control: %s prints unchanged and round-trips', (line, mnemonic, operands) => {
+    const word = encode(line);
+    expect(disassemble(word)).toEqual({ mnemonic, operands });
     expect(encode(`${mnemonic} ${operands}`)).toBe(word);
   });
 });

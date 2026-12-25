@@ -410,12 +410,14 @@ class Disassembler {
     disassembleSTR(word) { return this.disassembleMemOffset6('str', word); }
 
     // Extended group (opcode 10); the eopcode in bits 4-0 picks the instruction.
-    // push/pop/srl/sra/sll/rol/ror print one register; mul/div/rem/or/xor/mvr/sext
-    // print two. The shift count (bits 8-5) is not printed.
+    // push/pop print one register; mul/div/rem/or/xor/mvr/sext print two;
+    // srl/sra/sll/rol/ror print the register and the count (bits 8-5), always,
+    // so the line reassembles to the same word (#1599).
     disassembleCase10(word) {
         const row = EXT_BY_EOP[field('eopcode', word)];
         if (!row) return { mnemonic: '???', operands: '' };
         const first = this.reg(field('reg9', word));
+        if (row.form === 'shift') return { mnemonic: row.mnemonic, operands: `${first}, ${field('ct', word)}` };
         const twoRegisters = row.form === 'regPair' || row.form === 'move';
         const operands = twoRegisters ? `${first}, ${this.reg(field('reg6', word))}` : `${first}`;
         return { mnemonic: row.mnemonic, operands };
