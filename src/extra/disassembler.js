@@ -160,6 +160,20 @@ class Disassembler {
                 continue; // No need to process further
             }
 
+            // A pc-relative word whose target lies outside the program is almost
+            // certainly data reached as code (#1601): print it as `.word`, with a
+            // comment saying what it would decode to, and keep going.
+            const outside = this.outOfRangeTarget(currentAddress, word);
+            if (outside) {
+                const entry = this.WIPDisassembly[currentAddress];
+                entry.mnemonic = '.word';
+                entry.value = this.toSigned16Bit(word);
+                entry.comment = `decodes as ${outside.mnemonic} to address ${outside.target}, outside the program`;
+                if (this.labels[currentAddress]) entry.label = this.labels[currentAddress];
+                this.enqueueNextAddress(currentAddress);
+                continue;
+            }
+
             // Disassemble Instruction
             const { mnemonic, operands } = this.disassembleInstruction(currentAddress, word);
 
@@ -253,7 +267,7 @@ class Disassembler {
             switch (entry.mnemonic) {
                 case '.string': return `.string ${JSON.stringify(entry.value)}`;
                 case '.zero':   return `.zero ${entry.count}`;
-                case '.word':   return `.word ${entry.value}`;
+                case '.word':   return `.word ${entry.value}` + (entry.comment ? ` ; ${entry.comment}` : '');
                 default:        return entry.mnemonic;
             }
         }
@@ -264,6 +278,23 @@ class Disassembler {
             return '; Empty label';
         }
         return '';
+    }
+
+    // For a pc-relative instruction (br*, ld, st, lea, bl) whose target address
+    // is not a word of the program, returns { mnemonic, target }; else null.
+    // Labels can only be placed on words of the program (#1601).
+    outOfRangeTarget(address, word) {
+        const opcode = field('opcode', word);
+        let mnemonic;
+        let offsetField = 'pcoffset9';
+        if (opcode === 0x0) mnemonic = this.getBranchMnemonic(field('reg9', word));
+        else if (opcode === 0x2) mnemonic = 'ld';
+        else if (opcode === 0x3) mnemonic = 'st';
+        else if (opcode === 0xE) mnemonic = 'lea';
+        else if (opcode === 0x4 && field('bit11', word) === 1) { mnemonic = 'bl'; offsetField = 'pcoffset11'; }
+        else return null;
+        const target = this.pcTarget(address, word, offsetField);
+        return target < this.machineWords.length ? null : { mnemonic, target };
     }
 
     // Assigns a label to an address based on its type ('code' or 'data')
