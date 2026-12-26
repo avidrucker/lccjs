@@ -333,6 +333,7 @@ class LCC {
     console.log('   Note: -t, -x, -f are forwarded to interactive mode; -m and -r are not');
     console.log('         (-m/-r are post-run batch dumps; interactive mode has no batch path)');
     console.log('   -v / --verbose: verbose output (assembler, interpreter, and linker)');
+    console.log('   --plain-core: run every instruction through the readable reference step() loop (same results, slower)');
     console.log('   --explain: append a student-friendly explanation to known errors');
     console.log('   --show-err-id: show a unique, citable error ID (e.g. asm-014) inline; off by default, combinable with --explain');
     console.log('        (full error-ID catalog + stability policy: docs/error-ids.md)');
@@ -413,6 +414,13 @@ class LCC {
           case '-v':
           case '--verbose':
             this.options.verbose = true;
+            break;
+          case '--plain-core':
+            // Run every instruction through the readable reference step()
+            // instead of the fast core (src/core/fastcore.js). Results are the
+            // same either way; this is for teaching and for ruling out the
+            // fast core when investigating a bug (#1650).
+            this.options.plainCore = true;
             break;
           case '--explain':
             // Opt-in student-friendly error explanations (#1096). Combinable
@@ -551,6 +559,9 @@ class LCC {
 
     // Wire -v/--verbose flag
     interpreter.verboseModeOn = !!this.options.verbose;
+
+    // Wire --plain-core flag (#1650): force the reference step() loop
+    if (this.options.plainCore) interpreter.useFastCore = false;
 
     // Wire -t flag: enable per-step trace output and attach sourceMap when available
     interpreter.traceMode = !!this.options.trace;
