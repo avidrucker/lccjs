@@ -326,6 +326,30 @@ class Interpreter {
   }
 
   // Execute an in-memory executable buffer without requiring sibling files on disk.
+  // writePostRunDisplays(runtimeOptions) — the -m (memory) and -r (register)
+  // displays printed after a program ends (oracle parity). One method so both
+  // run paths reach it: executeBuffer() calls it, and so does the CLI after
+  // run() (#1628 — the CLI path used to skip it, so -r/-m printed nothing).
+  writePostRunDisplays(runtimeOptions = this.options) {
+    if (runtimeOptions.memDisplay) {
+      let text = '\n---------------------------------------------- Memory display\n';
+      for (let addr = this.loadPoint; addr <= this.memMax; addr++) {
+        const word = this.mem[addr];
+        text += `${addr.toString(16).padStart(4, '0')}: ${word.toString(16).padStart(4, '0')}\n`;
+      }
+      text += '--------------------------------------- End of memory display\n';
+      this.writeOutput(text); // one write (see executeSOUT)
+    }
+    if (runtimeOptions.regDisplay) {
+      const nzcv = `${this.n}${this.z}${this.c}${this.v}`;
+      this.writeOutput('\n-------------------------------------------- Register display\n');
+      this.writeOutput(`pc = ${h4(this.pc)}  ir = ${h4(this.ir)}  NZCV = ${nzcv}\n`);
+      this.writeOutput(`r0 = ${h4(this.r[0])}  r1 = ${h4(this.r[1])}  r2 = ${h4(this.r[2])}  r3 = ${h4(this.r[3])}  \n`);
+      this.writeOutput(`r4 = ${h4(this.r[4])}  fp = ${h4(this.r[5])}  sp = ${h4(this.r[6])}  lr = ${h4(this.r[7])}  \n`);
+      this.writeOutput('------------------------------------- End of register display\n');
+    }
+  }
+
   executeBuffer(buffer, options = {}) {
     const {
       inputFileName = this.inputFileName,
@@ -372,23 +396,7 @@ class Interpreter {
       try {
         this.run();
         // Post-run displays (oracle parity: -m and -r flags)
-        if (runtimeOptions.memDisplay) {
-          let text = '\n---------------------------------------------- Memory display\n';
-          for (let addr = this.loadPoint; addr <= this.memMax; addr++) {
-            const word = this.mem[addr];
-            text += `${addr.toString(16).padStart(4, '0')}: ${word.toString(16).padStart(4, '0')}\n`;
-          }
-          text += '--------------------------------------- End of memory display\n';
-          this.writeOutput(text); // one write (see executeSOUT)
-        }
-        if (runtimeOptions.regDisplay) {
-          const nzcv = `${this.n}${this.z}${this.c}${this.v}`;
-          this.writeOutput('\n-------------------------------------------- Register display\n');
-          this.writeOutput(`pc = ${h4(this.pc)}  ir = ${h4(this.ir)}  NZCV = ${nzcv}\n`);
-          this.writeOutput(`r0 = ${h4(this.r[0])}  r1 = ${h4(this.r[1])}  r2 = ${h4(this.r[2])}  r3 = ${h4(this.r[3])}  \n`);
-          this.writeOutput(`r4 = ${h4(this.r[4])}  fp = ${h4(this.r[5])}  sp = ${h4(this.r[6])}  lr = ${h4(this.r[7])}  \n`);
-          this.writeOutput('------------------------------------- End of register display\n');
-        }
+        this.writePostRunDisplays(runtimeOptions);
       } finally {
         this.allowRuntimeDebugging = false;
       }
