@@ -19,15 +19,37 @@ const {
 } = require('../utils/fileArtifacts');
 const { AssemblerError } = require('../utils/errors');
 const {
-  OPCODE_BR: OP_BR, OPCODE_ADD: OP_ADD, OPCODE_LD: OP_LD, OPCODE_ST: OP_ST,
-  OPCODE_BL: OP_BL, OPCODE_AND: OP_AND, OPCODE_LDR: OP_LDR, OPCODE_STR: OP_STR,
-  OPCODE_CMP: OP_CMP, OPCODE_NOT: OP_NOT, OPCODE_EXT: OP_EXT, OPCODE_SUB: OP_SUB,
-  OPCODE_JMP: OP_JMP, OPCODE_MVI: OP_MVI, OPCODE_LEA: OP_LEA, OPCODE_TRAP: OP_TRAP,
-  TRAP_NL, TRAP_DOUT, TRAP_UDOUT, TRAP_HOUT, TRAP_AOUT, TRAP_SOUT,
-  TRAP_DIN, TRAP_HIN, TRAP_AIN, TRAP_SIN, TRAP_M, TRAP_R, TRAP_S, TRAP_BP,
-  EOP_PUSH, EOP_POP, EOP_SRL, EOP_SRA, EOP_SLL, EOP_ROL, EOP_ROR,
-  EOP_MUL, EOP_DIV, EOP_REM, EOP_OR, EOP_XOR, EOP_MVR, EOP_SEXT,
+  OPCODE_BL: OP_BL, OPCODE_CMP: OP_CMP, OPCODE_EXT: OP_EXT, OPCODE_JMP: OP_JMP,
+  OPCODE_MVI: OP_MVI, OPCODE_TRAP: OP_TRAP, EOP_MVR,
 } = require('./constants');
+const { put, INSTRUCTIONS, BRANCH_CODES } = require('./isa');
+// ISA rows by mnemonic (cea reuses the add row).
+const ISA_ROW = Object.fromEntries(INSTRUCTIONS.map((row) => [row.mnemonic, row]));
+// For each operand form, how to make an instance's encoder for a row.
+const FORM_ENCODERS = {
+  branch:      (a, row) => (ops) => a.assembleBR(row.mnemonic, ops),
+  move:        (a, row) => (ops) => a.assembleMOV(row.mnemonic, ops),
+  alu3:        (a, row) => (ops) => a.assembleAluThree(row, ops),
+  cmp:         (a) => (ops) => a.assembleCMP(ops),
+  regPair:     (a, row) => (ops) => a.assembleRegPair(row, ops),
+  shift:       (a, row) => (ops) => a.assembleShift(row, ops),
+  stack:       (a, row) => (ops) => a.assembleStack(row, ops),
+  pcRel9:      (a, row) => (ops) => a.assemblePcRel9(row, ops),
+  memOffset6:  (a, row) => (ops) => a.assembleMemOffset6(row, ops),
+  cea:         (a) => (ops) => a.assembleCEA(ops),
+  bl:          (a) => (ops) => a.assembleBL(ops),
+  baseOffset6: (a, row) => (ops) => a.assembleBaseOffset6(row, ops),
+  ret:         (a) => (ops) => a.assembleRET(ops),
+  // halt and nl take no operand: their machine word is a constant.
+  trap:        (a, row) => (row.constant
+    ? (_ops) => OP_TRAP | put('trapvec', row.vector)
+    : (ops) => a.assembleTrap(ops, row.vector)),
+};
+const CORE_TABLE_SPEC = INSTRUCTIONS.map((row) => {
+  const bind = FORM_ENCODERS[row.form];
+  if (!bind) throw new Error(`isa.js row '${row.mnemonic}' has unknown form '${row.form}'`);
+  return { row, bind };
+});
 
 const { fatalExit, cliErrorExit } = require('../utils/cliExit');
 const { suggestClosest } = require('../utils/suggest');
@@ -68,79 +90,18 @@ class Assembler {
   }
 
   _buildCoreTable() {
-    return {
-      // BR family — mnemonic passed through for condition-code lookup
-      'br':    { encoder: (ops) => this.assembleBR('br',   ops), operandShape: 'label' },
-      'bral':  { encoder: (ops) => this.assembleBR('bral', ops), operandShape: 'label' },
-      'brz':   { encoder: (ops) => this.assembleBR('brz',  ops), operandShape: 'label' },
-      'bre':   { encoder: (ops) => this.assembleBR('bre',  ops), operandShape: 'label' },
-      'brnz':  { encoder: (ops) => this.assembleBR('brnz', ops), operandShape: 'label' },
-      'brne':  { encoder: (ops) => this.assembleBR('brne', ops), operandShape: 'label' },
-      'brn':   { encoder: (ops) => this.assembleBR('brn',  ops), operandShape: 'label' },
-      'brp':   { encoder: (ops) => this.assembleBR('brp',  ops), operandShape: 'label' },
-      'brlt':  { encoder: (ops) => this.assembleBR('brlt', ops), operandShape: 'label' },
-      'brgt':  { encoder: (ops) => this.assembleBR('brgt', ops), operandShape: 'label' },
-      'brc':   { encoder: (ops) => this.assembleBR('brc',  ops), operandShape: 'label' },
-      'brb':   { encoder: (ops) => this.assembleBR('brb',  ops), operandShape: 'label' },
-      // MOV family — mnemonic passed through for dispatch
-      'mov':   { encoder: (ops) => this.assembleMOV('mov', ops), operandShape: 'dr, sr|imm9' },
-      'mvi':   { encoder: (ops) => this.assembleMOV('mvi', ops), operandShape: 'dr, imm9' },
-      'mvr':   { encoder: (ops) => this.assembleMOV('mvr', ops), operandShape: 'dr, sr' },
-      // Arithmetic / logic
-      'add':   { encoder: (ops) => this.assembleADD(ops),  operandShape: 'dr, sr1, sr2|imm5' },
-      'sub':   { encoder: (ops) => this.assembleSUB(ops),  operandShape: 'dr, sr1, sr2|imm5' },
-      'cmp':   { encoder: (ops) => this.assembleCMP(ops),  operandShape: 'sr1, sr2|imm5' },
-      'and':   { encoder: (ops) => this.assembleAND(ops),  operandShape: 'dr, sr1, sr2|imm5' },
-      'not':   { encoder: (ops) => this.assembleNOT(ops),  operandShape: 'dr, sr' },
-      'or':    { encoder: (ops) => this.assembleOR(ops),   operandShape: 'dr, sr' },
-      'xor':   { encoder: (ops) => this.assembleXOR(ops),  operandShape: 'dr, sr' },
-      'sext':  { encoder: (ops) => this.assembleSEXT(ops), operandShape: 'dr, sr' },
-      'mul':   { encoder: (ops) => this.assembleMUL(ops),  operandShape: 'dr, sr' },
-      'div':   { encoder: (ops) => this.assembleDIV(ops),  operandShape: 'dr, sr' },
-      'rem':   { encoder: (ops) => this.assembleREM(ops),  operandShape: 'dr, sr' },
-      // Shifts / rotates
-      'srl':   { encoder: (ops) => this.assembleSRL(ops),  operandShape: 'sr[, ct]' },
-      'sra':   { encoder: (ops) => this.assembleSRA(ops),  operandShape: 'sr[, ct]' },
-      'sll':   { encoder: (ops) => this.assembleSLL(ops),  operandShape: 'sr[, ct]' },
-      'rol':   { encoder: (ops) => this.assembleROL(ops),  operandShape: 'sr[, ct]' },
-      'ror':   { encoder: (ops) => this.assembleROR(ops),  operandShape: 'sr[, ct]' },
-      // Stack
-      'push':  { encoder: (ops) => this.assemblePUSH(ops), operandShape: 'sr' },
-      'pop':   { encoder: (ops) => this.assemblePOP(ops),  operandShape: 'dr' },
-      // Memory
-      'ld':    { encoder: (ops) => this.assembleLD(ops),   operandShape: 'dr, label' },
-      'st':    { encoder: (ops) => this.assembleST(ops),   operandShape: 'sr, label' },
-      'ldr':   { encoder: (ops) => this.assembleLDR(ops),  operandShape: 'dr, baser, offset6' },
-      'str':   { encoder: (ops) => this.assembleSTR(ops),  operandShape: 'sr, baser, offset6' },
-      'lea':   { encoder: (ops) => this.assembleLEA(ops),  operandShape: 'dr, label' },
-      'cea':   { encoder: (ops) => this.assembleCEA(ops),  operandShape: 'dr, imm5' },
-      // Control flow
-      'call':  { encoder: (ops) => this.assembleBL(ops),   operandShape: 'label' },
-      'jsr':   { encoder: (ops) => this.assembleBL(ops),   operandShape: 'label' },
-      'bl':    { encoder: (ops) => this.assembleBL(ops),   operandShape: 'label' },
-      'jsrr':  { encoder: (ops) => this.assembleBLR(ops),  operandShape: 'baser[, offset6]' },
-      'blr':   { encoder: (ops) => this.assembleBLR(ops),  operandShape: 'baser[, offset6]' },
-      'jmp':   { encoder: (ops) => this.assembleJMP(ops),  operandShape: 'baser[, offset6]' },
-      'ret':   { encoder: (ops) => this.assembleRET(ops),  operandShape: '[offset6]' },
-      // No-operand traps (constant machine word)
-      'halt':  { encoder: (_ops) => OP_TRAP,             operandShape: '(none)' },
-      'nl':    { encoder: (_ops) => OP_TRAP | TRAP_NL,   operandShape: '(none)' },
-      // Register-bearing traps
-      'dout':  { encoder: (ops) => this.assembleTrap(ops, TRAP_DOUT),  operandShape: '[sr]' },
-      'udout': { encoder: (ops) => this.assembleTrap(ops, TRAP_UDOUT), operandShape: '[sr]' },
-      'hout':  { encoder: (ops) => this.assembleTrap(ops, TRAP_HOUT),  operandShape: '[sr]' },
-      'aout':  { encoder: (ops) => this.assembleTrap(ops, TRAP_AOUT),  operandShape: '[sr]' },
-      'sout':  { encoder: (ops) => this.assembleTrap(ops, TRAP_SOUT),  operandShape: '[sr]' },
-      'din':   { encoder: (ops) => this.assembleTrap(ops, TRAP_DIN),   operandShape: '[sr]' },
-      'hin':   { encoder: (ops) => this.assembleTrap(ops, TRAP_HIN),   operandShape: '[sr]' },
-      'ain':   { encoder: (ops) => this.assembleTrap(ops, TRAP_AIN),   operandShape: '[sr]' },
-      'sin':   { encoder: (ops) => this.assembleTrap(ops, TRAP_SIN),   operandShape: '[sr]' },
-      'm':     { encoder: (ops) => this.assembleTrap(ops, TRAP_M),     operandShape: '[sr]' },
-      'r':     { encoder: (ops) => this.assembleTrap(ops, TRAP_R),     operandShape: '[sr]' },
-      's':     { encoder: (ops) => this.assembleTrap(ops, TRAP_S),     operandShape: '[sr]' },
-      'bp':    { encoder: (ops) => this.assembleTrap(ops, TRAP_BP),    operandShape: '(none)' },
-    };
+    // One entry per row of INSTRUCTIONS (src/core/isa.js), in its order. The
+    // row's form picks the encoder (resolved once, in CORE_TABLE_SPEC); the
+    // row itself carries the opcode, eopcode, trap vector or condition code.
+    const table = {};
+    for (let i = 0; i < CORE_TABLE_SPEC.length; i++) {
+      const { row, bind } = CORE_TABLE_SPEC[i];
+      table[row.mnemonic] = { encoder: bind(this, row), operandShape: row.shape };
+    }
+    return table;
   }
+
+
 
   /**
    * Adds the given address to the adjustmentEntries array if it is not already included.
@@ -1316,66 +1277,60 @@ class Assembler {
     }
   }
 
+  // cmp sr1, sr2|imm5
   assembleCMP(operands) {
     let sr1 = this.getRegister(operands[0]);
     if (sr1 === null) {
       this.failAssembly('Missing operand', 1);
     }
     let sr2orImm5 = operands[1];
+    // A missing operand is undefined, not null, so this guard never fires and
+    // `cmp r0` assembles as `cmp r0, 0`. Kept as it is until the oracle settles
+    // what `cmp r0` should do (#1595).
     if (sr2orImm5 === null) return null;
-    let macword = OP_CMP;
+    let macword = OP_CMP | put('reg6', sr1);
 
     if(!this.isRegister(sr2orImm5)) {
       // compare with immediate
       let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, "imm5", 'IMM5_RANGE');
-      macword = macword | (sr1 << 6) | (imm5 & 0x1F) | 0x0020;
+      macword |= put('bit5', 1) | put('imm5', imm5);
     } else {
       // compare with register
       let sr2 = this.getRegister(sr2orImm5);
       if (sr2 === null) return null;
-      macword = macword | (sr1 << 6) | (sr2 & 0x7);
+      macword |= put('sr2', sr2);
     }
     return macword;
   }
 
+  // `label` or `label + N` written as three tokens (label, operator, number),
+  // starting at operands[i]: returns the label expression to evaluate.
+  joinLabelOffset(operands, i) {
+    let label = operands[i];
+    if (!this.isNumLiteral(operands[i]) && operands[i + 1] && operands[i + 2]) {
+      // if operands[i + 2] is not a literal value, then it isn't a valid offset
+      if (!this.isNumLiteral(operands[i + 2])) {
+        this.failAssembly('Bad number', 1);
+      }
+      label = operands[i] + operands[i + 1] + operands[i + 2];
+    }
+    if ((operands[i + 1] && this.isOperator(operands[i + 1])) &&
+        (operands[i + 2] === null || operands[i + 2] === undefined)) {
+      this.failAssembly('Missing number', 1);
+    }
+    return label;
+  }
+
+  // br / brz / ... label
   assembleBR(mnemonic, operands) {
-    let codes = {
-      'brz': 0,
-      'bre': 0,
-      'brnz': 1,
-      'brne': 1,
-      'brn': 2,
-      'brp': 3,
-      'brlt': 4,
-      'brgt': 5,
-      'brc': 6,
-      'brb': 6,
-      'br': 7,
-      'bral': 7
-    };
-    let macword = (codes[mnemonic.toLowerCase()] << 9) & 0xffff;
-    let label = operands[0];
-    if (label === null || label === undefined) {
+    let macword = put('reg9', BRANCH_CODES[mnemonic.toLowerCase()]);
+    if (operands[0] === null || operands[0] === undefined) {
       this.failAssembly('Missing operand', 1);
     }
     if (this.isNumLiteral(operands[0])) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
     }
-    if(!this.isNumLiteral(operands[0]) && operands[1] && operands[2]) {
-
-      // if operands[2] is not a literal value, then it isn't a valid offset
-      if(!this.isNumLiteral(operands[2])) {
-        this.failAssembly('Bad number', 1);
-      }
-
-      label = operands[0] + operands[1] + operands[2];
-    }
-
-    if((operands[1] && this.isOperator(operands[1])) && 
-    (operands[2] === null || operands[2] === undefined)) {      
-      this.failAssembly('Missing number', 1);
-    }
-
+    const label = this.joinLabelOffset(operands, 0);
     let address = this.evaluateOperand(label, 'e');
     if (address === null) {
       // Dead in single-error mode: evaluateOperand already throws 'Undefined label'
@@ -1387,91 +1342,66 @@ class Assembler {
       this.error('pcoffset9 out of range', null, 'PCOFFSET9_RANGE'); // for branch instruction
       return null;
     }
-    macword |= (pcoffset9 & 0x01FF);
+    macword |= put('pcoffset9', pcoffset9);
     return macword;
   }
 
-  assembleADD(operands) {
+  // add / sub / and: dr, sr1, sr2|imm5
+  assembleAluThree(row, operands) {
+    const m = row.mnemonic;
     let dr = this.getRegister(operands[0]);
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
+      // The wording differs by mnemonic. Kept as it was; which one the oracle
+      // uses is open in #1595.
+      if (m === 'and') {
+        this.failAssembly('Missing operand', 1);
+      } else {
+        this.failAssembly('Missing register', 1, null, 'REGISTER');
+      }
     }
     let sr2orImm5 = operands[2];
-    if (sr2orImm5 === null || sr2orImm5 === undefined) {
+    // Only add rejects a missing third operand up front; sub and and reach the
+    // immediate path with it (#1595).
+    if (m === 'add' && (sr2orImm5 === null || sr2orImm5 === undefined)) {
       this.failAssembly('Missing operand', 1);
     }
-    let macword = OP_ADD | (dr << 9) | (sr1 << 6);
+    let macword = row.opcode | put('reg9', dr) | put('reg6', sr1);
     if (this.isRegister(sr2orImm5)) {
-      let sr2 = this.getRegister(sr2orImm5);
-      macword |= sr2;
+      macword |= put('sr2', this.getRegister(sr2orImm5));
     } else {
-      let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, "imm5", 'IMM5_RANGE');
-      if (imm5 === null) {
+      let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, 'imm5', 'IMM5_RANGE');
+      // and also rejects undefined, which evaluateImmediate can return only when
+      // a subclass collects errors instead of aborting.
+      if (imm5 === null || (m === 'and' && imm5 === undefined)) {
         this.failAssembly('Bad number', 1);
       }
-      macword |= 0x0020 | (imm5 & 0x1F);
+      macword |= put('bit5', 1) | put('imm5', imm5);
     }
     return macword;
   }
 
+  // cea dr, imm5 = add dr, fp, imm5
   assembleCEA(operands) {
     let dr = operands[0];
     let imm5op = operands[1];
 
-    return this.assembleADD([dr, 'fp', imm5op]);
+    return this.assembleAluThree(ISA_ROW.add, [dr, 'fp', imm5op]);
   }
 
-  assembleSUB(operands) {
+  // not / or / xor / sext / mul / div / rem: dr, sr
+  assembleRegPair(row, operands) {
     let dr = this.getRegister(operands[0]);
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
     }
-    let sr2orImm5 = operands[2];
-    let macword = OP_SUB | (dr << 9) | (sr1 << 6);
-    if (this.isRegister(sr2orImm5)) {
-      let sr2 = this.getRegister(sr2orImm5);
-      macword |= sr2;
-    } else {
-      let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, 'imm5', 'IMM5_RANGE');
-      if (imm5 === null) {
-        this.failAssembly('Bad number', 1);
-      }
-      macword |= 0x0020 | (imm5 & 0x1F);
-    }
-    return macword;
+    return row.opcode | put('reg9', dr) | put('reg6', sr1) | (row.eop || 0);
   }
 
-  assemblePUSH(operands) {
-    let sr = this.getRegister(operands[0]);
-    if (sr === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | (sr << 9) | EOP_PUSH;
-    return macword;
-  }
-
-  assemblePOP(operands) {
-    let dr = this.getRegister(operands[0]);
-    if (dr === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | (dr << 9) | EOP_POP;
-    return macword;
-  }
-
-  assembleDIV(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | EOP_DIV | (dr << 9) | (sr1 << 6);
-    return macword;
-  }
-
-  assembleROL(operands) {
+  // srl / sra / sll / rol / ror: sr[, ct]. The count defaults to 1 and is masked
+  // to 4 bits, matching the oracle (#512).
+  assembleShift(row, operands) {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
@@ -1479,258 +1409,58 @@ class Assembler {
     let ct = null;
     if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
     if (ct === null) ct = 1;
-    let macword = OP_EXT | (sr << 9) | ((ct & 0xF) << 5) | EOP_ROL;
-    return macword;
+    return row.opcode | put('reg9', sr) | put('ct', ct) | row.eop;
   }
 
-  assembleMUL(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
+  // push sr / pop dr
+  assembleStack(row, operands) {
+    let r = this.getRegister(operands[0]);
+    if (r === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
     }
-    let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_MUL;
-    return macword;
+    return row.opcode | put('reg9', r) | row.eop;
   }
 
-  assembleREM(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_REM;
-    return macword;
-  }
-
-  assembleOR(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_OR;
-    return macword;
-  }
-
-  assembleXOR(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_XOR;
-    return macword;
-  }
-
-  assembleSEXT(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_SEXT;
-    return macword;
-  }
-
-  assembleROR(operands) {
-    let sr = this.getRegister(operands[0]);
-    if (sr === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let ct = null;
-    if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
-    if (ct === null) ct = 1;
-    let macword = OP_EXT | (sr << 9) | ((ct & 0xF) << 5) | EOP_ROR;
-    return macword;
-  }
-
-  assembleSRL(operands) {
-    let sr = this.getRegister(operands[0]);
-    if (sr === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let ct = null;
-    if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
-    if (ct === null) ct = 1;
-    let macword = OP_EXT | (sr << 9) | ((ct & 0xF) << 5) | EOP_SRL;
-    return macword;
-  }
-
-  assembleSRA(operands) {
-    let sr = this.getRegister(operands[0]);
-    if (sr === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let ct = null;
-    if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
-    if (ct === null) ct = 1;
-    let macword = OP_EXT | (sr << 9) | ((ct & 0xF) << 5) | EOP_SRA;
-    return macword;
-  }
-
-  assembleSLL(operands) {
-    let sr = this.getRegister(operands[0]);
-    if (sr === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let ct = null;
-    if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
-    if (ct === null) ct = 1;
-    let macword = OP_EXT | (sr << 9) | ((ct & 0xF) << 5) | EOP_SLL;
-    return macword;
-  }
-
-  assembleAND(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
+  // ld / st / lea: register, label (pc-relative 9-bit offset)
+  assemblePcRel9(row, operands) {
+    const m = row.mnemonic;
+    let r = this.getRegister(operands[0]);
+    if (r === null) {
       this.failAssembly('Missing operand', 1);
     }
-    let sr2orImm5 = operands[2];
-    let macword = OP_AND | (dr << 9) | (sr1 << 6);
-    if (this.isRegister(sr2orImm5)) {
-      let sr2 = this.getRegister(sr2orImm5);
-      macword |= sr2;
-    } else {
-      let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, 'imm5', 'IMM5_RANGE');
-      if (imm5 === null || imm5 === undefined) {
-        this.failAssembly('Bad number', 1);
-      }
-      macword |= 0x0020 | (imm5 & 0x1F);
-    }
-    return macword;
-  }
-
-  assembleLD(operands) {
-    let dr = this.getRegister(operands[0]);
-
-    if (dr === null) {
+    if (operands[1] === null || operands[1] === undefined) {
       this.failAssembly('Missing operand', 1);
     }
-
-    let label = operands[1];
-
-    if (label === null || label === undefined) {
-      this.failAssembly('Missing operand', 1);
-    }
-    if(!this.isNumLiteral(operands[1]) && operands[2] && operands[3]) {
-
-      // if operands[2] is not a literal value, then it isn't a valid offset
-      if(!this.isNumLiteral(operands[3])) {
-        this.failAssembly('Bad number', 1);
-      }
-
-      label = operands[1] + operands[2] + operands[3];
-    }
-
-    if((operands[2] && this.isOperator(operands[2])) && 
-    (operands[3] === null || operands[3] === undefined)) {      
-      this.failAssembly('Missing number', 1);
-    }
-
+    const label = this.joinLabelOffset(operands, 1);
     let address = this.evaluateOperand(label, 'e'); // Pass 'e' as usageType
     if (address === null) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
     }
-    
-    let isExternal = this.externLabels.has(label);
+    // The three differ below, and the differences are kept as they were: only
+    // ld gives an extern label a placeholder offset, and lea aborts on an
+    // out-of-range offset while ld and st report it and continue.
     let pcoffset9;
-  
-    if (isExternal) {
+    if (m === 'ld' && this.externLabels.has(label)) {
       pcoffset9 = 0; // Placeholder offset
       // Do NOT add an 'A' entry here
     } else {
       pcoffset9 = address - this.locCtr - 1;
       if (pcoffset9 < -256 || pcoffset9 > 255) {
-        this.error('pcoffset9 out of range for ld', null, 'PCOFFSET9_RANGE');
-        return null;
+        if (m === 'ld') {
+          this.error('pcoffset9 out of range for ld', null, 'PCOFFSET9_RANGE');
+          return null;
+        }
+        if (m === 'st') {
+          this.error('pcoffset9 out of range for st', null, 'PCOFFSET9_RANGE');
+          return null;
+        }
+        this.failAssembly('pcoffset9 out of range', 1, null, 'PCOFFSET9_RANGE');
       }
     }
-    let macword = OP_LD | (dr << 9) | (pcoffset9 & 0x1FF);
-    return macword;
-  }  
-
-  assembleST(operands) {
-    let sr = this.getRegister(operands[0]);
-
-    if (sr === null) {
-      this.failAssembly('Missing operand', 1);
-    }
-
-    let label = operands[1];
-    
-    if (label === null || label === undefined) {
-      this.failAssembly('Missing operand', 1);
-    }
-    if(!this.isNumLiteral(operands[1]) && operands[2] && operands[3]) {
-
-      // if operands[2] is not a literal value, then it isn't a valid offset
-      if(!this.isNumLiteral(operands[3])) {
-        this.failAssembly('Bad number', 1);
-      }
-
-      label = operands[1] + operands[2] + operands[3];
-    }
-
-    if((operands[2] && this.isOperator(operands[2])) && 
-    (operands[3] === null || operands[3] === undefined)) {      
-      this.failAssembly('Missing number', 1);
-    }
-
-    let address = this.evaluateOperand(label, 'e'); // Pass 'e' as usageType
-    if (address === null) {
-      this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
-    }
-    let pcoffset9 = address - this.locCtr - 1;
-    if (pcoffset9 < -256 || pcoffset9 > 255) {
-      this.error('pcoffset9 out of range for st', null, 'PCOFFSET9_RANGE');
-      return null;
-    }
-    let macword = OP_ST | (sr << 9) | (pcoffset9 & 0x1FF);
-    return macword;
+    return row.opcode | put('reg9', r) | put('pcoffset9', pcoffset9);
   }
 
-  assembleLEA(operands) {
-    let dr = this.getRegister(operands[0]);
-
-    if (dr === null) {
-      this.failAssembly('Missing operand', 1);
-    }
-
-    let label = operands[1];
-
-    if(label === null || label === undefined) {
-      this.failAssembly('Missing operand', 1);
-    }
-
-    if(!this.isNumLiteral(operands[1]) && operands[2] && operands[3]) {
-
-      // if operands[2] is not a literal value, then it isn't a valid offset
-      if(!this.isNumLiteral(operands[3])) {
-        this.failAssembly('Bad number', 1);
-      }
-
-      label = operands[1] + operands[2] + operands[3];
-    }
-
-    if((operands[2] && this.isOperator(operands[2])) && 
-    (operands[3] === null || operands[3] === undefined)) {      
-      this.failAssembly('Missing number', 1);
-    }
-
-    let address = this.evaluateOperand(label, 'e');
-    if (address === null) {
-      this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
-    }
-    let pcoffset9 = address - this.locCtr - 1;
-    if (pcoffset9 < -256 || pcoffset9 > 255) {
-      this.failAssembly('pcoffset9 out of range', 1, null, 'PCOFFSET9_RANGE');
-    }
-    let macword = OP_LEA | (dr << 9) | (pcoffset9 & 0x1FF);
-    return macword;
-  }
-
+  // bl / call / jsr label (pc-relative 11-bit offset)
   assembleBL(operands) {
     let label = operands[0];
 
@@ -1742,10 +1472,10 @@ class Assembler {
     if (address === null) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
     }
-    
+
     let isExternal = this.externLabels.has(label);
     let pcoffset11;
-  
+
     if (isExternal) {
       pcoffset11 = 0; // Placeholder offset
       // Do NOT add an 'A' entry here
@@ -1756,50 +1486,11 @@ class Assembler {
         return null;
       }
     }
-    let macword = 0x4800 | (pcoffset11 & 0x07FF);
-    return macword;
-  }  
-
-  assembleBLR(operands) {
-    let baser = this.getRegister(operands[0]);
-    if (baser === null) {
-      this.failAssembly('Missing operand', 1);
-    }
-    let offset6 = 0;
-    if (operands[1]) {
-      offset6 = this.evaluateImmediate(operands[1], -32, 31, "offset6");
-    }
-    let macword = OP_BL | (baser << 6) | (offset6 & 0x3F);
-    return macword;
+    return OP_BL | put('bit11', 1) | put('pcoffset11', pcoffset11);
   }
 
-  assembleLDR(operands) {
-    let dr = this.getRegister(operands[0]);
-    let baser = this.getRegister(operands[1]);
-    if (dr === null || baser === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
-    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
-    if (offset6 === null) return null;
-    let macword = OP_LDR | (dr << 9) | (baser << 6) | (offset6 & 0x3F);
-    return macword;
-  }
-
-  assembleSTR(operands) {
-    let sr = this.getRegister(operands[0]);
-    let baser = this.getRegister(operands[1]);
-    if (sr === null || baser === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
-    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
-    if (offset6 === null) return null;
-    let macword = OP_STR | (sr << 9) | (baser << 6) | (offset6 & 0x3F);
-    return macword;
-  }
-
-  assembleJMP(operands) {
+  // blr / jsrr / jmp: baser[, offset6]
+  assembleBaseOffset6(row, operands) {
     let baser = this.getRegister(operands[0]);
     if (baser === null) {
       // Oracle (cuh63 6.3) says "Missing operand" for 'jmp' with no register.
@@ -1811,28 +1502,30 @@ class Assembler {
     if (operands[1]) {
       offset6 = this.evaluateImmediate(operands[1], -32, 31, "offset6");
     }
-    let macword = OP_JMP | (baser << 6) | (offset6 & 0x3F);
-    return macword;
+    return row.opcode | put('reg6', baser) | put('offset6', offset6);
   }
 
+  // ldr / str: register, baser, offset6
+  assembleMemOffset6(row, operands) {
+    let r = this.getRegister(operands[0]);
+    let baser = this.getRegister(operands[1]);
+    if (r === null || baser === null) {
+      this.failAssembly('Missing register', 1, null, 'REGISTER');
+    }
+    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
+    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
+    if (offset6 === null) return null;
+    return row.opcode | put('reg9', r) | put('reg6', baser) | put('offset6', offset6);
+  }
+
+  // ret[ offset6] = jmp lr, offset6
   assembleRET(operands) {
     let baser = 7; // LR register
     let offset6 = 0;
     if (operands[0]) {
       offset6 = this.evaluateImmediate(operands[0], -32, 31, "offset6");
     }
-    let macword = OP_JMP | (baser << 6) | (offset6 & 0x3F);
-    return macword;
-  }
-
-  assembleNOT(operands) {
-    let dr = this.getRegister(operands[0]);
-    let sr1 = this.getRegister(operands[1]);
-    if (dr === null || sr1 === null) {
-      this.failAssembly('Missing register', 1, null, 'REGISTER');
-    }
-    let macword = OP_NOT | (dr << 9) | (sr1 << 6);
-    return macword;
+    return OP_JMP | put('reg6', baser) | put('offset6', offset6);
   }
 
   assembleMOV(mnemonic, operands) {
@@ -1847,7 +1540,7 @@ class Assembler {
         // Translate to 'mvr dr, sr'
         let sr = this.getRegister(operands[1]);
         // mvr: opcode 0xA000, eopcode 12
-        let macword = OP_EXT | (dr << 9) | (sr << 6) | EOP_MVR;
+        let macword = OP_EXT | put('reg9', dr) | put('reg6', sr) | EOP_MVR;
         return macword;
       } else {
         // Translate to 'mvi dr, imm9' — same range (-256..255) and machine code as mvi.
@@ -1858,7 +1551,7 @@ class Assembler {
           this.failAssembly('Missing number', 1);
         }
         // mvi: opcode 0xD000
-        let macword = OP_MVI | (dr << 9) | (imm9 & 0x1FF);
+        let macword = OP_MVI | put('reg9', dr) | put('imm9', imm9);
         return macword;
       }
     } else if (mnemonic === 'mvi') {
@@ -1868,7 +1561,7 @@ class Assembler {
       if (imm9 === null) {
         this.failAssembly('Missing number', 1);
       }
-      let macword = OP_MVI | (dr << 9) | (imm9 & 0x1FF);
+      let macword = OP_MVI | put('reg9', dr) | put('imm9', imm9);
       return macword;
     } else if (mnemonic === 'mvr') {
       // mvr dr, sr1
@@ -1877,7 +1570,7 @@ class Assembler {
         this.failAssembly('Missing register', 1, null, 'REGISTER');
       }
       // Ensure eopcode 12 is set
-      let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_MVR;
+      let macword = OP_EXT | put('reg9', dr) | put('reg6', sr1) | EOP_MVR;
       return macword;
     } else {
       this.error(`Invalid mnemonic: ${mnemonic}`);
@@ -1893,7 +1586,7 @@ class Assembler {
         this.failAssembly('Bad register', 1, null, 'REGISTER');
       }
     } 
-    let macword = OP_TRAP | (sr << 9) | (trapVector & 0xFF);
+    let macword = OP_TRAP | put('reg9', sr) | put('trapvec', trapVector);
     return macword;
   }
 
