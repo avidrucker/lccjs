@@ -45,21 +45,22 @@ node public_experiments/binary_literals_1639/gen-expected.js                 # r
 
 ## Differences found that are not about binary parsing
 
-These are recorded here, not fixed by issue #1639. Each still needs its own concern ticket:
+These are recorded here, not fixed by issue #1639. Each has its own ticket or deviation:
 
 1. **Relocation (`A`) entries:**
    - LCC writes an `A` header entry for `.word` when its operand is directly followed by another character: `.word 1;c`, `.word 0x1;c`, `.word 0b1;c`.
    - The same happens for some binary forms: empty `0b`, `0b 101`, `-0b`, and digits past the 16th.
    - lccjs writes none. The words are the same, so this only matters when the program is loaded somewhere other than address 0 (`-l`, issue #1668) or linked.
-2. **Empty `0b` as an address:** `ld r0, 0b` is `Bad label` in LCC, while `.word 0b` is 0. lccjs reads it as 0 at every site.
+   - Tracked on issue #1644 (finding F15).
+2. **Empty `0b` as an address:** `ld r0, 0b` is `Bad label` in LCC, while `.word 0b` is 0. lccjs reads it as 0 at every site. Noted on issue #1644.
 3. **Numeric `ld`/`lea` operand:**
    - LCC uses the number as the raw pc-offset field: `ld r0, 3` encodes offset 3.
    - lccjs treats it as an address and computes an offset to it (offset 2 at address 0).
-   - This is the same for decimal and hex (E01–E03).
+   - This is the same for decimal and hex (E01–E03). Issue #1674.
 4. **`.word` range:**
    - `.word 65536` and `.word 0x10000` are `Bad number` in LCC, but lccjs stores 0.
    - `.word 0x1ffff` is the same. That's issue #1638.
-5. **`.zero 0`:** LCC 6.5 accepts it; LCC 6.3 says `Only positive integers allowed`; lccjs says `Bad number`.
+5. **`.zero 0`:** LCC 6.5 accepts it; LCC 6.3 says `Only positive integers allowed`; lccjs says `Bad number`. Issue #1675.
 6. **Negative `mov` immediates:** LCC 6.3 rejects every negative `mov` value (`mov r0, -5` too); LCC 6.5 and lccjs accept them. See `docs/cuh63-mov-immediate-bug-report.md`.
 7. **imm9 message:** LCC 6.5 says `imm9 out of range`; LCC 6.3 and lccjs say `mov immediate value out of range`.
 8. **Partial files on error:** LCC leaves a partial `.e`/`.lst`/`.bst`, but lccjs leaves none. This is deviation 10 in `docs/parity_deviations.md`, already ruled.
