@@ -88,6 +88,7 @@ Human personas (L / E / C / T) track [`who_lccjs_is_for.md`](./who_lccjs_is_for.
 | `docs/banned-ai-words.md` | Reference | AI C |
 | `docs/api.md` | Reference | C E |
 | `docs/oracle-setup.md` | Reference | C |
+| `docs/oracle-open-questions.md` | Reference | C |
 | `docs/showcase-local-dev.md` | Reference | C |
 | `docs/site-generation.md` | Reference | C |
 | `docs/web-feature-parity.md` | Reference | C |

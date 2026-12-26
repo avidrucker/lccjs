@@ -61,6 +61,11 @@ These variables go in `.env` (see `.env.example` for the full template):
 | `KEEP_ORACLE_TMP` | off | Set to `1` to keep temp files after each oracle run (debugging) |
 | `DEBUG_ORACLE` | off | Set to `1` for verbose `runOracle.js` logging |
 
+## What to run once the oracle works
+
+[`oracle-open-questions.md`](./oracle-open-questions.md) lists every open question
+that needs an oracle run, in priority order, with the command for each (#1611).
+
 ## Research tooling
 
 The repo contains oracle-driven research tooling under `experiments/`.
