@@ -34,7 +34,7 @@ const FLAG_PROGRAM = (op, a, b) => P('   ld r1, fa', '   ld r2, fb', `   ${op}`,
 
 // Two-module programs for group L. `body` is the code after `main: mov r0, 0`;
 // `pad` words sit before x/f in m2.a (out-of-range probes use a large pad).
-const LIB = (pad) => P('   .globl x', '   .globl f', '   .globl g', `   .zero ${pad}`,
+const LIB = (pad) => P('   .global x', '   .global f', '   .global g', `   .zero ${pad}`,
   'x: .word 11', '   .word 22', 'f: add r0, r0, 5', '   ret', 'g: mov r0, 9', '   ret');
 const MAIN = (...body) => P('   .extern x', '   .extern f', '   .extern g', '   .start main',
   '   .zero 3', 'main: mov r0, 0', ...body, '   nl', '   halt');
