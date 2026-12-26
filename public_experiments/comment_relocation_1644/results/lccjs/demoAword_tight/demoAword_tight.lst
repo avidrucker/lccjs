@@ -1,0 +1,23 @@
+LCC.js Assemble/Link/Interpret/Debug Ver 0.1  Sat, Dec 26, 2026, 18:33:53
+TestUser
+
+Header
+o
+C
+
+Loc   Code           Source Code
+                    ; demoA.a: simple program assembly/execution and test input/output caching
+0000  2003           ld r0, x;c
+0001  f002           dout r0;c
+0002  f001           nl;c
+0003  f000           halt;c
+0004  0001       x:  .word 1;c
+====================================================== Output
+1
+
+========================================== Program statistics
+Input file name          =   demoAword_tight.a
+Instructions executed    =   4 (hex)    4 (dec)
+Program size             =   5 (hex)    5 (dec)
+Max stack size           =   0 (hex)    0 (dec)
+Load point               =   0 (hex)    0 (dec)

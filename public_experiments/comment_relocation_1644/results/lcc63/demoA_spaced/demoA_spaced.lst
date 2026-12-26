@@ -1,0 +1,22 @@
+LCC Assemble/Link/Interpret/Debug Ver 6.3  Sat Dec 26 18:33:52 2026
+TestUser
+
+Header
+o
+C
+
+Loc   Code           Source Code
+           ; demoA.a: simple program assembly/execution and test in
+0000  d005     mov r0, 5 ;c
+0001  f002     dout r0 ;c
+0002  f001     nl ;c
+0003  f000     halt ;c
+====================================================== Output
+5
+
+========================================== Program statistics
+Input file name       =      demoA_spaced.a
+Instructions executed =    4 (hex)     4 (dec)
+Program size          =    4 (hex)     4 (dec)
+Max stack size        =    0 (hex)     0 (dec)
+Load point            =    0 (hex)     0 (dec)

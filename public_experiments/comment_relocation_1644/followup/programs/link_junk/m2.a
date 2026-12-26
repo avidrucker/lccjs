@@ -1,0 +1,2 @@
+    .global k
+k:  .word 12junk

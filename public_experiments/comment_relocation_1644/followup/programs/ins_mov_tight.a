@@ -1,0 +1,4 @@
+    mov r0, 12;c
+    dout r0
+    nl
+    halt

@@ -1,0 +1,482 @@
+[
+ {
+  "program": "hex_junk.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "hex_junk.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "hex_junk.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "ins_mov_junk.a",
+  "tool": "lcc63",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "ins_mov_junk.a",
+  "tool": "lcc65",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "ins_mov_junk.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "ins_mov_tight.a",
+  "tool": "lcc63",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "ins_mov_tight.a",
+  "tool": "lcc65",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "ins_mov_tight.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "lab_junk.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_junk.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_junk.a",
+  "tool": "lccjs",
+  "header": "no file",
+  "out": "Error on line 6 of lab_junk.a: | k:  .word x+12junk | Bad label",
+  "exit": 1,
+  "outL1000": "Cannot open input file lab_junk.e"
+ },
+ {
+  "program": "lab_plain.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_plain.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_plain.a",
+  "tool": "lccjs",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "16"
+ },
+ {
+  "program": "lab_spaced.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_spaced.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_spaced.a",
+  "tool": "lccjs",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "16"
+ },
+ {
+  "program": "lab_tight.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_tight.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "4112"
+ },
+ {
+  "program": "lab_tight.a",
+  "tool": "lccjs",
+  "header": "A 0005",
+  "out": "16",
+  "exit": 0,
+  "outL1000": "16"
+ },
+ {
+  "program": "link_junk",
+  "tool": "lcc63",
+  "m2Header": "G 0000 k, A 0000",
+  "header": "G 0006 k, A 0005, A 0006",
+  "linkExit": 0,
+  "out": "18",
+  "exit": 0,
+  "outL1000": "4114"
+ },
+ {
+  "program": "link_junk",
+  "tool": "lcc65",
+  "m2Header": "G 0000 k, A 0000",
+  "header": "G 0006 k, A 0005, A 0006",
+  "linkExit": 0,
+  "out": "18",
+  "exit": 0,
+  "outL1000": "4114"
+ },
+ {
+  "program": "link_junk",
+  "tool": "lccjs",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_plain",
+  "tool": "lcc63",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_plain",
+  "tool": "lcc65",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_plain",
+  "tool": "lccjs",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_space_junk",
+  "tool": "lcc63",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_space_junk",
+  "tool": "lcc65",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_space_junk",
+  "tool": "lccjs",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "link_tight",
+  "tool": "lcc63",
+  "m2Header": "G 0000 k, A 0000",
+  "header": "G 0006 k, A 0005, A 0006",
+  "linkExit": 0,
+  "out": "18",
+  "exit": 0,
+  "outL1000": "4114"
+ },
+ {
+  "program": "link_tight",
+  "tool": "lcc65",
+  "m2Header": "G 0000 k, A 0000",
+  "header": "G 0006 k, A 0005, A 0006",
+  "linkExit": 0,
+  "out": "18",
+  "exit": 0,
+  "outL1000": "4114"
+ },
+ {
+  "program": "link_tight",
+  "tool": "lccjs",
+  "m2Header": "G 0000 k",
+  "header": "G 0006 k, A 0005",
+  "linkExit": 0,
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "neg_junk.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "-12",
+  "exit": 0,
+  "outL1000": "4084"
+ },
+ {
+  "program": "neg_junk.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "-12",
+  "exit": 0,
+  "outL1000": "4084"
+ },
+ {
+  "program": "neg_junk.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "-12",
+  "exit": 0,
+  "outL1000": "-12"
+ },
+ {
+  "program": "num_junk.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "num_junk.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "num_junk.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_junk_spaced_comment.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "num_junk_spaced_comment.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "num_junk_spaced_comment.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_plain.a",
+  "tool": "lcc63",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_plain.a",
+  "tool": "lcc65",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_plain.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_space_junk.a",
+  "tool": "lcc63",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_space_junk.a",
+  "tool": "lcc65",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_space_junk.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_spaced.a",
+  "tool": "lcc63",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_spaced.a",
+  "tool": "lcc65",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_spaced.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_tab_junk.a",
+  "tool": "lcc63",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_tab_junk.a",
+  "tool": "lcc65",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_tab_junk.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ },
+ {
+  "program": "num_tight.a",
+  "tool": "lcc63",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "num_tight.a",
+  "tool": "lcc65",
+  "header": "A 0005",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "4108"
+ },
+ {
+  "program": "num_tight.a",
+  "tool": "lccjs",
+  "header": "(none)",
+  "out": "12",
+  "exit": 0,
+  "outL1000": "12"
+ }
+]
