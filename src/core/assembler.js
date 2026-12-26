@@ -1147,8 +1147,18 @@ class Assembler {
         //   .word label+N    one token (parseLabelWithOffset extracts offset)
         //   .word label + N  three tokens (3-operand block below joins them)
         //   .word +          → Missing operand (caught above at line 1087)
-        //   .word label +N   two tokens: only label is evaluated; +N is ignored (known gap)
+        //   .word label +N   two tokens: rejoined to label+N below (#1635)
+        //   .word label+ N   two tokens: rejoined to label+N below (#1635)
         if (this.pass === 2) {
+          // Label with a one-sided space around +/- (#1635): `x +3`, `x -3`
+          // arrive as [x, +3] and `x+ 3`, `x- 3` as [x+, 3]. Rejoin them so the
+          // offset is applied, as LCC 6.3/6.5 do. Only when the first token is
+          // a label: `.word 5 +3` stays 5, matching LCC.
+          if (!this.isNumLiteral(operands[0]) && operands[1] && !operands[2] &&
+              (/^[+-]./.test(operands[1]) || /.[+-]$/.test(operands[0]))) {
+            operands = [operands[0] + operands[1]];
+          }
+
           let label = operands[0];
 
           // if not a number castable literal, then operands[0] is a label
