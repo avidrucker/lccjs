@@ -1,0 +1,1440 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-26T22:51:34.661Z",
+    "tools": {
+      "lcc63": "/opt/cuh63/lcc",
+      "lcc65": "/opt/cuh/lcc",
+      "lccjs": "src/cli/lcc.js"
+    },
+    "lccjsCommit": "9b9adfe",
+    "cases": 28,
+    "lccjsDiffers": 23,
+    "lcc63DiffersFrom65": 4
+  },
+  "results": [
+    {
+      "id": "E01",
+      "group": "E",
+      "kind": "asm",
+      "question": "ld r0, 3 (decimal control for A26)",
+      "src": "   ld r0, 3\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43032000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43032000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43022000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E02",
+      "group": "E",
+      "kind": "asm",
+      "question": "ld r0, 0x3 (hex control for A26)",
+      "src": "   ld r0, 0x3\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43032000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43032000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43022000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E03",
+      "group": "E",
+      "kind": "asm",
+      "question": "lea r0, 3 (decimal control for A29)",
+      "src": "   lea r0, 3\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4303e000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4303e000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4302e000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E04",
+      "group": "E",
+      "kind": "asm",
+      "question": "ld r0, *+2 (decimal control for A23)",
+      "src": "   ld r0, *+2\n   halt\n   .word 7\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43012000f00700",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43012000f00700",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43012000f00700",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": true
+    },
+    {
+      "id": "E05",
+      "group": "E",
+      "kind": "asm",
+      "question": ".word *+1 (decimal control for A24)",
+      "src": "   halt\n   .word *+1\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00200",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00200",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00200",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E06",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0, -5 (decimal control for B14)",
+      "src": "   mov r0, -5\n   halt\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f43",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 1,
+        "message": "mov immediate value out of range",
+        "output": "Error on line 1 of t.a:\n   mov r0, -5\nmov immediate value out of range",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0, -5\nmov immediate value out of range\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43fbd100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43fbd100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": false,
+      "lccjsEqualsLcc65": true
+    },
+    {
+      "id": "E07",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0, -0x5 (hex control for B14)",
+      "src": "   mov r0, -0x5\n   halt\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f43",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 1,
+        "message": "mov immediate value out of range",
+        "output": "Error on line 1 of t.a:\n   mov r0, -0x5\nmov immediate value out of range",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0, -0x5\nmov immediate value out of range\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43fbd100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": false,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E08",
+      "group": "E",
+      "kind": "asm",
+      "question": "mvi r0, -0b101",
+      "src": "   mvi r0, -0b101\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43fbd100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43fbd100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E09",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0, -0b1",
+      "src": "   mov r0, -0b1\n   halt\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f43",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 1,
+        "message": "mov immediate value out of range",
+        "output": "Error on line 1 of t.a:\n   mov r0, -0b1\nmov immediate value out of range",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0, -0b1\nmov immediate value out of range\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43ffd100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": false,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E10",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0, -0b0",
+      "src": "   mov r0, -0b0\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": true
+    },
+    {
+      "id": "E11",
+      "group": "E",
+      "kind": "asm",
+      "question": "17 bits 0b10000000000000000 (0x10000)",
+      "src": "   halt\n   .word 0b10000000000000000\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E12",
+      "group": "E",
+      "kind": "asm",
+      "question": "17 bits 0b10000000000000001 (0x10001)",
+      "src": "   halt\n   .word 0b10000000000000001\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E13",
+      "group": "E",
+      "kind": "asm",
+      "question": "33 bits 0b1 + 32 zeros",
+      "src": "   halt\n   .word 0b100000000000000000000000000000000\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E14",
+      "group": "E",
+      "kind": "asm",
+      "question": "40 ones",
+      "src": "   halt\n   .word 0b1111111111111111111111111111111111111111\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0ffff",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0ffff",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E15",
+      "group": "E",
+      "kind": "asm",
+      "question": ".word 65536 (decimal control for E11)",
+      "src": "   halt\n   .word 65536\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 2,
+        "message": "Bad number",
+        "output": "Error on line 2 of t.a:\n   .word 65536\nBad number",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n   .word 65536\nBad number\n\n"
+      },
+      "lcc65": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 2,
+        "message": "Bad number",
+        "output": "Error on line 2 of t.a:\n   .word 65536\nBad number",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n   .word 65536\nBad number\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E16",
+      "group": "E",
+      "kind": "asm",
+      "question": ".word 0x10000 (hex control for E11)",
+      "src": "   halt\n   .word 0x10000\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 2,
+        "message": "Bad number",
+        "output": "Error on line 2 of t.a:\n   .word 0x10000\nBad number",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n   .word 0x10000\nBad number\n\n"
+      },
+      "lcc65": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 2,
+        "message": "Bad number",
+        "output": "Error on line 2 of t.a:\n   .word 0x10000\nBad number",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n   .word 0x10000\nBad number\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E17",
+      "group": "E",
+      "kind": "asm",
+      "question": "-0b with 17 bits: -0b10000000000000001",
+      "src": "   halt\n   .word -0b10000000000000001\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00080",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E18",
+      "group": "E",
+      "kind": "asm",
+      "question": "ld r0, 0b (empty, numeric address)",
+      "src": "   ld r0, 0b\n   halt\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f43",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 1,
+        "message": "Bad label",
+        "output": "Error on line 1 of t.a:\n   ld r0, 0b\nBad label",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   ld r0, 0b\nBad label\n\n"
+      },
+      "lcc65": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f43",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 1,
+        "message": "Bad label",
+        "output": "Error on line 1 of t.a:\n   ld r0, 0b\nBad label",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   ld r0, 0b\nBad label\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43ff2100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E19",
+      "group": "E",
+      "kind": "asm",
+      "question": "add r0, r0, 0b (empty imm5)",
+      "src": "   add r0, r0, 0b\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43201000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43201000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43201000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": true
+    },
+    {
+      "id": "E20",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0, 0b (empty imm9)",
+      "src": "   mov r0, 0b\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": true
+    },
+    {
+      "id": "E21",
+      "group": "E",
+      "kind": "asm",
+      "question": ".word -0b (empty, negative)",
+      "src": "   halt\n   .word -0b\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E22",
+      "group": "E",
+      "kind": "asm",
+      "question": ".word x+0b (empty offset)",
+      "src": "   halt\nx: .word x+0b\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00100",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00100",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "files": [],
+        "line": 2,
+        "message": "Bad label",
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\n\n[stderr]\nError on line 2 of t.a:\nx: .word x+0b\nBad label\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E23",
+      "group": "E",
+      "kind": "asm",
+      "question": "imm5 0b01111 (leading zero, 15)",
+      "src": "   add r0, r0, 0b01111\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f432f1000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f432f1000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43201000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E24",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0, -0b100000000 (-256, min imm9)",
+      "src": "   mov r0, -0b100000000\n   halt\n",
+      "lcc63": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "6f43",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": 1,
+        "message": "mov immediate value out of range",
+        "output": "Error on line 1 of t.a:\n   mov r0, -0b100000000\nmov immediate value out of range",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0, -0b100000000\nmov immediate value out of range\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d100f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": false,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E25",
+      "group": "E",
+      "kind": "asm",
+      "question": "cmp r0, -0b1",
+      "src": "   cmp r0, -0b1\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f433f8000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f433f8000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43208000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E26",
+      "group": "E",
+      "kind": "asm",
+      "question": ".word 0b1 ; comment right after",
+      "src": "   halt\n   .word 0b1;c\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00100",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00100",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E27",
+      "group": "E",
+      "kind": "asm",
+      "question": "mov r0,0b11 (no space after comma)",
+      "src": "   mov r0,0b11\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4303d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4303d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    },
+    {
+      "id": "E28",
+      "group": "E",
+      "kind": "asm",
+      "question": "add r0,r0,0b11 (no spaces)",
+      "src": "   add r0,r0,0b11\n   halt\n",
+      "lcc63": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43231000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc65": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43231000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43201000f0",
+        "files": [
+          "t.bst",
+          "t.e",
+          "t.lst"
+        ],
+        "line": null,
+        "message": null,
+        "output": "",
+        "raw": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n"
+      },
+      "lcc63EqualsLcc65": true,
+      "lccjsEqualsLcc65": false
+    }
+  ]
+}

@@ -1,0 +1,641 @@
+{
+ "source": "gen-expected.js from results-2026-12-26.json, results-E-2026-12-26.json, results-F-2026-12-26.json (LCC 6.5 = /opt/cuh/lcc)",
+ "excluded": {
+  "A25": "the program itself is invalid (.org backward)",
+  "A26": "ld numeric operand: LCC uses it as the raw offset, lccjs as an address; the same for decimal (E01)",
+  "A27": "br numeric target: message differs for decimal too",
+  "A28": "bl numeric target: message differs for decimal too",
+  "A29": "lea numeric operand: as A26 (E03)",
+  "C03": "decimal control",
+  "C04": "hex control",
+  "C06": "hex control",
+  "C11": "hex control",
+  "C14": "hex control",
+  "C16": "hex control",
+  "C17": "hex .word range (issue 1638)",
+  "C18": ".zero with count 0: LCC 6.3 and 6.5 differ; not binary-specific",
+  "E01": "decimal control",
+  "E02": "hex control",
+  "E03": "decimal control",
+  "E04": "decimal control",
+  "E05": "decimal control",
+  "E06": "decimal control",
+  "E07": "hex control",
+  "E15": "decimal .word range (issue 1638)",
+  "E16": "hex .word range (issue 1638)",
+  "E18": "empty 0b in ld: LCC says \"Bad label\" (empty-0b concern, see README)",
+  "F01": "decimal control",
+  "F02": "hex control",
+  "F16": "decimal control"
+ },
+ "cases": [
+  {
+   "id": "A01",
+   "question": ".word 0b101",
+   "src": "   halt\n   .word 0b101\n",
+   "code": "00f00500"
+  },
+  {
+   "id": "A02",
+   "question": ".fill 0b101",
+   "src": "   halt\n   .fill 0b101\n",
+   "code": "00f00500"
+  },
+  {
+   "id": "A03",
+   "question": ".zero 0b11 (count)",
+   "src": "   halt\n   .zero 0b11\n",
+   "code": "00f0000000000000"
+  },
+  {
+   "id": "A04",
+   "question": ".blkw 0b11 (count)",
+   "src": "   halt\n   .blkw 0b11\n",
+   "code": "00f0000000000000"
+  },
+  {
+   "id": "A05",
+   "question": ".space 0b11 (count)",
+   "src": "   halt\n   .space 0b11\n",
+   "code": "00f0000000000000"
+  },
+  {
+   "id": "A06",
+   "question": "mov r0, 0b101 (imm9)",
+   "src": "   mov r0, 0b101\n   halt\n",
+   "code": "05d000f0"
+  },
+  {
+   "id": "A07",
+   "question": "mvi r0, 0b101",
+   "src": "   mvi r0, 0b101\n   halt\n",
+   "code": "05d000f0"
+  },
+  {
+   "id": "A08",
+   "question": "add r0, r0, 0b101 (imm5)",
+   "src": "   add r0, r0, 0b101\n   halt\n",
+   "code": "251000f0"
+  },
+  {
+   "id": "A09",
+   "question": "sub r0, r0, 0b11",
+   "src": "   sub r0, r0, 0b11\n   halt\n",
+   "code": "23b000f0"
+  },
+  {
+   "id": "A10",
+   "question": "and r0, r0, 0b11",
+   "src": "   and r0, r0, 0b11\n   halt\n",
+   "code": "235000f0"
+  },
+  {
+   "id": "A11",
+   "question": "cmp r0, 0b11",
+   "src": "   cmp r0, 0b11\n   halt\n",
+   "code": "238000f0"
+  },
+  {
+   "id": "A12",
+   "question": "ldr r0, fp, 0b11 (offset6)",
+   "src": "   ldr r0, fp, 0b11\n   halt\n",
+   "code": "436100f0"
+  },
+  {
+   "id": "A13",
+   "question": "str r0, fp, 0b11 (offset6)",
+   "src": "   str r0, fp, 0b11\n   halt\n",
+   "code": "437100f0"
+  },
+  {
+   "id": "A14",
+   "question": "jmp lr, 0b1 (offset6)",
+   "src": "   jmp lr, 0b1\n   halt\n",
+   "code": "c1c100f0"
+  },
+  {
+   "id": "A15",
+   "question": "ret 0b1 (offset6)",
+   "src": "   ret 0b1\n   halt\n",
+   "code": "c1c100f0"
+  },
+  {
+   "id": "A16",
+   "question": "sll r0, 0b11 (shift count)",
+   "src": "   sll r0, 0b11\n   halt\n",
+   "code": "64a000f0"
+  },
+  {
+   "id": "A17",
+   "question": "srl r0, 0b11",
+   "src": "   srl r0, 0b11\n   halt\n",
+   "code": "62a000f0"
+  },
+  {
+   "id": "A18",
+   "question": "sra r0, 0b11",
+   "src": "   sra r0, 0b11\n   halt\n",
+   "code": "63a000f0"
+  },
+  {
+   "id": "A19",
+   "question": "rol r0, 0b11",
+   "src": "   rol r0, 0b11\n   halt\n",
+   "code": "65a000f0"
+  },
+  {
+   "id": "A20",
+   "question": "ror r0, 0b11",
+   "src": "   ror r0, 0b11\n   halt\n",
+   "code": "66a000f0"
+  },
+  {
+   "id": "A21",
+   "question": "ld r0, x+0b1 (label offset)",
+   "src": "   ld r0, x+0b1\n   halt\nx: .word 1\n   .word 2\n",
+   "code": "022000f001000200"
+  },
+  {
+   "id": "A22",
+   "question": ".word x+0b1 (label offset in .word)",
+   "src": "   halt\nx: .word x+0b1\n",
+   "code": "00f00200"
+  },
+  {
+   "id": "A23",
+   "question": "ld r0, *+0b10 (location-counter offset)",
+   "src": "   ld r0, *+0b10\n   halt\n   .word 7\n",
+   "code": "012000f00700"
+  },
+  {
+   "id": "A24",
+   "question": ".word *+0b1",
+   "src": "   halt\n   .word *+0b1\n",
+   "code": "00f00200"
+  },
+  {
+   "id": "A30",
+   "question": ".word x-0b1",
+   "src": "   halt\nx: .word x-0b1\n",
+   "code": "00f00000"
+  },
+  {
+   "id": "B01",
+   "question": "uppercase 0B101",
+   "src": "   halt\n   .word 0B101\n",
+   "code": "00f00500"
+  },
+  {
+   "id": "B02",
+   "question": "-0b101 in .word",
+   "src": "   halt\n   .word -0b101\n",
+   "code": "00f0fbff"
+  },
+  {
+   "id": "B03",
+   "question": "+0b101 in .word",
+   "src": "   halt\n   .word +0b101\n",
+   "code": "00f00500"
+  },
+  {
+   "id": "B04",
+   "question": "leading zeros 0b0001",
+   "src": "   halt\n   .word 0b0001\n",
+   "code": "00f00100"
+  },
+  {
+   "id": "B05",
+   "question": "empty 0b",
+   "src": "   halt\n   .word 0b\n",
+   "code": "00f00000"
+  },
+  {
+   "id": "B06",
+   "question": "16-bit max 0b1111111111111111",
+   "src": "   halt\n   .word 0b1111111111111111\n",
+   "code": "00f0ffff"
+  },
+  {
+   "id": "B07",
+   "question": "17 bits 0b11111111111111111",
+   "src": "   halt\n   .word 0b11111111111111111\n",
+   "code": "00f0ffff"
+  },
+  {
+   "id": "B08",
+   "question": "trailing junk 0b101x",
+   "src": "   halt\n   .word 0b101x\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "B09",
+   "question": "bad digit 0b102",
+   "src": "   halt\n   .word 0b102\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "B10",
+   "question": "bad digit first 0b2",
+   "src": "   halt\n   .word 0b2\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "B11",
+   "question": "hex digit 0b10a",
+   "src": "   halt\n   .word 0b10a\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "B12",
+   "question": "space inside 0b 101",
+   "src": "   halt\n   .word 0b 101\n",
+   "code": "00f00000"
+  },
+  {
+   "id": "B13",
+   "question": "-0B1 (sign + uppercase)",
+   "src": "   halt\n   .word -0B1\n",
+   "code": "00f0ffff"
+  },
+  {
+   "id": "B14",
+   "question": "mov r0, -0b101 (negative imm9)",
+   "src": "   mov r0, -0b101\n   halt\n",
+   "code": "fbd100f0",
+   "lcc63": "error: mov immediate value out of range"
+  },
+  {
+   "id": "B15",
+   "question": "add r0, r0, -0b1 (negative imm5)",
+   "src": "   add r0, r0, -0b1\n   halt\n",
+   "code": "3f1000f0"
+  },
+  {
+   "id": "B16",
+   "question": "ldr r0, fp, -0b11 (negative offset6)",
+   "src": "   ldr r0, fp, -0b11\n   halt\n",
+   "code": "7d6100f0"
+  },
+  {
+   "id": "B17",
+   "question": "zero 0b0",
+   "src": "   halt\n   .word 0b0\n",
+   "code": "00f00000"
+  },
+  {
+   "id": "B18",
+   "question": "0b with underscore 0b1_0",
+   "src": "   halt\n   .word 0b1_0\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "B19",
+   "question": "double prefix 0b0b1",
+   "src": "   halt\n   .word 0b0b1\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "B20",
+   "question": "trailing junk in imm5: add r0, r0, 0b1x",
+   "src": "   add r0, r0, 0b1x\n   halt\n",
+   "error": "Bad bit in binary number",
+   "line": 1
+  },
+  {
+   "id": "C01",
+   "question": "imm5 0b1111 (15, max)",
+   "src": "   add r0, r0, 0b1111\n   halt\n",
+   "code": "2f1000f0"
+  },
+  {
+   "id": "C02",
+   "question": "imm5 0b10000 (16)",
+   "src": "   add r0, r0, 0b10000\n   halt\n",
+   "error": "imm5 out of range",
+   "line": 1
+  },
+  {
+   "id": "C05",
+   "question": "imm5 0b11111 (31 or -1?)",
+   "src": "   add r0, r0, 0b11111\n   halt\n",
+   "error": "imm5 out of range",
+   "line": 1
+  },
+  {
+   "id": "C07",
+   "question": "imm5 -0b10000 (-16, min)",
+   "src": "   add r0, r0, -0b10000\n   halt\n",
+   "code": "301000f0"
+  },
+  {
+   "id": "C08",
+   "question": "imm5 -0b10001 (-17)",
+   "src": "   add r0, r0, -0b10001\n   halt\n",
+   "error": "imm5 out of range",
+   "line": 1
+  },
+  {
+   "id": "C09",
+   "question": "imm9 0b11111111 (255, max)",
+   "src": "   mov r0, 0b11111111\n   halt\n",
+   "code": "ffd000f0"
+  },
+  {
+   "id": "C10",
+   "question": "imm9 0b100000000 (256)",
+   "src": "   mov r0, 0b100000000\n   halt\n",
+   "error": "imm9 out of range",
+   "line": 1,
+   "lcc63": "error: mov immediate value out of range"
+  },
+  {
+   "id": "C12",
+   "question": "imm9 0b111111111 (511)",
+   "src": "   mov r0, 0b111111111\n   halt\n",
+   "error": "imm9 out of range",
+   "line": 1,
+   "lcc63": "error: mov immediate value out of range"
+  },
+  {
+   "id": "C13",
+   "question": "offset6 0b100000 (32)",
+   "src": "   ldr r0, fp, 0b100000\n   halt\n",
+   "error": "offset6 out of range",
+   "line": 1
+  },
+  {
+   "id": "C15",
+   "question": "shift 0b10000 (16)",
+   "src": "   sll r0, 0b10000\n   halt\n",
+   "code": "04a000f0"
+  },
+  {
+   "id": "D01",
+   "question": "bad bit on line 3: message and line number",
+   "src": "   halt\n   .word 1\n   .word 0b12\n   .word 2\n",
+   "error": "Bad bit in binary number",
+   "line": 3
+  },
+  {
+   "id": "D02",
+   "question": "bad bit in mov: message",
+   "src": "   mov r0, 0b2\n   halt\n",
+   "error": "Bad bit in binary number",
+   "line": 1
+  },
+  {
+   "id": "D03",
+   "question": "bad bit in add imm5: message",
+   "src": "   add r0, r0, 0b2\n   halt\n",
+   "error": "Bad bit in binary number",
+   "line": 1
+  },
+  {
+   "id": "D04",
+   "question": "bad bit in label offset x+0b2",
+   "src": "   halt\nx: .word x+0b2\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "D05",
+   "question": "bad bit in .zero count",
+   "src": "   halt\n   .zero 0b2\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "D06",
+   "question": "two bad lines: which is reported",
+   "src": "   halt\n   .word 0b2\n   .word 0b3\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "R01",
+   "question": "mov r0, 0b101; dout",
+   "src": "   mov r0, 0b101\n   dout r0\n   nl\n   halt\n",
+   "code": "05d002f001f000f0",
+   "output": "5"
+  },
+  {
+   "id": "R02",
+   "question": "mov r0, -0b101; dout",
+   "src": "   mov r0, -0b101\n   dout r0\n   nl\n   halt\n",
+   "code": "fbd102f001f000f0",
+   "output": "-5",
+   "lcc63": "error: mov immediate value out of range"
+  },
+  {
+   "id": "R03",
+   "question": "ld r0, x where x: .word 0b1111111111111111; dout",
+   "src": "   ld r0, x\n   dout r0\n   nl\n   halt\nx: .word 0b1111111111111111\n",
+   "code": "032002f001f000f0ffff",
+   "output": "-1"
+  },
+  {
+   "id": "R04",
+   "question": "mov r0, 1; add r0, r0, 0b1111; dout",
+   "src": "   mov r0, 1\n   add r0, r0, 0b1111\n   dout r0\n   nl\n   halt\n",
+   "code": "01d02f1002f001f000f0",
+   "output": "16"
+  },
+  {
+   "id": "E08",
+   "question": "mvi r0, -0b101",
+   "src": "   mvi r0, -0b101\n   halt\n",
+   "code": "fbd100f0"
+  },
+  {
+   "id": "E09",
+   "question": "mov r0, -0b1",
+   "src": "   mov r0, -0b1\n   halt\n",
+   "code": "ffd100f0",
+   "lcc63": "error: mov immediate value out of range"
+  },
+  {
+   "id": "E10",
+   "question": "mov r0, -0b0",
+   "src": "   mov r0, -0b0\n   halt\n",
+   "code": "00d000f0"
+  },
+  {
+   "id": "E11",
+   "question": "17 bits 0b10000000000000000 (0x10000)",
+   "src": "   halt\n   .word 0b10000000000000000\n",
+   "code": "00f00080"
+  },
+  {
+   "id": "E12",
+   "question": "17 bits 0b10000000000000001 (0x10001)",
+   "src": "   halt\n   .word 0b10000000000000001\n",
+   "code": "00f00080"
+  },
+  {
+   "id": "E13",
+   "question": "33 bits 0b1 + 32 zeros",
+   "src": "   halt\n   .word 0b100000000000000000000000000000000\n",
+   "code": "00f00080"
+  },
+  {
+   "id": "E14",
+   "question": "40 ones",
+   "src": "   halt\n   .word 0b1111111111111111111111111111111111111111\n",
+   "code": "00f0ffff"
+  },
+  {
+   "id": "E17",
+   "question": "-0b with 17 bits: -0b10000000000000001",
+   "src": "   halt\n   .word -0b10000000000000001\n",
+   "code": "00f00080"
+  },
+  {
+   "id": "E19",
+   "question": "add r0, r0, 0b (empty imm5)",
+   "src": "   add r0, r0, 0b\n   halt\n",
+   "code": "201000f0"
+  },
+  {
+   "id": "E20",
+   "question": "mov r0, 0b (empty imm9)",
+   "src": "   mov r0, 0b\n   halt\n",
+   "code": "00d000f0"
+  },
+  {
+   "id": "E21",
+   "question": ".word -0b (empty, negative)",
+   "src": "   halt\n   .word -0b\n",
+   "code": "00f00000"
+  },
+  {
+   "id": "E22",
+   "question": ".word x+0b (empty offset)",
+   "src": "   halt\nx: .word x+0b\n",
+   "code": "00f00100"
+  },
+  {
+   "id": "E23",
+   "question": "imm5 0b01111 (leading zero, 15)",
+   "src": "   add r0, r0, 0b01111\n   halt\n",
+   "code": "2f1000f0"
+  },
+  {
+   "id": "E24",
+   "question": "mov r0, -0b100000000 (-256, min imm9)",
+   "src": "   mov r0, -0b100000000\n   halt\n",
+   "code": "00d100f0",
+   "lcc63": "error: mov immediate value out of range"
+  },
+  {
+   "id": "E25",
+   "question": "cmp r0, -0b1",
+   "src": "   cmp r0, -0b1\n   halt\n",
+   "code": "3f8000f0"
+  },
+  {
+   "id": "E26",
+   "question": ".word 0b1 ; comment right after",
+   "src": "   halt\n   .word 0b1;c\n",
+   "code": "00f00100"
+  },
+  {
+   "id": "E27",
+   "question": "mov r0,0b11 (no space after comma)",
+   "src": "   mov r0,0b11\n   halt\n",
+   "code": "03d000f0"
+  },
+  {
+   "id": "E28",
+   "question": "add r0,r0,0b11 (no spaces)",
+   "src": "   add r0,r0,0b11\n   halt\n",
+   "code": "231000f0"
+  },
+  {
+   "id": "F03",
+   "question": ".word 0b1 ;c (space before comment)",
+   "src": "   halt\n   .word 0b1 ;c\n",
+   "code": "00f00100"
+  },
+  {
+   "id": "F04",
+   "question": ".word 0b1 + trailing space",
+   "src": "   halt\n   .word 0b1 \n",
+   "code": "00f00100"
+  },
+  {
+   "id": "F05",
+   "question": ".word 0b1 + trailing tab",
+   "src": "   halt\n   .word 0b1\t\n",
+   "code": "00f00100"
+  },
+  {
+   "id": "F06",
+   "question": "16 ones then 2 (bad digit after 16)",
+   "src": "   halt\n   .word 0b11111111111111112\n",
+   "code": "00f0ffff"
+  },
+  {
+   "id": "F07",
+   "question": "17 ones then 2",
+   "src": "   halt\n   .word 0b111111111111111112\n",
+   "code": "00f0ffff"
+  },
+  {
+   "id": "F08",
+   "question": "15 ones then 2",
+   "src": "   halt\n   .word 0b1111111111111112\n",
+   "error": "Bad bit in binary number",
+   "line": 2
+  },
+  {
+   "id": "F09",
+   "question": "0b0 + 16 ones (17 digits, leading zero)",
+   "src": "   halt\n   .word 0b01111111111111111\n",
+   "code": "00f0ff7f"
+  },
+  {
+   "id": "F10",
+   "question": "0b00 + 16 ones (18 digits)",
+   "src": "   halt\n   .word 0b001111111111111111\n",
+   "code": "00f0ff3f"
+  },
+  {
+   "id": "F11",
+   "question": "imm5 0b + 20 zeros + 1",
+   "src": "   add r0, r0, 0b000000000000000000001\n   halt\n",
+   "code": "201000f0"
+  },
+  {
+   "id": "F12",
+   "question": ".word 0b101;c in run: dout value",
+   "src": "   ld r0, x\n   dout r0\n   nl\n   halt\nx: .word 0b101;c\n",
+   "code": "032002f001f000f00500",
+   "output": "5"
+  },
+  {
+   "id": "F13",
+   "question": ".word 0b101 ;c in run",
+   "src": "   ld r0, x\n   dout r0\n   nl\n   halt\nx: .word 0b101 ;c\n",
+   "code": "032002f001f000f00500",
+   "output": "5"
+  },
+  {
+   "id": "F14",
+   "question": "mov r0, 0b1;c",
+   "src": "   mov r0, 0b1;c\n   halt\n",
+   "code": "01d000f0"
+  },
+  {
+   "id": "F15",
+   "question": ".word 0b1 x (junk after space)",
+   "src": "   halt\n   .word 0b1 x\n",
+   "code": "00f00100"
+  }
+ ]
+}
