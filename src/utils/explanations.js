@@ -91,6 +91,15 @@ const EXPLANATIONS = {
       'Define the label (e.g. `done: halt`), correct the spelling to match an ' +
       'existing definition, or declare it `.extern` if it lives in another module.',
   },
+  START_LABEL_NOT_IN_PROGRAM: {
+    concept:
+      'The `.start` directive names the label where execution begins; the ' +
+      'assembler stores that label\'s address in the executable\'s header. If no ' +
+      'line in the program defines that label, there is no address to store.',
+    correctForm:
+      'Define the label at the first instruction to run (e.g. `main: mov r0, 1`), ' +
+      'or correct the spelling in `.start` to match an existing label.',
+  },
   DUPLICATE_LABEL: {
     concept:
       'Each label may be defined only once: the assembler builds a single symbol ' +
