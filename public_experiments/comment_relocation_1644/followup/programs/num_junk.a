@@ -1,0 +1,6 @@
+    ld r0, k
+    dout r0
+    nl
+    halt
+x:  .word 100
+k:  .word 12junk
