@@ -39,7 +39,7 @@ IDs are a **published API**. Treat them the way you would treat a serialized wir
    error because their messages don't normalize cleanly.)
 3. **One ID per condition, across call sites.** If the same logical error is thrown from five
    places, all five resolve to the same ID.
-4. **Zero-padded three digits** within a prefix (`asm-001` … `asm-030`). A prefix reaching
+4. **Zero-padded three digits** within a prefix (`asm-001` … `asm-031`). A prefix reaching
    `-999` is not anticipated; if it ever does, that is a spec change, not a silent rollover.
 5. **Validated at load time.** `validateErrorIds()` runs at `require()` and throws on a
    malformed (`/^(?:asm|int|lnk)-\d{3}$/`) or duplicate ID, so a bad ID breaks the build
@@ -59,7 +59,7 @@ IDs minted yet.
 
 | Prefix | Component | Source | Status |
 |--------|-----------|--------|--------|
-| `asm`  | Assembler diagnostics | [`src/core/assembler.js`](../src/core/assembler.js) → `ASM_ERROR_IDS` | **minted** — `asm-001`…`asm-030` |
+| `asm`  | Assembler diagnostics | [`src/core/assembler.js`](../src/core/assembler.js) → `ASM_ERROR_IDS` | **minted** — `asm-001`…`asm-031` |
 | `int`  | Interpreter / runtime diagnostics | [`src/core/interpreter.js`](../src/core/interpreter.js) → `INT_ERROR_IDS` | **minted** — `int-001`…`int-016` |
 | `lnk`  | Linker diagnostics | [`src/core/linker.js`](../src/core/linker.js) → `LNK_ERROR_IDS` | **minted** — `lnk-001`…`lnk-011` |
 | `ilcc` | Interactive stepping debugger | [`src/interactive/ilcc.js`](../src/interactive/ilcc.js) | **reserved** — not yet minted |
@@ -97,7 +97,7 @@ The **Explain key** column links a condition to the `--explain` student-explanat
 ([`src/utils/explanations.js`](../src/utils/explanations.js)); `—` means no explanation entry
 exists (yet) for that condition — the ID still works, only the `--explain` block is absent.
 
-### `asm` — Assembler (`asm-001` … `asm-030`)
+### `asm` — Assembler (`asm-001` … `asm-031`)
 
 | ID | Message | Explain key | Condition |
 |----|---------|-------------|-----------|
@@ -131,6 +131,7 @@ exists (yet) for that condition — the ID still works, only the `--explain` blo
 | `asm-028` | offset6 out of range | — | An offset is outside the signed 6-bit field. |
 | `asm-029` | mov immediate value out of range | `IMM9_RANGE` | A `mov` immediate is outside its 9-bit range. |
 | `asm-030` | mvi immediate out of range | `IMM9_RANGE` | An `mvi` immediate is outside its 9-bit range. |
+| `asm-031` | No machine word produced (internal assembler error) | — | An instruction encoder returned no word without reporting why. Points to an assembler bug (or a subclass encoder), not a source error. |
 
 ### `int` — Interpreter / runtime (`int-001` … `int-016`)
 

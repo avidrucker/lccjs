@@ -1,0 +1,1685 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-18T18:03:04.342Z",
+    "oracle": null,
+    "lccjsCommit": "167b063",
+    "cases": 93,
+    "differing": null
+  },
+  "results": [
+    {
+      "id": "A01",
+      "group": "A",
+      "kind": "asm",
+      "question": "cmp with one operand: error, or cmp r0, 0?",
+      "spec": "silent (instruction table: sr2|imm5 required)",
+      "src": "   cmp r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43208000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A02",
+      "group": "A",
+      "kind": "asm",
+      "question": "cmp with no operands",
+      "spec": "silent",
+      "src": "   cmp\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A03",
+      "group": "A",
+      "kind": "asm",
+      "question": "ldr with offset6 omitted encodes offset 0",
+      "spec": "lcc-isa.md: offset6 defaults to 0",
+      "src": "   ldr r0, fp\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A04",
+      "group": "A",
+      "kind": "asm",
+      "question": "str with offset6 omitted encodes offset 0",
+      "spec": "lcc-isa.md: offset6 defaults to 0",
+      "src": "   str r0, fp\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A05",
+      "group": "A",
+      "kind": "asm",
+      "question": "ldr with only dr",
+      "spec": "silent",
+      "src": "   ldr r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A06",
+      "group": "A",
+      "kind": "asm",
+      "question": "ld with no label",
+      "spec": "silent",
+      "src": "   ld r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A07",
+      "group": "A",
+      "kind": "asm",
+      "question": "jmp with offset omitted",
+      "spec": "lcc-isa.md: offset6 defaults to 0",
+      "src": "   jmp r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4340c000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A08",
+      "group": "A",
+      "kind": "asm",
+      "question": "blr with offset omitted",
+      "spec": "lcc-isa.md: offset6 defaults to 0",
+      "src": "   blr r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43404000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A09",
+      "group": "A",
+      "kind": "asm",
+      "question": "srl with count omitted",
+      "spec": "lcc-isa.md: ct defaults to 1",
+      "src": "   srl r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4322a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A10",
+      "group": "A",
+      "kind": "asm",
+      "question": "sra with count omitted",
+      "spec": "lcc-isa.md: ct defaults to 1",
+      "src": "   sra r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4323a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A11",
+      "group": "A",
+      "kind": "asm",
+      "question": "sll with count omitted",
+      "spec": "lcc-isa.md: ct defaults to 1",
+      "src": "   sll r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4324a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A12",
+      "group": "A",
+      "kind": "asm",
+      "question": "rol with count omitted",
+      "spec": "lcc-isa.md: ct defaults to 1",
+      "src": "   rol r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4325a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A13",
+      "group": "A",
+      "kind": "asm",
+      "question": "ror with count omitted",
+      "spec": "lcc-isa.md: ct defaults to 1",
+      "src": "   ror r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4326a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A14",
+      "group": "A",
+      "kind": "asm",
+      "question": "add with third operand missing",
+      "spec": "silent",
+      "src": "   add r0, r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A15",
+      "group": "A",
+      "kind": "asm",
+      "question": "and with third operand missing (lccjs says \"Bad number\", add says \"Missing operand\")",
+      "spec": "silent",
+      "src": "   and r0, r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A16",
+      "group": "A",
+      "kind": "asm",
+      "question": "sub with third operand missing",
+      "spec": "silent",
+      "src": "   sub r0, r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A17",
+      "group": "A",
+      "kind": "asm",
+      "question": "not with one operand",
+      "spec": "silent",
+      "src": "   not r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A18",
+      "group": "A",
+      "kind": "asm",
+      "question": "sext with one operand",
+      "spec": "silent",
+      "src": "   sext r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A19",
+      "group": "A",
+      "kind": "asm",
+      "question": "push with no register",
+      "spec": "silent",
+      "src": "   push\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A20",
+      "group": "A",
+      "kind": "asm",
+      "question": "pop with no register",
+      "spec": "silent",
+      "src": "   pop\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A21",
+      "group": "A",
+      "kind": "asm",
+      "question": "mul with one operand",
+      "spec": "silent",
+      "src": "   mul r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A22",
+      "group": "A",
+      "kind": "asm",
+      "question": "div with one operand",
+      "spec": "silent",
+      "src": "   div r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A23",
+      "group": "A",
+      "kind": "asm",
+      "question": "rem with one operand",
+      "spec": "silent",
+      "src": "   rem r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A24",
+      "group": "A",
+      "kind": "asm",
+      "question": "or with one operand",
+      "spec": "silent",
+      "src": "   or r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A25",
+      "group": "A",
+      "kind": "asm",
+      "question": "xor with one operand",
+      "spec": "silent",
+      "src": "   xor r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A26",
+      "group": "A",
+      "kind": "asm",
+      "question": "mvr with one operand",
+      "spec": "silent",
+      "src": "   mvr r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing register",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A27",
+      "group": "A",
+      "kind": "asm",
+      "question": "lea with no label",
+      "spec": "silent",
+      "src": "   lea r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A28",
+      "group": "A",
+      "kind": "asm",
+      "question": "bl with no label",
+      "spec": "silent",
+      "src": "   bl\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad label",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A29",
+      "group": "A",
+      "kind": "asm",
+      "question": "br with no label",
+      "spec": "silent",
+      "src": "   br\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A30",
+      "group": "A",
+      "kind": "asm",
+      "question": "mvi with no immediate",
+      "spec": "silent",
+      "src": "   mvi r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A31",
+      "group": "A",
+      "kind": "asm",
+      "question": ".word with no operand",
+      "spec": "silent",
+      "src": "   halt\n   .word\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 2,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A32",
+      "group": "A",
+      "kind": "asm",
+      "question": ".zero with no operand",
+      "spec": "silent",
+      "src": "   halt\n   .zero\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 2,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A33",
+      "group": "A",
+      "kind": "asm",
+      "question": ".fill with no operand",
+      "spec": "silent",
+      "src": "   halt\n   .fill\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 2,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A34",
+      "group": "A",
+      "kind": "asm",
+      "question": "cmp with trailing comma and no second operand",
+      "spec": "silent",
+      "src": "   cmp r0,\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43208000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A35",
+      "group": "A",
+      "kind": "asm",
+      "question": "add with an empty middle operand",
+      "spec": "silent",
+      "src": "   add r0,,r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A36",
+      "group": "A",
+      "kind": "asm",
+      "question": "add with trailing comma, third operand missing",
+      "spec": "silent",
+      "src": "   add r0, r0,\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Missing operand",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "A37",
+      "group": "A",
+      "kind": "run",
+      "question": "after \"str r0, fp\", does a later ld still reach its label? (prints 9 if addresses line up)",
+      "spec": "lcc-isa.md: offset6 defaults to 0",
+      "src": "   str r0, fp\n   ld r0, x\n   dout\n   nl\n   halt\nx: .word 9\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43042002f001f000f00900",
+        "line": null,
+        "message": null,
+        "output": "0"
+      },
+      "diffs": null
+    },
+    {
+      "id": "B01",
+      "group": "B",
+      "kind": "asm",
+      "question": "cmp register form with r4 as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   cmp r0, r4\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43008000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B02",
+      "group": "B",
+      "kind": "asm",
+      "question": "cmp register form with fp (r5) as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   cmp r0, fp\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43018000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B03",
+      "group": "B",
+      "kind": "asm",
+      "question": "cmp register form with sp (r6) as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   cmp r0, sp\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43028000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B04",
+      "group": "B",
+      "kind": "asm",
+      "question": "cmp register form with lr (r7) as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   cmp r0, lr\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43038000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B05",
+      "group": "B",
+      "kind": "asm",
+      "question": "cmp r7, r7",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   cmp r7, r7\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43c38100f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B06",
+      "group": "B",
+      "kind": "asm",
+      "question": "add register form with r7 as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   add r0, r1, r7\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43471000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B07",
+      "group": "B",
+      "kind": "asm",
+      "question": "and register form with r6 as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   and r0, r1, r6\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43465000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B08",
+      "group": "B",
+      "kind": "asm",
+      "question": "sub register form with fp as sr2",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   sub r0, r1, fp\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4345b000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "B09",
+      "group": "B",
+      "kind": "run",
+      "question": "cmp r1, r4 compares against r4 at run time (N = r4 read; E = r4 read as r0)",
+      "spec": "lcc-isa.md: sr2 is 3 bits",
+      "src": "   mov r1, 5\n   mov r0, 5\n   mov r4, 7\n   cmp r1, r4\n   brz same\n   mov r0, 'N'\n   aout\n   nl\n   halt\nsame: mov r0, 'E'\n   aout\n   nl\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4305d205d007d8408004004ed005f001f000f045d005f001f000f0",
+        "line": null,
+        "message": null,
+        "output": "E"
+      },
+      "diffs": null
+    },
+    {
+      "id": "C01",
+      "group": "C",
+      "kind": "asm",
+      "question": "xor with a third (immediate) operand",
+      "spec": "silent",
+      "src": "   xor r0, r1, 1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f434ba000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C02",
+      "group": "C",
+      "kind": "asm",
+      "question": "add with a fourth token after the immediate",
+      "spec": "silent",
+      "src": "   add r0, r0, 1 r2\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43211000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C03",
+      "group": "C",
+      "kind": "asm",
+      "question": "push with two registers",
+      "spec": "silent",
+      "src": "   push r0, r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C04",
+      "group": "C",
+      "kind": "asm",
+      "question": "dout with two registers",
+      "spec": "silent",
+      "src": "   dout r1, r2\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4302f200f0",
+        "line": null,
+        "message": null,
+        "output": "0"
+      },
+      "diffs": null
+    },
+    {
+      "id": "C05",
+      "group": "C",
+      "kind": "asm",
+      "question": "nl with a register operand",
+      "spec": "silent",
+      "src": "   nl r0\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4301f000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C06",
+      "group": "C",
+      "kind": "asm",
+      "question": "ret with an offset and a junk token",
+      "spec": "silent",
+      "src": "   ret 0 junk\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43c0c100f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C07",
+      "group": "C",
+      "kind": "asm",
+      "question": "not with three registers",
+      "spec": "silent",
+      "src": "   not r0, r1, r2\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43409000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C08",
+      "group": "C",
+      "kind": "asm",
+      "question": "br with the label repeated",
+      "spec": "silent",
+      "src": "x: br x x\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43ff0f00f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C09",
+      "group": "C",
+      "kind": "asm",
+      "question": ".word x +3 (space before +)",
+      "spec": "silent",
+      "src": "   halt\nx: .word x +3\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00100",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C10",
+      "group": "C",
+      "kind": "asm",
+      "question": ".word x + 3 (spaces both sides)",
+      "spec": "silent",
+      "src": "   halt\nx: .word x + 3\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00400",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C11",
+      "group": "C",
+      "kind": "asm",
+      "question": ".word x+3 (control: no spaces)",
+      "spec": "documented label+offset form",
+      "src": "   halt\nx: .word x+3\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4101004300f00400",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C12",
+      "group": "C",
+      "kind": "asm",
+      "question": ".word with two values",
+      "spec": "silent",
+      "src": "   halt\n   .word 5 6\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00500",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C13",
+      "group": "C",
+      "kind": "asm",
+      "question": ".zero with two values",
+      "spec": "silent",
+      "src": "   halt\n   .zero 2 3\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f000000000",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C14",
+      "group": "C",
+      "kind": "asm",
+      "question": "ld with an extra offset operand",
+      "spec": "silent",
+      "src": "   ld r0, x, 5\n   halt\nx: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43012000f00100",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C15",
+      "group": "C",
+      "kind": "asm",
+      "question": "mov with an extra operand",
+      "spec": "silent",
+      "src": "   mov r0, 5, 6\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4305d000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "C16",
+      "group": "C",
+      "kind": "asm",
+      "question": "halt with an operand",
+      "spec": "silent",
+      "src": "   halt r3\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D01",
+      "group": "D",
+      "kind": "asm",
+      "question": "decimal with trailing letters",
+      "spec": "silent",
+      "src": "   add r0, r0, 3abc\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43231000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D02",
+      "group": "D",
+      "kind": "asm",
+      "question": "hex with a non-hex digit",
+      "spec": "silent",
+      "src": "   mov r0, 0x1Gz\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4301d000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D03",
+      "group": "D",
+      "kind": "asm",
+      "question": ".word with trailing letters",
+      "spec": "silent",
+      "src": "   halt\n   .word 12junk\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00c00",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D04",
+      "group": "D",
+      "kind": "asm",
+      "question": "decimal fraction",
+      "spec": "silent",
+      "src": "   add r0, r0, 1.9\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43211000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D05",
+      "group": "D",
+      "kind": "asm",
+      "question": "exponent notation",
+      "spec": "silent",
+      "src": "   ldr r0, fp, 2e1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43426100f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D06",
+      "group": "D",
+      "kind": "asm",
+      "question": ".zero with trailing letter",
+      "spec": "silent",
+      "src": "   halt\n   .zero 3q\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0000000000000",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D07",
+      "group": "D",
+      "kind": "asm",
+      "question": "bare 0x prefix",
+      "spec": "silent",
+      "src": "   mov r0, 0x\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D08",
+      "group": "D",
+      "kind": "asm",
+      "question": "uppercase 0X prefix",
+      "spec": "silent",
+      "src": "   mov r0, 0X1f\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f431fd000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D09",
+      "group": "D",
+      "kind": "asm",
+      "question": "leading zeros (octal or decimal?)",
+      "spec": "silent",
+      "src": "   mov r0, 00012\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f430cd000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D10",
+      "group": "D",
+      "kind": "asm",
+      "question": "binary literal with a bad digit",
+      "spec": "silent",
+      "src": "   mov r0, 0b102\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300d000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D11",
+      "group": "D",
+      "kind": "asm",
+      "question": "double minus",
+      "spec": "silent",
+      "src": "   mov r0, --1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D12",
+      "group": "D",
+      "kind": "asm",
+      "question": "minus separated from digits",
+      "spec": "silent",
+      "src": "   mov r0, - 1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D13",
+      "group": "D",
+      "kind": "asm",
+      "question": ".word 65536 (one past 16 bits)",
+      "spec": "silent",
+      "src": "   halt\n   .word 65536\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D14",
+      "group": "D",
+      "kind": "asm",
+      "question": ".word -32769 (one below signed 16 bits)",
+      "spec": "silent",
+      "src": "   halt\n   .word -32769\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0ff7f",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D15",
+      "group": "D",
+      "kind": "asm",
+      "question": ".word 0x10000",
+      "spec": "silent",
+      "src": "   halt\n   .word 0x10000\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f00000",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D16",
+      "group": "D",
+      "kind": "asm",
+      "question": "imm5 given as hex 0x1f (31: out of range, or -1?)",
+      "spec": "silent",
+      "src": "   add r0, r0, 0x1f\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "imm5 out of range",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D17",
+      "group": "D",
+      "kind": "asm",
+      "question": "two-character char literal",
+      "spec": "silent",
+      "src": "   mov r0, 'AB'\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Character literal must contain exactly one character: 'AB'",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D18",
+      "group": "D",
+      "kind": "asm",
+      "question": "escaped newline char literal",
+      "spec": "silent",
+      "src": "   mov r0, '\\n'\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f430ad000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "D19",
+      "group": "D",
+      "kind": "asm",
+      "question": "hex with trailing letters past valid digits",
+      "spec": "silent",
+      "src": "   halt\n   .word 0xffzz\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300f0ff00",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E01",
+      "group": "E",
+      "kind": "asm",
+      "question": "srl count 15 (largest that fits)",
+      "spec": "lcc-isa.md: ct is 4 bits",
+      "src": "   srl r0, 15\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43e2a100f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E02",
+      "group": "E",
+      "kind": "asm",
+      "question": "srl count 16 (one too big)",
+      "spec": "silent on range",
+      "src": "   srl r0, 16\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4302a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E03",
+      "group": "E",
+      "kind": "asm",
+      "question": "srl count 20",
+      "spec": "silent on range",
+      "src": "   srl r0, 20\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4382a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E04",
+      "group": "E",
+      "kind": "asm",
+      "question": "sll count 16 (wraps to 0 in lccjs today)",
+      "spec": "silent on range",
+      "src": "   sll r0, 16\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4304a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E05",
+      "group": "E",
+      "kind": "asm",
+      "question": "rol count -1",
+      "spec": "silent on range",
+      "src": "   rol r0, -1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43e5a100f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E06",
+      "group": "E",
+      "kind": "asm",
+      "question": "ror count 100",
+      "spec": "silent on range",
+      "src": "   ror r0, 100\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4386a000f0",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "E07",
+      "group": "E",
+      "kind": "asm",
+      "question": "srl with a register as the count",
+      "spec": "silent",
+      "src": "   srl r0, r1\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 1,
+        "message": "Bad number",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "F01",
+      "group": "F",
+      "kind": "asm",
+      "question": "undefined .start label: which line is reported?",
+      "spec": "silent",
+      "src": "   .start nope\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 3,
+        "message": "Undefined label",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "F02",
+      "group": "F",
+      "kind": "asm",
+      "question": "undefined .start label in a longer file: line number pattern",
+      "spec": "silent",
+      "src": "   mov r0, 1\n   .start nope\n   mov r0, 2\n   halt\n; end\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 6,
+        "message": "Undefined label",
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "F03",
+      "group": "F",
+      "kind": "asm",
+      "question": ".start label defined after use (control)",
+      "spec": "supported",
+      "src": "   .start main\n   halt\nmain: mov r0, 'S'\n   aout\n   nl\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f5301004300f053d005f001f000f0",
+        "line": null,
+        "message": null,
+        "output": "S"
+      },
+      "diffs": null
+    },
+    {
+      "id": "G01",
+      "group": "G",
+      "kind": "run",
+      "question": "PC wraps from 0xFFFF to 0 (prints 7 on the second pass)",
+      "spec": "silent (16-bit machine)",
+      "src": "   ld r1, flag\n   cmp r1, 0\n   brnz done\n   mov r1, 1\n   st r1, flag\n   mov r0, -1\n   add r2, r2, 1\n   jmp r0\ndone: mov r0, 7\n   dout\n   nl\n   halt\nflag: .word 0\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f430b226080050201d20732ffd1a11400c007d002f001f000f00000",
+        "line": null,
+        "message": null,
+        "output": ""
+      },
+      "diffs": null
+    },
+    {
+      "id": "G02",
+      "group": "G",
+      "kind": "run",
+      "question": "PC wrap control: same program, branch instead of jump to 0xFFFF",
+      "spec": "control",
+      "src": "   ld r1, flag\n   cmp r1, 0\n   brnz done\n   mov r1, 1\n   st r1, flag\n   br done\ndone: mov r0, 7\n   dout\n   nl\n   halt\nflag: .word 0\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4309226080030201d20532000e07d002f001f000f00000",
+        "line": null,
+        "message": null,
+        "output": "7"
+      },
+      "diffs": null
+    }
+  ]
+}

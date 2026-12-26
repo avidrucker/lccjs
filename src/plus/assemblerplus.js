@@ -161,7 +161,7 @@ class AssemblerPlus extends Assembler {
       // generic "a register operand is required" concept the catalog already teaches.
       this.error('Missing register', null, 'REGISTER');
       return null;
-    };
+    }
     let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_RAND;
     return macword;
   }

@@ -48,6 +48,7 @@ const ASM_ERROR_IDS = Object.freeze({
   'offset6 out of range':                   { id: 'asm-028', explainKey: null },
   'mov immediate value out of range':       { id: 'asm-029', explainKey: 'IMM9_RANGE' },
   'mvi immediate out of range':             { id: 'asm-030', explainKey: 'IMM9_RANGE' },
+  'No machine word produced (internal assembler error)': { id: 'asm-031', explainKey: null },
 });
 
 // normalize(message) — recover the condition key from a rendered message by stripping the

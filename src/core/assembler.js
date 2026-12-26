@@ -1209,7 +1209,7 @@ class Assembler {
           let value = this.evaluateOperand(label, 'V'); // Pass 'V' as usageType
           if (value === null) {
             this.failAssembly(`Bad number`, 1); // : ${value}
-          };
+          }
       
           // see if operand is label +/- offset
           const parsed = this.parseLabelWithOffset(label);
@@ -1293,11 +1293,18 @@ class Assembler {
       this.error(msg, null, 'INVALID_OPERATION');
       return;
     }
+    const errorsBefore = this.errors.length;
     const machineWord = desc.encoder(operands);
-    if (machineWord !== null) {
-      this.writeMachineWord(machineWord);
-      this.locCtr += 1;
+    if (machineWord === null && this.errors.length === errorsBefore) {
+      // An encoder bailed out without saying why. No core encoder does this;
+      // fail loudly rather than drop the instruction.
+      this.error('No machine word produced (internal assembler error)');
     }
+    // Always emit the one word pass 1 reserved (a placeholder after a reported
+    // error), so pass-2 addresses never drift from pass-1 label values when a
+    // caller collects errors instead of aborting.
+    this.writeMachineWord(machineWord === null ? 0 : machineWord);
+    this.locCtr += 1;
   }
 
   writeMachineWord(word) {
@@ -1313,7 +1320,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[0]);
     if (sr1 === null) {
       this.failAssembly('Missing operand', 1);
-    };
+    }
     let sr2orImm5 = operands[1];
     if (sr2orImm5 === null) return null;
     let macword = OP_CMP;
@@ -1326,7 +1333,7 @@ class Assembler {
       // compare with register
       let sr2 = this.getRegister(sr2orImm5);
       if (sr2 === null) return null;
-      macword = macword | (sr1 << 6) | (sr2 & 0x3);
+      macword = macword | (sr1 << 6) | (sr2 & 0x7);
     }
     return macword;
   }
@@ -1374,7 +1381,7 @@ class Assembler {
       // Dead in single-error mode: evaluateOperand already throws 'Undefined label'
       // before returning null. Kept as guard for any future multi-error-mode path.
       this.failAssembly('Undefined label', 1, null, 'UNDEFINED_LABEL');
-    };
+    }
     let pcoffset9 = address - this.locCtr - 1;
     if (pcoffset9 < -256 || pcoffset9 > 255) {
       this.error('pcoffset9 out of range', null, 'PCOFFSET9_RANGE'); // for branch instruction
@@ -1389,7 +1396,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let sr2orImm5 = operands[2];
     if (sr2orImm5 === null || sr2orImm5 === undefined) {
       this.failAssembly('Missing operand', 1);
@@ -1402,7 +1409,7 @@ class Assembler {
       let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, "imm5", 'IMM5_RANGE');
       if (imm5 === null) {
         this.failAssembly('Bad number', 1);
-      };
+      }
       macword |= 0x0020 | (imm5 & 0x1F);
     }
     return macword;
@@ -1430,7 +1437,7 @@ class Assembler {
       let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, 'imm5', 'IMM5_RANGE');
       if (imm5 === null) {
         this.failAssembly('Bad number', 1);
-      };
+      }
       macword |= 0x0020 | (imm5 & 0x1F);
     }
     return macword;
@@ -1440,7 +1447,7 @@ class Assembler {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let macword = OP_EXT | (sr << 9) | EOP_PUSH;
     return macword;
   }
@@ -1449,7 +1456,7 @@ class Assembler {
     let dr = this.getRegister(operands[0]);
     if (dr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let macword = OP_EXT | (dr << 9) | EOP_POP;
     return macword;
   }
@@ -1459,7 +1466,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let macword = OP_EXT | EOP_DIV | (dr << 9) | (sr1 << 6);
     return macword;
   }
@@ -1468,7 +1475,7 @@ class Assembler {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let ct = null;
     if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
     if (ct === null) ct = 1;
@@ -1481,7 +1488,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_MUL;
     return macword;
   }
@@ -1521,7 +1528,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_SEXT;
     return macword;
   }
@@ -1530,7 +1537,7 @@ class Assembler {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let ct = null;
     if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
     if (ct === null) ct = 1;
@@ -1542,7 +1549,7 @@ class Assembler {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let ct = null;
     if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
     if (ct === null) ct = 1;
@@ -1554,7 +1561,7 @@ class Assembler {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let ct = null;
     if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
     if (ct === null) ct = 1;
@@ -1566,7 +1573,7 @@ class Assembler {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let ct = null;
     if (operands[1]) ct = this.evaluateImmediateNaive(operands[1]);
     if (ct === null) ct = 1;
@@ -1579,7 +1586,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing operand', 1);
-    };
+    }
     let sr2orImm5 = operands[2];
     let macword = OP_AND | (dr << 9) | (sr1 << 6);
     if (this.isRegister(sr2orImm5)) {
@@ -1589,7 +1596,7 @@ class Assembler {
       let imm5 = this.evaluateImmediate(sr2orImm5, -16, 15, 'imm5', 'IMM5_RANGE');
       if (imm5 === null || imm5 === undefined) {
         this.failAssembly('Bad number', 1);
-      };
+      }
       macword |= 0x0020 | (imm5 & 0x1F);
     }
     return macword;
@@ -1600,7 +1607,7 @@ class Assembler {
 
     if (dr === null) {
       this.failAssembly('Missing operand', 1);
-    };
+    }
 
     let label = operands[1];
 
@@ -1625,7 +1632,7 @@ class Assembler {
     let address = this.evaluateOperand(label, 'e'); // Pass 'e' as usageType
     if (address === null) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
-    };
+    }
     
     let isExternal = this.externLabels.has(label);
     let pcoffset9;
@@ -1649,7 +1656,7 @@ class Assembler {
 
     if (sr === null) {
       this.failAssembly('Missing operand', 1);
-    };
+    }
 
     let label = operands[1];
     
@@ -1674,7 +1681,7 @@ class Assembler {
     let address = this.evaluateOperand(label, 'e'); // Pass 'e' as usageType
     if (address === null) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
-    };
+    }
     let pcoffset9 = address - this.locCtr - 1;
     if (pcoffset9 < -256 || pcoffset9 > 255) {
       this.error('pcoffset9 out of range for st', null, 'PCOFFSET9_RANGE');
@@ -1689,7 +1696,7 @@ class Assembler {
 
     if (dr === null) {
       this.failAssembly('Missing operand', 1);
-    };
+    }
 
     let label = operands[1];
 
@@ -1715,7 +1722,7 @@ class Assembler {
     let address = this.evaluateOperand(label, 'e');
     if (address === null) {
       this.failAssembly('Bad label', 1, null, 'BAD_LABEL');
-    };
+    }
     let pcoffset9 = address - this.locCtr - 1;
     if (pcoffset9 < -256 || pcoffset9 > 255) {
       this.failAssembly('pcoffset9 out of range', 1, null, 'PCOFFSET9_RANGE');
@@ -1757,7 +1764,7 @@ class Assembler {
     let baser = this.getRegister(operands[0]);
     if (baser === null) {
       this.failAssembly('Missing operand', 1);
-    };
+    }
     let offset6 = 0;
     if (operands[1]) {
       offset6 = this.evaluateImmediate(operands[1], -32, 31, "offset6");
@@ -1771,8 +1778,9 @@ class Assembler {
     let baser = this.getRegister(operands[1]);
     if (dr === null || baser === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
-    let offset6 = this.evaluateImmediate(operands[2], -32, 31, 'offset6');
+    }
+    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
+    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
     if (offset6 === null) return null;
     let macword = OP_LDR | (dr << 9) | (baser << 6) | (offset6 & 0x3F);
     return macword;
@@ -1783,8 +1791,9 @@ class Assembler {
     let baser = this.getRegister(operands[1]);
     if (sr === null || baser === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
-    let offset6 = this.evaluateImmediate(operands[2], -32, 31, 'offset6');
+    }
+    // docs/lcc-isa.md: an omitted offset6 defaults to 0 (as for blr/jmp/ret).
+    let offset6 = operands[2] === undefined ? 0 : this.evaluateImmediate(operands[2], -32, 31, 'offset6');
     if (offset6 === null) return null;
     let macword = OP_STR | (sr << 9) | (baser << 6) | (offset6 & 0x3F);
     return macword;
@@ -1797,7 +1806,7 @@ class Assembler {
       // Earlier notes said oracle segfaults here; oracle testing confirms it prints
       // "Missing operand". Our behavior now matches.
       this.failAssembly('Missing operand', 1);
-    };
+    }
     let offset6 = 0;
     if (operands[1]) {
       offset6 = this.evaluateImmediate(operands[1], -32, 31, "offset6");
@@ -1821,7 +1830,7 @@ class Assembler {
     let sr1 = this.getRegister(operands[1]);
     if (dr === null || sr1 === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
     let macword = OP_NOT | (dr << 9) | (sr1 << 6);
     return macword;
   }
@@ -1830,7 +1839,7 @@ class Assembler {
     let dr = this.getRegister(operands[0]);
     if (dr === null) {
       this.failAssembly('Missing register', 1, null, 'REGISTER');
-    };
+    }
 
     if (mnemonic === 'mov') {
       // Determine if operands[1] is a register or immediate
@@ -1847,7 +1856,7 @@ class Assembler {
         let imm9 = this.evaluateImmediate(operands[1], -256, 255, "mov immediate value", 'IMM9_RANGE');
         if (imm9 === null) {
           this.failAssembly('Missing number', 1);
-        };
+        }
         // mvi: opcode 0xD000
         let macword = OP_MVI | (dr << 9) | (imm9 & 0x1FF);
         return macword;
@@ -1858,7 +1867,7 @@ class Assembler {
       let imm9 =  this.evaluateImmediate(operands[1], -256, 255, "mvi immediate", 'IMM9_RANGE'); // this.evaluateImmediate(operands[1], -256, 255);
       if (imm9 === null) {
         this.failAssembly('Missing number', 1);
-      };
+      }
       let macword = OP_MVI | (dr << 9) | (imm9 & 0x1FF);
       return macword;
     } else if (mnemonic === 'mvr') {
@@ -1866,7 +1875,7 @@ class Assembler {
       let sr1 = this.getRegister(operands[1]);
       if (sr1 === null) {
         this.failAssembly('Missing register', 1, null, 'REGISTER');
-      };
+      }
       // Ensure eopcode 12 is set
       let macword = OP_EXT | (dr << 9) | (sr1 << 6) | EOP_MVR;
       return macword;
@@ -1882,7 +1891,7 @@ class Assembler {
       sr = this.getRegister(operands[0]);
       if (sr === null) {
         this.failAssembly('Bad register', 1, null, 'REGISTER');
-      };
+      }
     } 
     let macword = OP_TRAP | (sr << 9) | (trapVector & 0xFF);
     return macword;

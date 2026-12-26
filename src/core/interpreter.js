@@ -72,6 +72,10 @@ const SEXT_PARITY_TABLE = [
 const { isTestMode, fatalExit, cliErrorExit } = require('../utils/cliExit');
 const { formatFlagDiagnostics } = require('../utils/flagDiagnostics');
 
+// decode() is pure, so its result for each of the 65,536 instruction words can
+// be computed once and reused. Shared by every instance; filled lazily by step().
+const DECODE_CACHE = new Array(0x10000);
+
 class Interpreter {
   // NOTE: grouping these ~50 flat fields into cohesive sub-objects (cpu/io/diag/opts/acct) was
   // scoped as #255 but closed as over-scoped (~225m, cross-cutting — see the #388 contract at
@@ -765,15 +769,29 @@ class Interpreter {
   // @todo #252:45m/DEV decomplect: lift traceMode source-emit + the post-execute register/flag diff printer (diffRegisters) out of this execution core into an observer that step() calls (step returns a delta). Blocked by #251. See #246 H1b
   step() {
     // Fetch instruction
-    this.ir = this.mem[this.pc++];
+    // The pc is 16 bits: fetching the word at 0xFFFF leaves pc = 0.
+    const fetchAddr = this.pc;
+    this.ir = this.mem[fetchAddr];
+    this.pc = (fetchAddr + 1) & 0xFFFF;
     // Decode the instruction word into a plain value (pure — writes nothing to
     // `this`), then publish those fields onto the instance the handlers read.
-    Object.assign(this, this.decode(this.ir));
+    // The base decode() is cached per word; a subclass that overrides decode()
+    // bypasses the cache. Fields are copied one by one rather than with
+    // Object.assign, which allocated a fresh object every step.
+    const d = this.decode === Interpreter.prototype.decode
+      ? (DECODE_CACHE[this.ir] || (DECODE_CACHE[this.ir] = this.decode(this.ir)))
+      : this.decode(this.ir);
+    this.opcode = d.opcode;
+    this.code = d.code; this.dr = d.dr; this.sr = d.sr;
+    this.sr1 = d.sr1; this.baser = d.baser; this.sr2 = d.sr2;
+    this.bit5 = d.bit5; this.bit11 = d.bit11;
+    this.imm5 = d.imm5; this.pcoffset9 = d.pcoffset9; this.imm9 = d.imm9;
+    this.pcoffset11 = d.pcoffset11; this.offset6 = d.offset6;
+    this.eopcode = d.eopcode; this.trapvec = d.trapvec;
 
     if (this.traceMode) {
       // Emit "  addr:   source text" before executing the instruction.
-      // this.pc already points past the fetched word (pc - 1 = instruction address).
-      const addr = this.pc - 1;
+      const addr = fetchAddr;
       const entry = this.sourceMap && this.sourceMap.addressToLine.get(addr);
       const sourceLine = entry ? entry.sourceLine : '(unknown)';
       process.stdout.write(`${addr.toString(16).padStart(3, ' ')}:   ${sourceLine}\n`);
@@ -781,7 +799,7 @@ class Interpreter {
 
     // Breakpoint check: if a breakpoint is set and current PC matches, re-enter
     // the interactive debugger (even if debugMode was disabled by 'g').
-    if (this.debugBreakpoint !== null && (this.pc - 1) === this.debugBreakpoint) {
+    if (this.debugBreakpoint !== null && fetchAddr === this.debugBreakpoint) {
       this.debugMode = true;
     }
 
@@ -792,7 +810,10 @@ class Interpreter {
       this.debug();
     }
 
-    const prevRegs = this.r.slice(); // saves r0–r7
+    // Snapshot r0–r7 only when the trace/debug diff printer below will run.
+    // A `bp` trap can switch debugMode on mid-instruction; it changes no
+    // registers, so the printer treats a missing snapshot as "no changes".
+    const prevRegs = (this.debugMode || this.traceMode) ? this.r.slice() : null;
     const prevPC = this.pc; // saves the previous PC value
 
     // Execute instruction
@@ -858,7 +879,7 @@ class Interpreter {
     if ((this.debugMode || this.traceMode) && this.running) {
       let regsOrFlagsOutput = '';
 
-      for (const { i, oldVal, newVal } of diffRegisters(prevRegs, this.r)) {
+      for (const { i, oldVal, newVal } of (prevRegs ? diffRegisters(prevRegs, this.r) : [])) {
         const hexOld = oldVal.toString(16).padStart(1, '0');
         const hexNew = newVal.toString(16).padStart(1, '0');
         regsOrFlagsOutput += `     <r${i} = ${hexOld}/${hexNew}>`;
@@ -986,7 +1007,8 @@ class Interpreter {
   //   - Loop: non-step commands repeat the prompt; only Enter or an unrecognized
   //     input advances execution
   debug() {
-    const addr = this.pc - 1;
+    // Address of the instruction just fetched (pc wraps at 0xFFFF).
+    const addr = (this.pc - 1) & 0xFFFF;
     const mnemonic = this.hexToMnemonic(this.ir);
 
     // Breakpoint banner: printed once when execution stops at the breakpoint address.
