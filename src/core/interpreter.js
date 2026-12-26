@@ -22,31 +22,14 @@ const {
   EOP_MUL, EOP_DIV, EOP_REM, EOP_OR, EOP_XOR, EOP_MVR, EOP_SEXT,
   TRAP_SOUND, TRAP_SOUND_LITERAL_FLAG,
 } = require('./constants');
+const { field, BRANCH_NAMES, EXT_NAMES, TRAPS_BY_VECTOR, OPCODE_NAMES } = require('./isa');
+const { waitForStdin } = require('../utils/stdinWait');
 // Sound subsystem shared with LCC+ (#1503); core uses it only when --sounds-on is set (#1504).
 const soundEngine = require('./soundEngine');
 
 const newline = (typeof process !== 'undefined' && process.platform === 'win32') ? '\r\n' : '\n';
 
 const MAX_MEMORY = 65536; // 2^16
-
-const OPCODE_MNEMONICS = {
-  [OPCODE_BR]: 'BR',
-  [OPCODE_ADD]: 'ADD',
-  [OPCODE_LD]: 'LD',
-  [OPCODE_ST]: 'ST',
-  [OPCODE_BL]: 'BL',
-  [OPCODE_AND]: 'AND',
-  [OPCODE_LDR]: 'LDR',
-  [OPCODE_STR]: 'STR',
-  [OPCODE_CMP]: 'CMP',
-  [OPCODE_NOT]: 'NOT',
-  [OPCODE_EXT]: 'CASE10',
-  [OPCODE_SUB]: 'SUB',
-  [OPCODE_JMP]: 'JMP/RET',
-  [OPCODE_MVI]: 'MVI',
-  [OPCODE_LEA]: 'LEA',
-  [OPCODE_TRAP]: 'TRAP',
-};
 
 // Oracle LCC treats field selectors 0..15 for `sext` as named field modes,
 // not as raw bit-width values. Selectors larger than 0x0f still behave like
@@ -158,6 +141,12 @@ class Interpreter {
      * instead of blocking on fs.readSync when inputBuffer is exhausted.
      */
     this._pauseOnInput = false;
+
+    /**
+     * When false, an exhausted inputBuffer reads as end-of-file instead of
+     * falling back to the process's real stdin (see executeBuffer readStdin).
+     */
+    this._readStdin = true;
 
     /**
      * Options from lcc.js
@@ -348,6 +337,10 @@ class Interpreter {
       userName,
       now,
       pauseOnInput = false,
+      // false: once inputBuffer is exhausted, input traps see end-of-file
+      // instead of reading the process's real stdin. The test runner uses this
+      // so a case's result never depends on how the grader's stdin is wired.
+      readStdin = true,
       maxSteps = 0,
     } = options;
 
@@ -356,6 +349,7 @@ class Interpreter {
     this.inputBuffer = inputBuffer;
     this.options = runtimeOptions;
     this._pauseOnInput = pauseOnInput;
+    this._readStdin = readStdin;
     this._resumeArgs = { buildReports, userName, now };
     this.maxSteps = maxSteps;
 
@@ -379,12 +373,13 @@ class Interpreter {
         this.run();
         // Post-run displays (oracle parity: -m and -r flags)
         if (runtimeOptions.memDisplay) {
-          this.writeOutput('\n---------------------------------------------- Memory display\n');
+          let text = '\n---------------------------------------------- Memory display\n';
           for (let addr = this.loadPoint; addr <= this.memMax; addr++) {
             const word = this.mem[addr];
-            this.writeOutput(`${addr.toString(16).padStart(4, '0')}: ${word.toString(16).padStart(4, '0')}\n`);
+            text += `${addr.toString(16).padStart(4, '0')}: ${word.toString(16).padStart(4, '0')}\n`;
           }
-          this.writeOutput('--------------------------------------- End of memory display\n');
+          text += '--------------------------------------- End of memory display\n';
+          this.writeOutput(text); // one write (see executeSOUT)
         }
         if (runtimeOptions.regDisplay) {
           const nzcv = `${this.n}${this.z}${this.c}${this.v}`;
@@ -758,23 +753,25 @@ class Interpreter {
    * publishes the result onto the instance the execute* handlers read from.
    */
   decode(ir) {
-    const reg9 = (ir >> 9) & 0x7;  // dr / sr / code (bits 11-9)
-    const reg6 = (ir >> 6) & 0x7;  // sr1 / baser (bits 8-6)
-    const pcoffset9 = this.signExtend(ir & 0x1FF, 9); // bits 8-0
+    // Field positions and widths come from isa.js, shared with the assembler
+    // and disassembler.
+    const reg9 = field('reg9', ir);            // dr / sr / code (bits 11-9)
+    const reg6 = field('reg6', ir);            // sr1 / baser (bits 8-6)
+    const pcoffset9 = field('pcoffset9', ir);  // bits 8-0, sign-extended
     return {
-      opcode: (ir >> 12) & 0xF,        // bits 15-12
-      code: reg9, dr: reg9, sr: reg9,  // bits 11-9 (three aliases)
-      sr1: reg6, baser: reg6,          // bits 8-6 (two aliases)
-      sr2: ir & 0x7,                   // bits 2-0
-      bit5: (ir >> 5) & 0x1,
-      bit11: (ir >> 11) & 0x1,
-      imm5: this.signExtend(ir & 0x1F, 5),   // bits 4-0, sign-extended
+      opcode: field('opcode', ir),             // bits 15-12
+      code: reg9, dr: reg9, sr: reg9,          // bits 11-9 (three aliases)
+      sr1: reg6, baser: reg6,                  // bits 8-6 (two aliases)
+      sr2: field('sr2', ir),                   // bits 2-0
+      bit5: field('bit5', ir),
+      bit11: field('bit11', ir),
+      imm5: field('imm5', ir),                 // bits 4-0, sign-extended
       pcoffset9,
-      imm9: pcoffset9,                 // alias of pcoffset9
-      pcoffset11: this.signExtend(ir & 0x7FF, 11), // bits 10-0, sign-extended
-      offset6: this.signExtend(ir & 0x3F, 6),      // bits 5-0, sign-extended
-      eopcode: ir & 0x1F,              // bits 4-0
-      trapvec: ir & 0xFF,              // bits 7-0
+      imm9: pcoffset9,                         // alias of pcoffset9
+      pcoffset11: field('pcoffset11', ir),     // bits 10-0, sign-extended
+      offset6: field('offset6', ir),           // bits 5-0, sign-extended
+      eopcode: field('eopcode', ir),           // bits 4-0
+      trapvec: field('trapvec', ir),           // bits 7-0
     };
   }
 
@@ -940,73 +937,28 @@ class Interpreter {
 
   // convert source hex to matching mnemonic
   hexToMnemonic(hex) {
-    let mnemonic;
-    if (hex === OPCODE_BR) {
-      mnemonic = OPCODE_MNEMONICS[OPCODE_BR];
-    } else {
-      const opcode = hex & 0xF000;
-      mnemonic = Object.prototype.hasOwnProperty.call(OPCODE_MNEMONICS, opcode)
-        ? OPCODE_MNEMONICS[opcode]
-        : `Unknown(${hex.toString(16)})`;
+    // Names come from isa.js. Two long-standing quirks are kept as they are:
+    //  - trap names are looked up by the low 4 bits of the vector, not 8, so a
+    //    vector above 0x0F is named after its low nibble;
+    //  - branch names come from this.code (published by step()), not from hex.
+    const unknown = `Unknown(${hex.toString(16)})`;
+    const opcode = field('opcode', hex);
+    if (opcode === OPCODE_EXT >> 12) {
+      const name = EXT_NAMES[field('eopcode', hex)];
+      return name ? name.toUpperCase() : unknown;
     }
-    if (mnemonic === 'CASE10') {
-      // Handle the extended opcode separately
-      const extendedMnemonics = {
-        0x0: 'PUSH',
-        0x1: 'POP',
-        0x2: 'SRL',
-        0x3: 'SRA',
-        0x4: 'SLL',
-        0x5: 'ROL',
-        0x6: 'ROR',
-        0x7: 'MUL',
-        0x8: 'DIV',
-        0x9: 'REM',
-        0xA: 'OR',
-        0xB: 'XOR',
-        0xC: 'MVR',
-        0xD: 'SEXT'
-      };
-      mnemonic = extendedMnemonics[hex & 0x001F] || `Unknown(${hex.toString(16)})`;
+    if (opcode === OPCODE_TRAP >> 12) {
+      const trap = TRAPS_BY_VECTOR[hex & 0x000F];
+      return trap ? trap.mnemonic.toUpperCase() : unknown;
     }
-    
-    if(mnemonic === 'TRAP') {
-      const trapMnemonics = {
-        0x00: 'HALT',
-        0x01: 'NL',
-        0x02: 'DOUT',
-        0x03: 'UDOUT',
-        0x04: 'HOUT',
-        0x05: 'AOUT',
-        0x06: 'SOUT',
-        0x07: 'DIN',
-        0x08: 'HIN',
-        0x09: 'AIN',
-        0x0A: 'SIN',
-        0x0B: 'M',
-        0x0C: 'R',
-        0x0D: 'S',
-        0x0E: 'BP',
-      }
-      mnemonic = trapMnemonics[hex & 0x000F] || `Unknown(${hex.toString(16)})`;
+    if (opcode === OPCODE_BR >> 12) {
+      const name = BRANCH_NAMES[this.code];
+      return name ? name.toUpperCase() : unknown;
     }
-
-    if(mnemonic === 'BR') {
-      const brMnemonics = {
-        0x00: 'BRZ',
-        0x01: 'BRNZ',
-        0x02: 'BRN',
-        0x03: 'BRP',
-        0x04: 'BRLT',
-        0x05: 'BRGT',
-        0x06: 'BRC',
-        0x07: 'BR'
-      };
-      mnemonic = brMnemonics[this.code] || `Unknown(${hex.toString(16)})`;
-    }
-    
-    return mnemonic;
+    if (opcode === OPCODE_JMP >> 12) return 'JMP/RET';
+    return OPCODE_NAMES[opcode].toUpperCase();
   }
+
 
   formatDebugState(line, source) {
     return `${line.toString(16).padStart(3, ' ')}: ${source.toString(16).padStart(4, '0')}`;
@@ -1512,15 +1464,18 @@ class Interpreter {
     this.hasJumped = true; // Set flag to indicate a jump was executed
   }
 
+  // Builds the whole string, then writes it once: one write per character
+  // made each character a separate process.stdout.write through the CLI.
   executeSOUT() {
     let address = this.r[this.sr];
     let charCode = this.mem[address];
+    let text = '';
     while (charCode !== 0) {
-      const char = String.fromCharCode(charCode);
-      this.writeOutput(char);
+      text += String.fromCharCode(charCode);
       address = (address + 1) & 0xFFFF;
       charCode = this.mem[address];
     }
+    if (text !== '') this.writeOutput(text);
   }
 
   readLineFromStdin() {
@@ -1549,6 +1504,9 @@ class Interpreter {
       this.pc--;
       const trapType = { 7: 'din', 8: 'hin', 10: 'sin' }[this.trapvec] ?? 'din';
       throw new InputPauseSignal(trapType);
+    } else if (!this._readStdin) {
+      // Same result as a real stdin at end-of-file.
+      return { inputLine: '', isSimulated: false, isEOF: true };
     } else {
       // Original code for reading from stdin
       let input = '';
@@ -1586,7 +1544,9 @@ class Interpreter {
           input += char;
         } catch (err) {
           if (err.code === 'EAGAIN') {
-            // Resource temporarily unavailable, wait a bit and retry
+            // A non-blocking stdin pipe with no data yet: wait, then retry,
+            // instead of spinning a CPU core.
+            waitForStdin();
             continue;
           } else {
             throw err;
@@ -1608,6 +1568,9 @@ class Interpreter {
     } else if (this._pauseOnInput) {
       this.pc--;
       throw new InputPauseSignal('ain');
+    } else if (!this._readStdin) {
+      // Same result as a real stdin at end-of-file.
+      return { char: '', isSimulated: false, isEOF: true };
     } else {
       // Read one character from stdin
       let ainBuffer = Buffer.alloc(1);
@@ -1623,6 +1586,7 @@ class Interpreter {
           }
         } catch (err) {
           if (err.code === 'EAGAIN') {
+            waitForStdin(); // no data yet: wait, then retry (see readLineFromStdin)
             continue;
           } else {
             throw err;
@@ -1670,11 +1634,13 @@ class Interpreter {
   }
 
   executeM() {
+    // One write for the whole dump (see executeSOUT).
+    let text = '';
     for (let addr = 0; addr <= this.memMax; addr++) {
       const content = this.mem[addr];
-      const line = `${addr.toString(16).padStart(4, '0')}: ${content.toString(16).padStart(4, '0')}`;
-      this.writeOutput(line + newline);
+      text += `${addr.toString(16).padStart(4, '0')}: ${content.toString(16).padStart(4, '0')}${newline}`;
     }
+    if (text !== '') this.writeOutput(text);
   }
 
   executeR() {
@@ -1706,8 +1672,8 @@ class Interpreter {
       this.writeOutput(`Stack empty${newline}`);
       return;
     } else {
-      this.writeOutput(`Stack:${newline}`);
-
+      // One write for the whole dump (see executeSOUT).
+      let text = `Stack:${newline}`;
       for (let addr = sp; addr < MAX_MEMORY; addr++) {
         let value = this.mem[addr];
         let addrStr = addr.toString(16).padStart(4, '0');
@@ -1716,8 +1682,9 @@ class Interpreter {
         if (addr === fp) {
           line += ' <--- fp';
         }
-        this.writeOutput(line + newline);
+        text += line + newline;
       }
+      this.writeOutput(text);
     }
   }
 

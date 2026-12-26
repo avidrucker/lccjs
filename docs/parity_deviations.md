@@ -47,11 +47,11 @@ but fail loud instead — see OG BUG #14.
 and the offset is silently set to 0. The comma path goes through a different
 signed-integer validator and works correctly.
 
-**LCC.js behavior:** `assembleLDR` / `assembleSTR` call `evaluateImmediate`
+**LCC.js behavior:** `assembleMemOffset6` (ldr/str) calls `evaluateImmediate`
 with the signed range `[-32, 31]` regardless of whether commas were used.
 Result: all valid offsets (positive, zero, negative) encode correctly.
 
-**Source:** `src/core/assembler.js` (`assembleLDR`, `assembleSTR`)
+**Source:** `src/core/assembler.js` (`assembleMemOffset6`, used by `ldr` and `str`)
 
 **Reference:** `public_experiments/ldr_str_no_comma_neg_offset_silent_miscompile/`
 and `docs/cuh63-ldr-str-silent-miscompile-bug-report.md`; the `jmp`/`blr`/`jsrr`
@@ -148,7 +148,7 @@ pattern as OG BUG #10 — the bare-operand cases are additional instances of it.
 | `jsr` bare | `Missing operand` | `Bad label` |
 | `bl` bare | `Missing operand` | `Bad label` |
 
-**Source:** `src/core/assembler.js` (`assembleJMP`, `assembleJSR`, `assembleBL`)
+**Source:** `src/core/assembler.js` (`assembleBaseOffset6` for `jmp`/`blr`/`jsrr`, `assembleBL` for `bl`/`call`/`jsr`)
 
 **Classification:** BY DESIGN — LCC.js's no-artifact behavior is safer. No parity
 fix needed.

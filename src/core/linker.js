@@ -223,6 +223,15 @@ class Linker {
     let code = module.code;
 
     for (let header of headers) {
+      // A header address must lie inside this module: relocation entries
+      // (E, e, V, A) name a word to patch, so address < code length; S and G
+      // may also equal the length (a label after the last word). Otherwise a
+      // malformed object reaches writeUInt16LE as a RangeError, or patches a
+      // word that is not there.
+      const limit = (header.type === 'S' || header.type === 'G') ? code.length : code.length - 1;
+      if ('SGEeVA'.includes(header.type) && header.address > limit) {
+        this.error(`Header address out of range: ${header.type} entry at ${header.address} in a ${code.length}-word module`, 'BAD_OBJECT_HEADER', 'lnk-012');
+      }
       switch (header.type) {
         case 'S':
           if (this.gotStart) {
@@ -308,13 +317,15 @@ class Linker {
         this.error(this._undefinedExternalRefMsg(ref.label), 'UNDEFINED_EXTERN', 'lnk-011');
       }
       let Gaddr = this.globalSymbolTable[ref.label];
-      this.machineCode[ref.address] += Gaddr;
+      // Words are 16-bit: `.word x-1` stores 0xffff, so the sum wraps (as
+      // the single-file assembler's word would).
+      this.machineCode[ref.address] = (this.machineCode[ref.address] + Gaddr) & 0xffff;
     }
   }
 
   adjustLocalReferences() {
     for (let ref of this.addressAdjustmentTable) {
-      this.machineCode[ref.address] += ref.moduleStart;
+      this.machineCode[ref.address] = (this.machineCode[ref.address] + ref.moduleStart) & 0xffff;
     }
   }
 

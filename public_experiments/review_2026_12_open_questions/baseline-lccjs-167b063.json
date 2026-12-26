@@ -3,7 +3,7 @@
     "generatedAt": "2026-12-18T18:03:04.342Z",
     "oracle": null,
     "lccjsCommit": "167b063",
-    "cases": 93,
+    "cases": 113,
     "differing": null
   },
   "results": [
@@ -1678,6 +1678,402 @@
         "line": null,
         "message": null,
         "output": "7"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H01",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 1, 2: is c set when the first operand is below the second (borrow) or clear?",
+      "spec": "lcc-isa.md: brc = \"carry / below, i.e. less than unsigned\"",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 1\nfb: .word 2\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f001000200",
+        "line": null,
+        "message": null,
+        "output": "1001"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H02",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 2, 1: c with no borrow",
+      "spec": "lcc-isa.md: brc = below",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 2\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f002000100",
+        "line": null,
+        "message": null,
+        "output": "0010"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H03",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 5, 0: c when subtracting zero (LCC.js gives 0, unlike either usual convention for \"no borrow\")",
+      "spec": "silent",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 5\nfb: .word 0\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f005000000",
+        "line": null,
+        "message": null,
+        "output": "0000"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H04",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 0, 0x8000: v (0 - (-32768) overflows) and whether brlt is taken (LCC.js: taken, i.e. 0 < -32768)",
+      "spec": "lcc-isa.md: brlt = \"less than, signed\"",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0\nfb: .word 0x8000\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f000000080",
+        "line": null,
+        "message": null,
+        "output": "1001"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H05",
+      "group": "H",
+      "kind": "run",
+      "question": "cmp 0x8000, 0x8000: v for an equal pair (LCC.js sets v = 1)",
+      "spec": "lcc-isa.md: brlt = less than, signed",
+      "src": "   ld r1, fa\n   ld r2, fb\n   cmp r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0x8000\nfb: .word 0x8000\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244280020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f000800080",
+        "line": null,
+        "message": null,
+        "output": "0111"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H06",
+      "group": "H",
+      "kind": "run",
+      "question": "sub 0x8000 - 1: classic signed overflow (control)",
+      "spec": "nzcv",
+      "src": "   ld r1, fa\n   ld r2, fb\n   sub r3, r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0x8000\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f431822182442b6020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f000800100",
+        "line": null,
+        "message": null,
+        "output": "0011"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H07",
+      "group": "H",
+      "kind": "run",
+      "question": "add 0x7fff + 1: signed overflow, no carry (control)",
+      "spec": "nzcv",
+      "src": "   ld r1, fa\n   ld r2, fb\n   add r3, r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0x7fff\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244216020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f0ff7f0100",
+        "line": null,
+        "message": null,
+        "output": "1000"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H08",
+      "group": "H",
+      "kind": "run",
+      "question": "add 0xffff + 1: carry out, no overflow (control)",
+      "spec": "nzcv",
+      "src": "   ld r1, fa\n   ld r2, fb\n   add r3, r1, r2\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0xffff\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43182218244216020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f0ffff0100",
+        "line": null,
+        "message": null,
+        "output": "0110"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H09",
+      "group": "H",
+      "kind": "run",
+      "question": "srl with count 0 after c = 1: is c kept or cleared? (scoped oracle probe \"shift carry at ct=0\")",
+      "spec": "lcc-isa.md: c = last bit out",
+      "src": "   ld r1, fa\n   ld r2, fb\n   add r3, r1, r2\n   srl r1, 0\n   brn f_n1\n   mov r0, '0'\n   br f_n2\nf_n1: mov r0, '1'\nf_n2: aout\n   brz f_z1\n   mov r0, '0'\n   br f_z2\nf_z1: mov r0, '1'\nf_z2: aout\n   brc f_c1\n   mov r0, '0'\n   br f_c2\nf_c1: mov r0, '1'\nf_c2: aout\n   brlt f_l1\n   mov r0, '0'\n   br f_l2\nf_l1: mov r0, '1'\nf_l2: aout\n   nl\n   halt\nfa: .word 0xffff\nfb: .word 1\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4319221924421602a2020430d0010e31d005f0020030d0010e31d005f0020c30d0010e31d005f0020830d0010e31d005f001f000f0ffff0100",
+        "line": null,
+        "message": null,
+        "output": "1001"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H10",
+      "group": "H",
+      "kind": "run",
+      "question": "pop sp: is sp the popped value, or the popped value + 1? (prints sp after popping 0x1234)",
+      "spec": "lcc-isa.md: \"dr = mem[sp++]\"",
+      "src": "   ld r1, v\n   push r1\n   pop sp\n   mov r0, sp\n   hout r0\n   nl\n   halt\nv: .word 0x1234\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f43062200a201ac8ca104f001f000f03412",
+        "line": null,
+        "message": null,
+        "output": "1235"
+      },
+      "diffs": null
+    },
+    {
+      "id": "H11",
+      "group": "H",
+      "kind": "run",
+      "question": "push sp: does it store sp before or after the decrement? (prints the stored word and the new sp)",
+      "spec": "lcc-isa.md: \"mem[--sp] = sr\"",
+      "src": "   push sp\n   ldr r0, sp, 0\n   hout r0\n   nl\n   mov r0, sp\n   hout r0\n   nl\n   halt\n",
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f4300ac806104f001f08ca104f001f000f0",
+        "line": null,
+        "message": null,
+        "output": "ffff\nffff"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L01",
+      "group": "L",
+      "kind": "run",
+      "question": "control: ld r, <extern> (prints 11)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   ld r1, x\n   dout r1\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f5303004709007800470b006600470d0067004300000000000000d0042202f201f000f000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "11",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L02",
+      "group": "L",
+      "kind": "run",
+      "question": "ld r, <extern>+1: accepted? addend kept? (lccjs prints 22)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   ld r1, x+1\n   dout r1\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f5303004709007800470b006600470d0067004300000000000000d0002202f201f000f000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "-3582",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L03",
+      "group": "L",
+      "kind": "run",
+      "question": "st r, <extern>: accepted? stores to x? (lccjs prints 7)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   mov r1, 7\n   st r1, x\n   ld r2, x\n   dout r2\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f530300470b007800470d006600470f0067004300000000000000d007d2ff33042402f401f000f000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "11",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L04",
+      "group": "L",
+      "kind": "run",
+      "question": "lea r, <extern>: accepted? (lccjs prints 11)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   lea r1, x\n   ldr r2, r1, 0\n   dout r2\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f530300470a007800470c006600470e0067004300000000000000d000e2406402f401f000f000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "25664",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L05",
+      "group": "L",
+      "kind": "run",
+      "question": "br <extern>: accepted? lands on g? (lccjs prints 9)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   lea lr, back\n   br g\nback: dout r0\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f530300470a007800470c006600470e0067004300000000000000d001ee020e02f001f000f000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L06",
+      "group": "L",
+      "kind": "run",
+      "question": ".word <extern>-1 in m1: links? (lccjs prints 11)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   ld r1, p\n   ldr r2, r1, 1\n   dout r2\n   br q\np: .word x-1\nq: nl\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 1,
+        "timedOut": false,
+        "eHex": "",
+        "line": null,
+        "message": null,
+        "output": "",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L07",
+      "group": "L",
+      "kind": "run",
+      "question": "bl to an extern 1100 words away: error text, or silent wrap? (#1603; lccjs links silently)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   bl f\n   dout r0\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1100\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f5303004754047800475604660047580467004300000000000000d0514c02f001f000f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L08",
+      "group": "L",
+      "kind": "run",
+      "question": "ld from an extern 300 words away: error text, or silent wrap? (#1603; lccjs links silently)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   ld r1, x\n   dout r1\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 300\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "status": 0,
+        "timedOut": false,
+        "eHex": "6f5303004734017800473601660047380167004300000000000000d02f2302f201f000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b0016002510c0c109d0c0c1",
+        "line": null,
+        "message": null,
+        "output": "0",
+        "step": "run"
+      },
+      "diffs": null
+    },
+    {
+      "id": "L09",
+      "group": "L",
+      "kind": "run",
+      "question": "ld r, <extern>+300 (addend past 9 bits): error, or wrap? (#1603)",
+      "spec": "silent (lccjs: same code as one-file assembly; see tests/new/linker.extern-equivalence.spec.js)",
+      "modules": {
+        "m1.a": "   .extern x\n   .extern f\n   .extern g\n   .start main\n   .zero 3\nmain: mov r0, 0\n   ld r1, x+300\n   dout r1\n   nl\n   halt\n",
+        "m2.a": "   .globl x\n   .globl f\n   .globl g\n   .zero 1\nx: .word 11\n   .word 22\nf: add r0, r0, 5\n   ret\ng: mov r0, 9\n   ret\n"
+      },
+      "oracle": null,
+      "lccjs": {
+        "step": "assemble m1.a",
+        "status": 1,
+        "timedOut": false,
+        "eHex": null,
+        "line": 7,
+        "message": "pcoffset9 out of range for ld",
+        "output": ""
       },
       "diffs": null
     }

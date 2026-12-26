@@ -156,6 +156,9 @@ function runCase(testCase, index, programDir, programBase) {
     const execResult = interpreter.executeBuffer(assembled.outputBytes, {
       inputFileName: programBase,
       inputBuffer: testCase.input,
+      // Input beyond testCase.input reads as end-of-file; never block on the
+      // grader's own stdin.
+      readStdin: false,
       maxSteps: Math.max(1, timeoutSec * 1000),
     });
 

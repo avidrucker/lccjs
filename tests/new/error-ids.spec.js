@@ -128,9 +128,10 @@ describe('errorIds — linker registry LNK_ERROR_IDS (#1555)', () => {
     const ids = Object.values(LNK_ERROR_IDS).map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
     ids.forEach((id) => expect(id).toMatch(/^lnk-\d{3}$/));
-    // BAD_OBJECT_HEADER spans 6 distinct messages → 6 distinct ids (max granularity)
+    // BAD_OBJECT_HEADER spans 7 distinct messages → 7 distinct ids (max granularity;
+    // lnk-012 'Header address out of range' added by the 2026-12 linker fuzz)
     const boh = Object.values(LNK_ERROR_IDS).filter((e) => e.explainKey === 'BAD_OBJECT_HEADER');
-    expect(boh.length).toBe(6);
+    expect(boh.length).toBe(7);
   });
 
   test('coverage: source lnk- ids and the LNK registry match exactly (bidirectional)', () => {

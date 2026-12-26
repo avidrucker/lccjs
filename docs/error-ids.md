@@ -61,7 +61,7 @@ IDs minted yet.
 |--------|-----------|--------|--------|
 | `asm`  | Assembler diagnostics | [`src/core/assembler.js`](../src/core/assembler.js) → `ASM_ERROR_IDS` | **minted** — `asm-001`…`asm-031` |
 | `int`  | Interpreter / runtime diagnostics | [`src/core/interpreter.js`](../src/core/interpreter.js) → `INT_ERROR_IDS` | **minted** — `int-001`…`int-016` |
-| `lnk`  | Linker diagnostics | [`src/core/linker.js`](../src/core/linker.js) → `LNK_ERROR_IDS` | **minted** — `lnk-001`…`lnk-011` |
+| `lnk`  | Linker diagnostics | [`src/core/linker.js`](../src/core/linker.js) → `LNK_ERROR_IDS` | **minted** — `lnk-001`…`lnk-012` |
 | `ilcc` | Interactive stepping debugger | [`src/interactive/ilcc.js`](../src/interactive/ilcc.js) | **reserved** — not yet minted |
 | `hex`  | `.hex` / `.bin` ASCII-loader parsing | [`src/core/interpreter.js`](../src/core/interpreter.js), [`src/cli/lcc.js`](../src/cli/lcc.js) | **reserved** — not yet minted |
 | `pic`  | File-"picture" viewer | [`src/utils/picture.js`](../src/utils/picture.js) | **reserved** — not yet minted |
@@ -154,7 +154,7 @@ exists (yet) for that condition — the ID still works, only the `--explain` blo
 | `int-015` | Unknown header entry | `BAD_EXE_HEADER` | The header contains an entry tag the loader doesn't know. |
 | `int-016` | is not a valid LCC executable file | `NOT_LCC_FORMAT` | The file is not a loadable LCC executable. |
 
-### `lnk` — Linker (`lnk-001` … `lnk-011`)
+### `lnk` — Linker (`lnk-001` … `lnk-012`)
 
 | ID | Message | Explain key | Condition |
 |----|---------|-------------|-----------|
@@ -169,6 +169,7 @@ exists (yet) for that condition — the ID still works, only the `--explain` blo
 | `lnk-009` | More than one global declaration | `MULTIPLE_GLOBAL` | The same global symbol is declared in multiple modules. |
 | `lnk-010` | Invalid header entry | — | A header entry is invalid with no more specific category. |
 | `lnk-011` | undefined external reference | `UNDEFINED_EXTERN` | An `.extern` symbol is referenced but never defined by any module. |
+| `lnk-012` | Header address out of range | `BAD_OBJECT_HEADER` | An object header entry names an address outside its own module (a relocation past the last word, or `S`/`G` past the end). |
 
 ---
 
