@@ -1,0 +1,8 @@
+Starting assembly pass 1
+Starting assembly pass 2
+Starting interpretation of demoA_spaced.e
+lst file = demoA_spaced.lst
+bst file = demoA_spaced.bst
+====================================================== Output
+5
+

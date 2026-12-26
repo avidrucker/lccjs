@@ -1,0 +1,8 @@
+Starting assembly pass 1
+Starting assembly pass 2
+Starting interpretation of demoA_tight.e
+lst file = demoA_tight.lst
+bst file = demoA_tight.bst
+====================================================== Output
+5
+

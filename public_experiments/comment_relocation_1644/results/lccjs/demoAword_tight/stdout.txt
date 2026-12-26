@@ -1,0 +1,8 @@
+Starting assembly pass 1
+Starting assembly pass 2
+Starting interpretation of demoAword_tight.e
+lst file = demoAword_tight.lst
+bst file = demoAword_tight.bst
+====================================================== Output
+1
+

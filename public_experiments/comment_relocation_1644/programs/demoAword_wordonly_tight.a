@@ -1,0 +1,6 @@
+; demoA.a: simple program assembly/execution and test input/output caching
+    ld r0, x
+    dout r0
+    nl
+    halt
+x:  .word 1;c
