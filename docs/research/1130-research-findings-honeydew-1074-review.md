@@ -82,7 +82,7 @@ This is a *class* of problem at the Hermes↔lccjs boundary (cf. #1113, the tele
 Ordered by leverage:
 
 1. **Verify against a reference, and trust the tool output (highest leverage).** When checking a table edit, diff the edited row against an adjacent known-good row; `cat -A` showing `||` where siblings show `|` is the *bug*, never an "artifact." A rule of thumb: if your own fix-attempts oscillate and you end up declaring the original confusing state "actually fine," that is the tell that you've stopped reading the evidence — stop and compare to a known-good baseline.
-2. **An explicit close convention for out-of-repo deliverables.** Since the file can't be committed, the close comment should paste the **verified resulting diff** (and a `cat -A`/render check) and the ticket should be closed with that as the durable artifact. Pairs with #1113. Worth a small process note in `docs/claude_workflow.md`.
+2. **An explicit close convention for out-of-repo deliverables.** Since the file can't be committed, the close comment should paste the **verified resulting diff** (and a `cat -A`/render check) and the ticket should be closed with that as the durable artifact. Pairs with #1113. Worth a small process note in `docs/archive/claude_workflow.md`.
 3. **Run `next-best-action` before saying "complete," and don't conflate "I stopped" with "closed."** Either of these would have surfaced the open ticket and the missing velocity row.
 4. **Log the velocity row even when the code change is out-of-repo** — the row itself is in-repo and is the only telemetry that survives the session.
 5. **State deferral decisions explicitly** (e.g. #1065) so the orchestrator isn't left guessing whether a conditional instruction was honored.

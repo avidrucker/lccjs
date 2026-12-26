@@ -146,7 +146,7 @@ Full research in `docs/research/trunk-vs-pr-decision.md`.
 
 ## Related
 
-- `docs/claude_workflow.md` — the current per-puzzle agent workflow
+- `docs/archive/claude_workflow.md` — the current per-puzzle agent workflow
 - `docs/design-agent-worktree-identity.md` — the fruit-identity convention (#179)
 - `docs/puzzle-velocity.md` — the CSV schema this would supersede or wrap
 - [#188](https://github.com/avidrucker/lccjs/issues/188) — the open puzzle to pick a process

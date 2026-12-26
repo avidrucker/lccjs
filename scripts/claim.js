@@ -2,7 +2,7 @@
 /*
  * claim.js — claim a puzzle into a worktree under a self-assigned agent identity.
  *
- * Parallel Claude agents work lccjs at once (see docs/claude_workflow.md). This
+ * Parallel Claude agents work lccjs at once (see docs/archive/claude_workflow.md). This
  * helper gives each one a human-readable fruit name (apple, banana, cherry, …)
  * carried in its worktree branch, so `git worktree list` answers *who* is
  * working *what* and since *when* — and so puzzle:status can attribute active

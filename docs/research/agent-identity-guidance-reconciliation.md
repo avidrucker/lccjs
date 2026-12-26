@@ -68,7 +68,7 @@ before claiming and know the env var exists. Neither is currently written down.
 |---|---|---|---|
 | 1 | `docs/design-agent-worktree-identity.md` (§"Human-directed identity", precedence table) | ✅ yes | **current** — the natural canonical source |
 | 2 | `scripts/claim.js` header (l.18–44) | ✅ yes | **current** |
-| 3 | `docs/claude_workflow.md` (l.98–99) | ✅ yes | **current** |
+| 3 | `docs/archive/claude_workflow.md` (l.98–99) | ✅ yes | **current** |
 | 4 | memory `terminal-agent-name-vs-fruit` | ✅ yes (updated 2026-05-30) | **current** |
 | 5 | memory `parallel-worktree-workflow` (step 2) | ❌ **no** — only `auto`/`--as` | **STALE** (predates #212) |
 | 6 | `puzzle-velocity` skill — `agent` column rule | ❌ says "the worktree **fruit** name" | **misaligned** wording |
@@ -95,7 +95,7 @@ the namespace is authoritative when behaviour is worktree-scoped.
 ## Recommendations (actionable, per-location, prioritized)
 
 **R1 — Add "sync `main` before claiming" to the claim step.** *(highest value; fixes Finding 1)*
-- `docs/claude_workflow.md` claim step (l.98) and memory `parallel-worktree-workflow`
+- `docs/archive/claude_workflow.md` claim step (l.98) and memory `parallel-worktree-workflow`
   step 2: prepend *"Run `git pull --ff-only origin main` first — `claim.js` and its
   `CLAUDE_AGENT_NAME` support live on `main`; a stale local `main` silently runs the
   old auto-only script and can mis-identify or collide (evidence: #223)."*
@@ -135,7 +135,7 @@ step is part of the standing pickup discipline, not just buried in one doc. *(Fi
 ## What is already good (do not regress)
 - The **precedence model** (`--as` > `CLAUDE_AGENT_NAME` > `auto`) is sound and well
   explained in the design doc and `claim.js` header.
-- `docs/claude_workflow.md` l.98–99 and memory `terminal-agent-name-vs-fruit` are
+- `docs/archive/claude_workflow.md` l.98–99 and memory `terminal-agent-name-vs-fruit` are
   current and correct post-#212.
 - The dogfood loop works: once on current `main`, `CLAUDE_AGENT_NAME=cherry` produced
   the correct `cherry` identity — the mechanism itself is fine.

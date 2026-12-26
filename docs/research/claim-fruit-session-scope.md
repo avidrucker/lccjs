@@ -43,7 +43,7 @@ namespace. (Sub-finding A, below.)
 
 But reconciling the code to the comment — scanning `git branch --list '<fruit>/*'`
 instead of the worktree list — **would not fix #193**, because the close protocol
-([`claude_workflow.md`](../claude_workflow.md) step 5) deletes the branch too
+([`claude_workflow.md`](../archive/claude_workflow.md) step 5) deletes the branch too
 (`git branch -D <fruit>/issue-N-...`). After a close, *both* the worktree and the
 branch are gone, so any git-artifact-per-puzzle scheme frees the fruit at close.
 

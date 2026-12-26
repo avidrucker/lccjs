@@ -88,6 +88,7 @@ Current preserved behavior:
 - `-h`
 - `-o <outfile>`
 - `-l<hexloadpoint>`
+- `--plain-core` — run every instruction through the readable reference `step()` loop instead of the fast core (`src/core/fastcore.js`). Results are identical; it is slower. Useful for teaching, and for ruling out the fast core when investigating a bug (#1650).
 
 > **Two debuggers, mutually exclusive:** `-d` and `-i` enter *different* debuggers
 > and cannot run together (the `-i` interactive path short-circuits first). See the

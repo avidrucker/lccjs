@@ -29,7 +29,7 @@ working `#168` as apple. Re-claimed `--as banana`.
 
 ## 2. The close protocol has drifted between two docs (→ #201)
 
-`docs/claude_workflow.md` still documents the **pre-#186 two-commit close** (commit →
+`docs/archive/claude_workflow.md` still documents the **pre-#186 two-commit close** (commit →
 `pull --rebase` → capture post-rebase SHA → second `docs(velocity)` commit). The live
 protocol (`docs/puzzle-velocity.md`, #186) is a **single commit** with `closed_commit`
 left **empty** (the CSV's `merge=union` auto-resolves parallel rows).

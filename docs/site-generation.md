@@ -50,7 +50,7 @@ works.
 `.github/workflows/pages.yml` (triggered by pushes to `main` that touch the
 relevant `paths:`):
 
-1. `npm ci`
+1. `pnpm install --frozen-lockfile` (pnpm is set up by `pnpm/action-setup`, which reads the version from `package.json` `packageManager`)
 2. **`npm run build:browser`** — webpack builds the browser bundle fresh in CI, so
    the deployed playground engine can never lag `src/browser/**` (the #985/#986
    silent-staleness class). *Added in #1075.*

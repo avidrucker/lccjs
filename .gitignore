@@ -4,6 +4,9 @@
 # and failing `npm run close`'s clean-tree gate. Bare `node_modules` ignores the
 # symlink too (#1111).
 node_modules
+# This repo installs with pnpm (pnpm-lock.yaml); an npm install would write a
+# second, conflicting lockfile (#1607).
+package-lock.json
 test/a1test*
 test/a2test*
 test/*.e

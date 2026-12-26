@@ -10,7 +10,7 @@ if [ "$branch" = "main" ]; then
   if [ -n "$offender" ]; then
     echo "[pre-commit] BLOCKED — code changes staged directly on main."
     echo "  First offender: $offender"
-    echo "  Stake a worktree first:  npm run claim <N> --as <fruit>"
+    echo "  Stake a worktree first:  pnpm run claim <N> --as <fruit>"
     echo "  Bypass:  git commit --no-verify"
     exit 1
   fi

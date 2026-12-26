@@ -15,7 +15,7 @@ day's lessons came from.
 
 ## 1. The multi-issue batch close closes the *branch's* issue, not the "last-committed" one
 
-**What happened:** The `#844` multi-issue protocol B in `docs/claude_workflow.md`
+**What happened:** The `#844` multi-issue protocol B in `docs/archive/claude_workflow.md`
 says: *"Run `npm run close B` (the last-committed issue) from inside the
 worktree."* I claimed #1019 (so the branch was `elderberry/issue-1019-…`),
 committed in order 1019 → 1020 → 1021, then ran `npm run close 1021` as
@@ -168,5 +168,5 @@ rule.)
 
 - Issues #1019, #1020, #1021 (the work); #1007 (the audit that spawned them); #1052 (protocol-B fix)
 - [First ELDERBERRY TIL today](./today-i-learned-2026-06-06-elderberry.md) (velocity.db → lccjs.db sweep)
-- `docs/claude_workflow.md` → "Multi-issue single-worktree close (#844)"
+- `docs/archive/claude_workflow.md` → "Multi-issue single-worktree close (#844)"
 - Error row id=48 (HOOK_BLOCK)

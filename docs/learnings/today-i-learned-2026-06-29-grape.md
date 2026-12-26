@@ -51,7 +51,7 @@ The striking part wasn't the authoring — it was that **each rule immediately c
 
 | Artifact | Change |
 |---|---|
-| `docs/ticket-lifecycle-spec.md` | New authoritative lccjs ticket-lifecycle spec (#1487, closed on the single-agent deliverable) |
+| `docs/archive/ticket-lifecycle-spec.md` | New authoritative lccjs ticket-lifecycle spec (#1487, closed on the single-agent deliverable) |
 | `RULES.json` / `RULES.md` | +3 rules: `teal-heron` (R030, #1486), `crimson-otter` (R031, #1319), `olive-falcon` (R032, #1285) — 22→25 active |
 | Filed #1513 | Root-cause: why a ticket can have no single-agent close path |
 | Filed #1518 | The split-out independent parity verification + lockstep close |

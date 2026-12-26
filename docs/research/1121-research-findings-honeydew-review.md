@@ -65,7 +65,7 @@ Ordered by leverage:
 
 ### Suggested follow-up @todos
 - **Artifact-persistence AC convention** for all Phase-2 verify tickets (#1077–#1084): "the structured review MUST be posted on the reviewed issue or committed under `docs/` and linked from the close comment." Worth a ticket; pairs with #1105's verification phase.
-- **Close-comment hash guardrail** (item 2) — small, could be a note in `docs/claude_workflow.md` close section.
+- **Close-comment hash guardrail** (item 2) — small, could be a note in `docs/archive/claude_workflow.md` close section.
 
 ---
 

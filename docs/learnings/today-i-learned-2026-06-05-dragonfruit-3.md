@@ -49,7 +49,7 @@
 | Artifact | Change |
 |---|---|
 | `docs/research/859-observable-velocity-dashboard.html` | Self-contained Observable Plot dashboard prototype (3 charts, ~300 LOC) |
-| `docs/claude_workflow.md` | Blockquote callout + inline comment: close does not commit (#897) |
+| `docs/archive/claude_workflow.md` | Blockquote callout + inline comment: close does not commit (#897) |
 | `docs/puzzle-lifecycle.md` | Step 5 rewritten to open with "close only pushes"; cheatsheet comment updated (#897) |
 | GitHub issue #899 | Filed: errors.csv + export script follow-up to #898 |
 

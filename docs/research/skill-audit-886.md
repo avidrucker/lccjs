@@ -3,7 +3,7 @@
 **Agent:** DRAGONFRUIT · **Date:** 2026-06-05 · **Role:** RESEARCH
 
 Sources mined: `docs/skills.md`, `docs/learnings/` (all TIL files + syntheses),
-`docs/do-this-not-that.md`, `docs/claude_workflow.md`, key pivot issues
+`docs/do-this-not-that.md`, `docs/archive/claude_workflow.md`, key pivot issues
 (#511, #537, #635, #726, #798, #848), velocity DB role distribution,
 global `~/.claude/skills/` registry.
 

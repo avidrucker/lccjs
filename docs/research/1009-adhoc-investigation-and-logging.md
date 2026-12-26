@@ -43,7 +43,7 @@ doesn't actually gate scope), "always ask" (chatty), "never gate" (the status qu
 that produced this observation).
 
 → **Child filed:** add this proportional consent threshold to
-`docs/claude_workflow.md`'s "while continuing" guidance.
+`docs/archive/claude_workflow.md`'s "while continuing" guidance.
 
 ---
 

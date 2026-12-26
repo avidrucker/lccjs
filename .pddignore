@@ -3,7 +3,7 @@
 #
 # Real puzzle markers are tracked everywhere NOT listed here. When a scanned
 # (code) file only *refers to* the marker keyword rather than declaring a real
-# puzzle, use the lowercase placeholder at_todo — see docs/claude_workflow.md
+# puzzle, use the lowercase placeholder at_todo — see docs/archive/claude_workflow.md
 # for the reason. The scanner is a dumb, case-sensitive substring matcher: it
 # trips on the UPPERCASE keyword even inside a larger token, so the placeholder
 # MUST be lowercase to stay invisible to the scan.

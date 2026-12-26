@@ -4,8 +4,8 @@ This guide covers the full workflow for creating reveal-md slide decks where LCC
 
 ## Prerequisites
 
-- Node ≥ 18 and `npm install` done in the repo root
-- `reveal-md` installed globally: `npm install -g reveal-md`
+- Node ≥ 18 and `pnpm install` done in the repo root
+- `reveal-md` installed globally: `pnpm add -g reveal-md`
 
 ## Step 1 — build the injector
 

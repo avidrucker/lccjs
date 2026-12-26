@@ -60,7 +60,7 @@ Human personas (L / E / C / T) track [`who_lccjs_is_for.md`](./who_lccjs_is_for.
 | `onboarding.md` | Required | C L |
 | `docs/orientation.md` | Required | C |
 | `docs/who_lccjs_is_for.md` | Required · Public | L E T |
-| `docs/claude_workflow.md` | Required | AI C |
+| `docs/archive/claude_workflow.md` | Required | AI C |
 | `ROADMAP.md` | Recommended | C E |
 | `docs/agent-patterns.md` | Recommended | AI C |
 | `docs/do-this-not-that.md` | Recommended | AI C |
@@ -88,6 +88,7 @@ Human personas (L / E / C / T) track [`who_lccjs_is_for.md`](./who_lccjs_is_for.
 | `docs/banned-ai-words.md` | Reference | AI C |
 | `docs/api.md` | Reference | C E |
 | `docs/oracle-setup.md` | Reference | C |
+| `docs/oracle-open-questions.md` | Reference | C |
 | `docs/showcase-local-dev.md` | Reference | C |
 | `docs/site-generation.md` | Reference | C |
 | `docs/web-feature-parity.md` | Reference | C |
@@ -99,7 +100,7 @@ Human personas (L / E / C / T) track [`who_lccjs_is_for.md`](./who_lccjs_is_for.
 | `docs/velocity-schema.md` | Reference | AI C |
 | `docs/puzzle-lifecycle.md` | Reference | AI C |
 | `docs/puzzle-velocity.md` | Reference | AI C |
-| `docs/ticket-lifecycle-spec.md` | Reference | AI C |
+| `docs/archive/ticket-lifecycle-spec.md` | Reference | AI C |
 | `docs/claim-ref-housekeeping.md` | Reference | AI C |
 | `docs/project-initiatives.md` | Reference | C AI |
 | `docs/artifact-quality-criteria.md` | Reference | AI C |
@@ -177,7 +178,7 @@ Every new contributor/agent should read, in order:
 2. `docs/who_lccjs_is_for.md` — find your persona
 3. `onboarding.md` / `docs/orientation.md` — the 2-minute tour
 4. `CLAUDE.md` — repo conventions & architecture
-5. `docs/claude_workflow.md` — the per-puzzle protocol
+5. `docs/archive/claude_workflow.md` — the per-puzzle protocol
 6. `RULES.md` — the hard rules
 
 ## Related

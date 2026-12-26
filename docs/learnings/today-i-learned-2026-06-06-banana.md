@@ -128,5 +128,5 @@ references, verify the numbers are real (not placeholder) with `gh issue list`.
 
 ## Open threads
 
-- #969: `docs/claude_workflow.md` — stale error_type list (missing 3 new codes), "skip when" misalignment with always-log doctrine
+- #969: `docs/archive/claude_workflow.md` — stale error_type list (missing 3 new codes), "skip when" misalignment with always-log doctrine
 - #970: `memory/error-logging-discipline.md` — same stale type list + skip-criteria contradiction

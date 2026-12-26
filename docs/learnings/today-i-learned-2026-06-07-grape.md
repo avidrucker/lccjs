@@ -29,7 +29,7 @@ gave the last pass to close a natural place to write the cross-pass verdict.
 
 **What happened:** #1122 was a process bug — an agent did a full investigation *inline on `main`*,
 before claiming and before reading `docs/logs/`, and filed inaccurate findings. I wrote the guardrail
-into `docs/claude_workflow.md` "At start" ("investigation/research requests are tickets too: claim
+into `docs/archive/claude_workflow.md` "At start" ("investigation/research requests are tickets too: claim
 before producing findings; sweep `docs/logs/` + prior `docs/research/` before concluding"). Two tasks
 later I was assigned "Take #1061." Instead of trusting the briefing, I ran `gh issue view 1061` first
 — and it was already **CLOSED** (~10 hours stale). The guardrail I'd just written caught a real
@@ -40,7 +40,7 @@ and in a fast multi-agent repo, briefings/assignments go stale in *hours*. Also:
 "sweep existing evidence before duplicating" habit when filing #1159 (searched the open-issue queue,
 found the #630/#1134 cluster, and delineated my ticket from them rather than duplicating).
 
-**The rule:** **Verify the issue is OPEN before claiming, every time — assignments and briefings are snapshots that decay; the issue tracker is the only live truth.** (Authority: `docs/claude_workflow.md` "At start"; #1122; #1131.)
+**The rule:** **Verify the issue is OPEN before claiming, every time — assignments and briefings are snapshots that decay; the issue tracker is the only live truth.** (Authority: `docs/archive/claude_workflow.md` "At start"; #1122; #1131.)
 
 ---
 
@@ -84,7 +84,7 @@ The index exists precisely so you check before writing.
 | Artifact | Change |
 |---|---|
 | `docs/research/1105-honeydew-hermes-review/` | Centralized review folder: 01/02 findings + README verdict (#1106/#1107) |
-| `docs/claude_workflow.md` "At start" | Investigate-before-claim + evidence-sweep guardrail (#1122) |
+| `docs/archive/claude_workflow.md` "At start" | Investigate-before-claim + evidence-sweep guardrail (#1122) |
 | `docs/puzzle-velocity.csv` | Rows for #1105, #1106, #1107, #1109, #1122 (agent GRAPE) |
 | Tickets filed | #1109, #1125, #1126, #1131, #1145, #1159 (findings → tickets, Rule 10) |
 

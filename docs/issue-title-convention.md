@@ -119,4 +119,4 @@ Labels do not replace the `ROLE:` prefix, the `severity:` label, or the velocity
 
 ---
 
-**See also:** [`docs/claude_workflow.md`](./claude_workflow.md) — "While continuing" section, issue-title convention bullet (#641).
+**See also:** [`docs/archive/claude_workflow.md`](./archive/claude_workflow.md) — "While continuing" section, issue-title convention bullet (#641).

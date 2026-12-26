@@ -18,6 +18,9 @@ const webpack = require('webpack');
 const sharedFallback = {
   // fs call-sites are dead code on the in-memory API path — safe to stub.
   fs: false,
+  // soundEngine.js plays sounds by spawning a system player. The browser API never
+  // sets soundsOn, so that path is dead code here too (#1608).
+  child_process: false,
   // path-browserify polyfills path.extname / path.resolve used at module load.
   path: require.resolve('path-browserify'),
   // Buffer is used by the assembler and interpreter; browsers need the polyfill.
@@ -25,6 +28,10 @@ const sharedFallback = {
   // Webpack 5 no longer shims process automatically; several modules reference process.*.
   process: require.resolve('process/browser'),
 };
+
+// soundEngine.js lazy-requires dotenv to read sound overrides from .env. There is no
+// .env in a browser, and dotenv itself needs Node's os and crypto (#1608).
+const sharedAlias = { dotenv: false };
 
 // Inject Buffer and process as globals for modules that use them without require().
 const sharedPlugins = [
@@ -49,7 +56,7 @@ module.exports = [
       // IIFE; no global export needed — side-effect only.
       globalObject: 'typeof self !== "undefined" ? self : this',
     },
-    resolve: { fallback: sharedFallback },
+    resolve: { alias: sharedAlias, fallback: sharedFallback },
     plugins: sharedPlugins,
   },
 
@@ -65,7 +72,7 @@ module.exports = [
       library: { name: 'lcc', type: 'umd' },
       globalObject: 'typeof self !== "undefined" ? self : this',
     },
-    resolve: { fallback: sharedFallback },
+    resolve: { alias: sharedAlias, fallback: sharedFallback },
     plugins: sharedPlugins,
   },
 

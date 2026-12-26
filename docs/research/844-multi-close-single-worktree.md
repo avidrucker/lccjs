@@ -63,7 +63,7 @@ Use this when both commits are already in the branch (the common case when two f
 
 ## Recommendation
 
-**No code changes needed.** Document Protocol A (`--keep` + interleaved) and Protocol B (close-last-first) in `docs/claude_workflow.md`. The `--keep` flag is already implemented and tested; it just needs to appear in the workflow guide. A `do-this-not-that.md` entry for the "batch commit, then close last" pattern would also help.
+**No code changes needed.** Document Protocol A (`--keep` + interleaved) and Protocol B (close-last-first) in `docs/archive/claude_workflow.md`. The `--keep` flag is already implemented and tested; it just needs to appear in the workflow guide. A `do-this-not-that.md` entry for the "batch commit, then close last" pattern would also help.
 
 ---
 
