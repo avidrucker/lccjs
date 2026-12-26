@@ -140,10 +140,6 @@ function assemble(src, AssemblerClass = ProbeAssembler) {
 const outcome = (x) => (x.ok ? 'OK ' + Buffer.from(x.r.outputBytes).toString('hex') : 'ERR ' + (x.e && x.e.message));
 const describeError = (e) => `${e && e.constructor && e.constructor.name}: ${e && e.message}`;
 
-// #1601: the disassembler throws this TypeError for targets past the end of
-// the program. Tolerated here (and tracked there) so other failures still show.
-const isKnownDisassemblerCrash = (e) => e instanceof TypeError && /setting 'label'/.test(e.message);
-
 /**
  * Check one source against the invariants. AssemblerClass must extend
  * ProbeAssembler (it records where each pass ends). Returns a list of violations:
@@ -187,7 +183,7 @@ function checkInvariants(src, tmpDir, { AssemblerClass = ProbeAssembler } = {}) 
       new Disassembler().disassemble(file);
     } catch (e) {
       // In Jest, fatalExit throws an Error whose message is the diagnostic.
-      if (!isKnownDisassemblerCrash(e) && (e instanceof TypeError || e instanceof RangeError || e instanceof ReferenceError)) {
+      if ((e instanceof TypeError || e instanceof RangeError || e instanceof ReferenceError)) {
         v.push({ inv: 'I7', error: describeError(e) });
       }
     }
