@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 // const ansiEscapes = require('ansi-escapes');
 const Interpreter = require('../core/interpreter.js');
+const { canUseFastCore, runFastBatch } = require('../core/fastcore');
 const { InvalidExecutableFormatError } = require('../utils/errors');
 
 // Shared exit logic (isTestMode throw-vs-exit); wrapped below to add stdin cleanup.
@@ -243,9 +244,16 @@ class InterpreterPlus extends Interpreter {
       // exception (Node dumps a raw stack trace). Wrapping the per-tick stepping
       // funnels every batch's errors into one handler. (#1031)
       try {
-        for (let i = 0; i < ASYNC_BATCH_SIZE; i++) {
-          if (!this.running) break;
-          this.step();
+        // Same batch size either way; the fast core (#1650) is used only when
+        // no debugger/trace/breakpoint/override needs each step.
+        let done = 0;
+        while (done < ASYNC_BATCH_SIZE && this.running) {
+          if (canUseFastCore(this, Interpreter)) {
+            done += runFastBatch(this, ASYNC_BATCH_SIZE - done, Interpreter);
+          } else {
+            this.step();
+            done++;
+          }
         }
       } catch (error) {
         this.handleRuntimeError(error);
