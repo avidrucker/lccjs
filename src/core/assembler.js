@@ -55,6 +55,7 @@ const { fatalExit, cliErrorExit } = require('../utils/cliExit');
 const { suggestClosest } = require('../utils/suggest');
 const { formatExplanation } = require('../utils/explanations');
 const { lookupErrorId } = require('../utils/errorIds');
+const { isBinaryLiteralForm, parseBinaryLiteral } = require('../utils/binaryLiteral');
 
 /**
  * Set to false to match original LCC behavior of reporting only
@@ -1114,7 +1115,8 @@ class Assembler {
           this.failAssembly("Missing operand", 1);
         }
 
-        let num = parseInt(operands[0], 10);
+        // A 0b count is read as binary, like LCC 6.3/6.5 (#1639); otherwise decimal as before.
+        let num = isBinaryLiteralForm(operands[0]) ? this.parseNumber(operands[0]) : parseInt(operands[0], 10);
         if (isNaN(num)) {
           this.failAssembly("Bad number", 1);
         }
@@ -1732,7 +1734,8 @@ class Assembler {
     //   "myVar - 3"      -> label = "myVar", offset = -3
     //   "x+10"           -> label = "x", offset = 10
     //   "label- 5"       -> label = "label", offset = -5
-    const labelOffsetPattern = /^([A-Za-z_$@][A-Za-z0-9_$@]*)\s*([+\-]\s*\d+)?$/;
+    //   "x+0b11"         -> label = "x", offset = 3 (binary offset, #1639)
+    const labelOffsetPattern = /^([A-Za-z_$@][A-Za-z0-9_$@]*)\s*([+\-]\s*(?:0[bB]\S*|\d+))?$/;
     
     let match = operand.match(labelOffsetPattern);
     if (!match) {
@@ -1746,7 +1749,14 @@ class Assembler {
     if (offsetStr) {
       // Remove spaces and parse the number
       offsetStr = offsetStr.replace(/\s+/g, '');
-      offset = parseInt(offsetStr, 10); // parse "+2" or "-3"
+      if (isBinaryLiteralForm(offsetStr)) {
+        // Pure here (called more than once per operand); evaluateOperand reports a bad digit.
+        const bin = parseBinaryLiteral(offsetStr);
+        if (bin.badBit) return { label, offset: 0, badBinaryOffset: true };
+        offset = bin.value;
+      } else {
+        offset = parseInt(offsetStr, 10); // parse "+2" or "-3"
+      }
       if (isNaN(offset)) {
         // Should never happen if regex matched, but just in case:
         return null;
@@ -1769,6 +1779,9 @@ class Assembler {
       if (value === null) {
         return NaN; // Signal an error
       }
+    } else if (isBinaryLiteralForm(valueStr)) {
+      // 0b binary literal, read the way LCC 6.3/6.5 read it (#1639).
+      value = this.binaryLiteralValue(valueStr);
     } else if (valueStr.startsWith('0x') || valueStr.startsWith('0X')) {
       value = parseInt(valueStr, 16);
       // note: the LCC doesn't currently support negative hex numbers
@@ -1778,6 +1791,18 @@ class Assembler {
       value = parseInt(valueStr, 10);
     }
     return value;
+  }
+
+  // Value of a 0b literal (see src/utils/binaryLiteral.js for LCC's rules). A bad
+  // digit is reported here with LCC's message; in multi-error mode the literal
+  // then counts as 0 so the caller does not add a second "Bad number" (#1639).
+  binaryLiteralValue(str) {
+    const parsed = parseBinaryLiteral(str);
+    if (parsed.badBit) {
+      this.error('Bad bit in binary number', null, 'BAD_BINARY_DIGIT');
+      return 0;
+    }
+    return parsed.value;
   }
 
   handleExternalReference(label, usageType) {
@@ -1823,6 +1848,7 @@ class Assembler {
   determineOperandType(operand) {
     if (this.isCharLiteral(operand)) return 'char';
     if (operand.length > 0 && operand[0] === '*') return 'star';
+    if (isBinaryLiteralForm(operand)) return 'num'; // no parse: it would report a bad digit again
     const n = this.parseNumber(operand);
     if (n !== null && !isNaN(n)) return 'num';
     return 'label';
@@ -1853,6 +1879,10 @@ class Assembler {
     if (parsed !== null) {
       // It's a label and possibly an offset
       const { label, offset } = parsed;
+      if (parsed.badBinaryOffset) {
+        this.error('Bad bit in binary number', null, 'BAD_BINARY_DIGIT');
+        return 0;
+      }
   
       if (this.symbolTable.hasOwnProperty(label)) {
         // Local label known
@@ -1920,7 +1950,8 @@ class Assembler {
   // returns true if operand is either a char (which has an ascii value) 
   // or a number (i.e. neither a string nor a label)
   isNumLiteral(operand) {
-    return this.isCharLiteral(operand) || !isNaN(operand) || this.isValidHexNumber(operand);
+    return this.isCharLiteral(operand) || !isNaN(operand) || this.isValidHexNumber(operand) ||
+      isBinaryLiteralForm(operand);
   }
 
   evaluateImmediate(valueStr, min, max, type='', explainKey=null) {

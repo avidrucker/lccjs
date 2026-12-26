@@ -166,3 +166,13 @@ The same suffixes can also be used on the `jmp` instruction.
 | `.org <address>` | Reset location counter to a higher `<address>` |
 
 > **This is the complete set of assembler directives (13 forms across 8 distinct directives).** There is no `.text`, `.data`, `.bss`, `.section`, `.align`, `.include`, `.macro`, `.equ`, or `.set`. LCC+ adds exactly one directive (`.lccplus`) — see [lccplus-isa.md](./lccplus-isa.md).
+
+## Binary Literals (undocumented in LCC)
+
+LCC 6.3 and 6.5 accept binary literals wherever they accept a number: `.word 0b101` is 5. Neither LCC manual mentions them; the only source is the three-way probe in [`public_experiments/binary_literals_1639/`](../public_experiments/binary_literals_1639/README.md) (#1639). lccjs follows the same rules:
+
+- `0b` or `0B`, with an optional `-` or `+` in front: `-0b101` is -5.
+- Only the first 16 characters after `0b` are read. Anything after them is ignored: `0b` followed by 17 ones is `0xFFFF`.
+- A character other than 0 or 1 among those 16 is an error: `Bad bit in binary number`.
+- `0b` with no digits is 0.
+- The value is range-checked like a decimal value: `add r0, r0, 0b11111` is 31, so `imm5 out of range`.

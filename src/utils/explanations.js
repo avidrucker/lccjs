@@ -91,6 +91,15 @@ const EXPLANATIONS = {
       'Define the label (e.g. `done: halt`), correct the spelling to match an ' +
       'existing definition, or declare it `.extern` if it lives in another module.',
   },
+  BAD_BINARY_DIGIT: {
+    concept:
+      'A number that starts with `0b` (or `0B`) is a binary literal: each digit ' +
+      'must be 0 or 1. LCC reads up to 16 digits after the `0b`; any other ' +
+      'character among them is not a binary digit.',
+    correctForm:
+      'Use only 0 and 1 after `0b` (e.g. `.word 0b1010`), or write the value in ' +
+      'decimal (`10`) or hex (`0xa`).',
+  },
   START_LABEL_NOT_IN_PROGRAM: {
     concept:
       'The `.start` directive names the label where execution begins; the ' +
