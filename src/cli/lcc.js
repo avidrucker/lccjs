@@ -607,6 +607,9 @@ class LCC {
       if (this.generateStats) {
         console.log(); // Ensure cursor moves to the next line
       }
+      // -m / -r displays after the program ends, like LCC (#1628). Written
+      // through the interpreter's output so they also land in the .lst file.
+      interpreter.writePostRunDisplays(this.options);
     } catch (error) {
       cliWrappedErrorExit(`Error running ${this.outputFileName}:`, error, 1);
     } finally {
