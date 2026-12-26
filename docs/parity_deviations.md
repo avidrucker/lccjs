@@ -1034,6 +1034,22 @@ diagnostics (#1482)"). Verification harness: `scratch/char-parity.*`.
 **GitHub issue:** [#1482](https://github.com/avidrucker/lccjs/issues/1482). Supersedes
 the first-char-wins default shipped in #1475; decisions in #1476/#1479.
 
+### 32. Undefined `.start` label: LCC.js follows LCC 6.3 (error); LCC 6.5 accepts it silently (#1645)
+
+| `.start main` with `main` never defined | LCC 6.3 | LCC 6.5 | LCC.js |
+|---|---|---|---|
+| result | `Label on .start directive not in program`, exit 1, no line number, reported right after pass 1 | no error; no `S` header entry, so execution starts at address 0 | same as LCC 6.3 (error id `asm-032`) |
+
+The two LCC versions disagree here (a 6.3 → 6.5 change; F01/F02 in the comparison on
+#1617). Avi ruled to follow LCC 6.3 for this case only (#1645); the overall target
+version is still open (#1617). Before #1645, LCC.js reported `Undefined label` on a
+line one past the end of the file. Whether to add the `.start` line number to the
+message (Andrew's suggestion; not what 6.3 does) is open for Charlie on its own ticket.
+
+**Evidence:** issue #1598 (probe, 2026-12-25). **Source:** `src/core/assembler.js` —
+`assembleSource()` (check after pass 1) and `unlocatedError()`. **Tests:**
+`tests/new/assembler.start-label.spec.js`.
+
 ---
 
 ## Pending parity investigations (stubs)
@@ -1079,3 +1095,4 @@ answered and lccjs will deliberately differ, its entry moves here.
 | 2026-06-25 | §15 augmented; BY DESIGN §31 added (#1482) | Char literals: multi-character literals (`'ab'`, `'/;'`, `'/\'`) now error with `Character literal must contain exactly one character` instead of silently taking the first char (reverses the first-char-wins default shipped in #1475); `'''` now reports `malformed character literal` instead of the misleading `Bad label`. Unknown escapes inside char literals (`'\;'`, `'\/'`) fold into §15's fail-loud posture. OG first-char-wins value deferred to the `--oracle-compat` mode (#1481). Decisions in #1476/#1479. |
 | 2026-06-25 | §31 empty cases added (#1483) | Empty char `''` joins the §31 family — oracle yields `39` (same as `'''`); lccjs rejects as `malformed character literal`. Empty string `.string ""` is parity (both emit a lone `\0`). The char-parity verification harness (`scratch/char-parity.a`, `scratch/char-parity-probe.js`) is now committed (un-ignored `scratch/`; build artifacts + `name.nnn` stay ignored). |
 | 2026-12-24 | Pending section → oracle-open-questions.md | "None pending" was stale; the section now points to the running list of open oracle questions (#1611) |
+| 2026-12-25 | Deviation 32 added (#1645) | Undefined `.start` label: LCC.js now matches LCC 6.3's `Label on .start directive not in program` (after pass 1, no line number); LCC 6.5 accepts it silently. Replaces LCC.js's `Undefined label` on a nonexistent line |

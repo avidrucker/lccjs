@@ -372,6 +372,13 @@ class Assembler {
         this.abortAssembly('Errors encountered during Pass 1.', 1);
       }
 
+      // Undefined .start label (#1645): LCC 6.3 reports it right after pass 1,
+      // before any pass-2 error, as one message with no line number. (LCC 6.5
+      // accepts it silently; lccjs follows 6.3 here — see parity_deviations.md.)
+      if (this.startLabel !== null && !this.symbolTable.hasOwnProperty(this.startLabel)) {
+        this.unlocatedError('Label on .start directive not in program', 'START_LABEL_NOT_IN_PROGRAM');
+      }
+
       // Rewind source lines for Pass 2.
       this.emitProgress('Starting assembly pass 2');
       this.pass = 2;
@@ -409,13 +416,8 @@ class Assembler {
 
       // Resolve the start label to an address before serializing the output file.
       if (this.startLabel !== null) {
-        if (this.symbolTable.hasOwnProperty(this.startLabel)) {
-          this.startAddress = this.symbolTable[this.startLabel];
-        } else {
-          // Note: as of 12/2024, LCC does not print any message for this case
-          // and instead ignores undefined .start labels, but LCC.js treats it as an error.
-          this.failAssembly('Undefined label', 1, null, 'UNDEFINED_LABEL');
-        }
+        // Defined by now: an undefined .start label already failed after pass 1.
+        this.startAddress = this.symbolTable[this.startLabel];
       } else {
         // If no .start directive is present, default the start address to 0.
         this.startAddress = 0;
@@ -2253,6 +2255,21 @@ class Assembler {
       return `[assembler] Error ${idClause}on line ${this.lineNum} of ${this.inputFileName}:\n    ${this.currentLine}\n${message}${typeClause}${explainClause}`;
     }
     return `Error ${idClause}on line ${this.lineNum} of ${this.inputFileName}:\n${this.currentLine}\n${message}${explainClause}`;
+  }
+
+  // An assembly error that belongs to no single source line (#1645): printed as
+  // the bare message (no "Error on line N of file:" header), with the same
+  // --show-err-id prefix and --explain block as located errors. Always stops
+  // assembly, like LCC 6.3 does for these.
+  unlocatedError(message, explainKey = null) {
+    const resolvedId = lookupErrorId(message);
+    const idClause = (this.showErrIdOn && resolvedId) ? `[${resolvedId}] ` : '';
+    const explainBlock = this.explainModeOn ? formatExplanation(explainKey) : null;
+    const errorMsg = `${idClause}${message}${explainBlock ? `\n${explainBlock}` : ''}`;
+    console.error(errorMsg);
+    this.errors.push(errorMsg);
+    this.errorFlag = true;
+    this.abortAssembly(message, 1);
   }
 
   error(message, verboseContext = null, explainKey = null, id = null) {
