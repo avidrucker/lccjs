@@ -116,7 +116,7 @@ behavioral contract.** (Now codified in #1049.)
 | Artifact | Change |
 |---|---|
 | `scripts/close.js` | Graceful exit when an issue is already auto-closed via push (#995) |
-| `docs/claude_workflow.md` | Verify-#N, area-label requirement, triage-criteria, error-log type list + skip criteria (#996/#1014/#1001/#969) |
+| `docs/archive/claude_workflow.md` | Verify-#N, area-label requirement, triage-criteria, error-log type list + skip criteria (#996/#1014/#1001/#969) |
 | `~/.claude/.../memory/error-logging-discipline.md` | 15-code type list + always-log skip criteria (#970) |
 | `~/.claude/skills/fruit-agent-orchestrate/SKILL.md` | Step 2 sequencing-constraint check (#978) |
 | `docs/research/{998,1008,1009}-*.md` | Three research deliverables + 8 child tickets |

@@ -79,5 +79,5 @@ One row per family. Individual files are not enumerated here.
 | Oracle parity log | `docs/parity_deviations.md` | Canonical list of intentional divergences from OG LCC behaviour; check before "fixing" a parity mismatch |
 | Bug reports | `docs/cuh63-*.md` | Upstream bug reports drafted for Prof. Dos Reis (OG LCC defects found during parity work) |
 | Reference docs | `docs/*.md` (api, assembler, interpreter, linker, lcc-isa, lccplus-isa, etc.) | ISA tables, module APIs, and feature documentation for the toolchain |
-| Workflow & process | `docs/claude_workflow.md`, `docs/puzzle-lifecycle.md`, `docs/pitfalls.md` | Agent-operating instructions; read before puzzle work |
+| Workflow & process | `docs/archive/claude_workflow.md`, `docs/puzzle-lifecycle.md`, `docs/pitfalls.md` | Agent-operating instructions; read before puzzle work |
 | Velocity protocol | `docs/puzzle-velocity.md` | Column reference, role codes, and calibration takeaways for the velocity CSV |

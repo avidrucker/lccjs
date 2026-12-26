@@ -129,7 +129,7 @@ A `git` command failed — push rejected, rebase conflict, commit refused, branc
 - `git commit` fails because the working tree is clean (nothing staged)
 - `git worktree remove` fails because the worktree has uncommitted changes
 
-**Message pattern:** `rejected — non-fast-forward` · `CONFLICT (content): Merge conflict in docs/claude_workflow.md` · `nothing to commit`
+**Message pattern:** `rejected — non-fast-forward` · `CONFLICT (content): Merge conflict in docs/archive/claude_workflow.md` · `nothing to commit`
 
 **Context shape:** `{"cmd": "git push origin HEAD:main", "exit_code": 1, "stderr": "rejected — updates were rejected"}`
 
@@ -187,7 +187,7 @@ A Read, Write, or Edit tool call failed — file not found, permission denied, s
 
 **Context shape:** `{"tool": "Edit", "path": "/home/avi/…/docs/skills.md", "error": "File has been modified since read"}`
 
-**Note on stale reads:** The `File has been modified since read` failure is a common multi-agent hazard. It means the edit was **not applied** — the file is unchanged from its pre-Read state. Re-read the file and re-apply the edit. See `docs/claude_workflow.md` "Tool-failure discipline". Consider `STALE_READ` (proposed extension, see below) for rows where the cause was acting on stale *information* rather than a stale *file handle*.
+**Note on stale reads:** The `File has been modified since read` failure is a common multi-agent hazard. It means the edit was **not applied** — the file is unchanged from its pre-Read state. Re-read the file and re-apply the edit. See `docs/archive/claude_workflow.md` "Tool-failure discipline". Consider `STALE_READ` (proposed extension, see below) for rows where the cause was acting on stale *information* rather than a stale *file handle*.
 
 ---
 

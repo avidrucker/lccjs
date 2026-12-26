@@ -52,7 +52,7 @@ Every parse site in all three codebases depends on exactly two things:
 | `scripts/puzzle-status.js:101` | parse | `branch.split('/')[0]` | fruit |
 | `scripts/puzzle-status.js:108` | parse | `/issue-(\d+)/` (over `branch + path`) | issue |
 
-lccjs has **no named pattern constant** — the regexes are inline. Header contract documented in `scripts/claim.js:11-16` (points at `docs/design-agent-worktree-identity.md`); constraints in `docs/claude_workflow.md:211`.
+lccjs has **no named pattern constant** — the regexes are inline. Header contract documented in `scripts/claim.js:11-16` (points at `docs/design-agent-worktree-identity.md`); constraints in `docs/archive/claude_workflow.md:211`.
 
 ### 3b. pmtools (`/home/avi/code/pmtools`) — js + py twins, parity confirmed
 
@@ -162,7 +162,7 @@ Adopting Option A touches (file precise tickets per repo after this research is 
 2. **pmtools config-read:** make `status` actually read `worktreeBranchPattern`/scheme from `.claude/orchestrate.json` (close the drift in §4.2).
 3. **lccjs:** `scripts/claim.js:691-692,134`, `scripts/close.js:860,514,848-852`, `scripts/puzzle-status.js:101,108` → adopt the shared regex + new construction (ideally by *consuming pmtools*, per the migration goal, not re-implementing).
 4. **skills:** update `fruit-agent-orchestrate/references/orchestrate-config.md:33,102` + `SKILL.md:110-111` default pattern to the §5 regex; refresh examples in `write-til-doc`, `puzzle-velocity`, `log-error` if they show branch/worktree names.
-5. **docs:** `docs/claude_workflow.md:211`, `docs/design-agent-worktree-identity.md`, pmtools `CONTRACT.md`.
+5. **docs:** `docs/archive/claude_workflow.md:211`, `docs/design-agent-worktree-identity.md`, pmtools `CONTRACT.md`.
 
 ---
 

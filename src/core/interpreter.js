@@ -13,6 +13,7 @@ const {
 } = require('../utils/fileArtifacts');
 const { h4 } = require('./debug/format');
 const { diffRegisters } = require('./debug/stateDelta');
+const { canUseFastCore, runFastBatch } = require('./fastcore');
 const {
   OPCODE_BR, OPCODE_ADD, OPCODE_LD, OPCODE_ST, OPCODE_BL, OPCODE_AND,
   OPCODE_LDR, OPCODE_STR, OPCODE_CMP, OPCODE_NOT, OPCODE_EXT, OPCODE_SUB,
@@ -247,6 +248,9 @@ class Interpreter {
      * Set by the 'b {addr}' debugger command; cleared on hit or 'b' (no arg).
      */
     this.debugBreakpoint = null;
+    // Fast core (src/core/fastcore.js) is used automatically when safe; set
+    // false to force the readable reference step() loop (CLI: --plain-core).
+    this.useFastCore = true;
 
     /**
      * Step-count state for the `integer n` debugger command (oracle parity).
@@ -719,6 +723,14 @@ class Interpreter {
 
     let steps = 0;
     while (this.running) {
+      // Fast path (src/core/fastcore.js): same results as calling step() in a
+      // loop, used only while no debugger/trace/breakpoint/override needs each
+      // step, and only below the step cap — reaching the cap is handled below
+      // exactly as before. `useFastCore = false` (CLI: --plain-core) turns it off.
+      if ((limit === 0 || steps < limit) && canUseFastCore(this, Interpreter)) {
+        steps += runFastBatch(this, limit === 0 ? 0 : limit - steps, Interpreter);
+        continue;
+      }
       if (!this.debugMode && limit > 0 && ++steps > limit) {
         this.maxStepsReached = true;
         if (this.canEnterInteractiveDebugger()) {

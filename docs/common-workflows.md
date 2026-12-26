@@ -12,7 +12,7 @@ section states **what runs**, **manual vs. automated**, **when / how often**, an
 
 > Scope note: this doc is about *operational* workflows (build, deploy, release-y
 > mechanics). The **per-puzzle agent protocol** (claim → work → close) lives in
-> [`docs/claude_workflow.md`](./claude_workflow.md); **tooling preferences** live in
+> [`docs/archive/claude_workflow.md`](./archive/claude_workflow.md); **tooling preferences** live in
 > [`docs/do-this-not-that.md`](./do-this-not-that.md).
 
 ---

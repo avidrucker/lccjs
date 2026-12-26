@@ -571,8 +571,8 @@ ${listItems}
   // playground works without a prior `build:browser`.
   const EDITOR_BUNDLE_SRC = path.join(ROOT, 'dist', 'editor.bundle.js');
   if (!fs.existsSync(BUNDLE_SRC) || !fs.existsSync(EDITOR_BUNDLE_SRC)) {
-    console.log('build:site — a webpack bundle is missing; running `npm run build:browser`…');
-    execSync('npm run build:browser', { cwd: ROOT, stdio: 'inherit' });
+    console.log('build:site — a webpack bundle is missing; running `pnpm run build:browser`…');
+    execSync('pnpm run build:browser', { cwd: ROOT, stdio: 'inherit' });
   }
   if (fs.existsSync(BUNDLE_SRC)) {
     fs.mkdirSync(path.dirname(BUNDLE_DEST), { recursive: true });

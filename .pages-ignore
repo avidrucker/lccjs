@@ -13,7 +13,7 @@
 #     but excluded up-front so they stay out if ever folded into a section) ---
 docs/agent-priorities/
 docs/logs/
-docs/claude_workflow.md
+docs/archive/claude_workflow.md
 RULES.md
 
 # --- research: ~100 internal spike/design docs excluded; keep the user-facing set ---

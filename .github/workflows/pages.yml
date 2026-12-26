@@ -55,7 +55,7 @@ on:
       - 'docs/cuh63-line-length-silent-split-bug-report.md'
       - 'docs/cuh63-o-assemble-exit-code-bug-report.md'
       # workflow docs
-      - 'docs/claude_workflow.md'
+      - 'docs/archive/claude_workflow.md'
       # build script itself
       - 'scripts/build-site.js'
   workflow_dispatch:
@@ -77,11 +77,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # pnpm version comes from package.json "packageManager"; must run before
+      # setup-node so its pnpm cache can find the store.
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: 'npm'
-      - run: npm ci
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
       # Build the browser bundle FRESH in CI so the deployed playground engine can
       # never lag src/browser/** (the #985/#986 silent-staleness class). build:site
       # then copies the fresh dist/ artifacts into docs/site/. (#1075)

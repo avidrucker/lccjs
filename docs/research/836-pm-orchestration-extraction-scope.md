@@ -26,7 +26,7 @@ The lccjs repo has grown a substantial multi-agent PM/orchestration layer that h
 
 | File | Lines | Portability | lccjs coupling notes |
 |------|-------|-------------|----------------------|
-| `claim.js` | 583 | **B** | One `.env` copy comment for oracle tests (line 521); comment ref to `docs/claude_workflow.md`; the `FRUITS` list is generic |
+| `claim.js` | 583 | **B** | One `.env` copy comment for oracle tests (line 521); comment ref to `docs/archive/claude_workflow.md`; the `FRUITS` list is generic |
 | `claim.sh` | ~30 | **B** | Thin shell wrapper for claim.js; delegates to Node |
 | `close.js` | 773 | **B** | `~/.lccjs/velocity.db` path hardcoded (line 460); `pdd`-scan call is generic |
 | `puzzle-status.js` | 338 | **A** | Zero lccjs-specific references; reads worktrees + GH issues generically |
@@ -157,7 +157,7 @@ Under Option B (dotfiles):
 - `scripts/claim.js`, `close.js`, `puzzle-status.js`, `velocity-*.js` move to `~/dotfiles/pdd/scripts/`
 - `scripts/git-hooks/{pre-push,pre-commit,commit-msg}` move to `~/dotfiles/pdd/git-hooks/`
 - lccjs `package.json` scripts stay identical; they call scripts via `node scripts/claim.js` — which becomes a thin wrapper or a symlink to `~/dotfiles/pdd/scripts/claim.js`
-- `docs/claude_workflow.md`, `docs/velocity-schema.md`, `docs/puzzle-velocity.md`, `docs/design-agent-worktree-identity.md` move to `~/dotfiles/pdd/docs/` (or a `pdd-tools` repo); lccjs keeps symlinks or `See also: pdd-tools/docs/` references
+- `docs/archive/claude_workflow.md`, `docs/velocity-schema.md`, `docs/puzzle-velocity.md`, `docs/design-agent-worktree-identity.md` move to `~/dotfiles/pdd/docs/` (or a `pdd-tools` repo); lccjs keeps symlinks or `See also: pdd-tools/docs/` references
 - `RULES.md` splits: portable rules 1–10, 12, 14–16 go to `pdd-tools`; lccjs-specific rules 11, 13, 17–20 stay in `RULES.md` here with a preamble pointing to the shared base
 
 Under Option A (standalone repo, later):

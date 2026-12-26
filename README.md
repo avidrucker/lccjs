@@ -17,8 +17,10 @@ LCC.js is a JavaScript implementation of the LCC toolchain — the assembler, li
 
 ## Quick Start
 
+Installing dev/test deps needs [pnpm](https://pnpm.io/installation); `npm install` is blocked in this repo (#1607).
+
 ```bash
-npm install                            # dev/test deps only; no runtime deps
+pnpm install                           # dev/test deps only; no runtime deps
 npm run setup                          # install git hooks (run once after cloning)
 node ./src/cli/lcc.js demos/demoA.a  # assemble + run
 node ./src/cli/lcc.js demos/demoA.e  # run executable directly
@@ -43,10 +45,10 @@ node ./src/cli/lcc.js demos/demoA.e  # run executable directly
 
 LCC.js has **no runtime dependencies** — Node.js is all you need to run the CLI tools.
 
-Install dev/test dependencies, then set up the git hooks (run once after cloning):
+Install dev/test dependencies with [pnpm](https://pnpm.io/installation), then set up the git hooks (run once after cloning). `npm install` is blocked in this repo: it stops with an error naming `please-use-pnpm-install` (#1607). Scripts still run with either `pnpm run <script>` or `npm run <script>`.
 
 ```bash
-npm install     # dev/test deps only (jest, dotenv); no runtime deps
+pnpm install    # dev/test deps only (jest, dotenv); no runtime deps
 npm run setup   # installs git hooks (commit-msg enforces commit format; pre-push runs PDD scan)
 ```
 

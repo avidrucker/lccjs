@@ -74,7 +74,7 @@ graph TD
 flowchart TD
     Start([What do you want to do?])
 
-    Start --> Setup["First-time setup\nnpm install && npm run setup"]
+    Start --> Setup["First-time setup\npnpm install && npm run setup"]
     Start --> HasFile{What file type\ndo you have?}
     Start --> Testing{Run which tests?}
     Start --> Demo["Play a demo game\nnode src/plus/lccplus.js plusdemos/&lt;game&gt;.ap"]
@@ -98,7 +98,7 @@ flowchart TD
 
 | Goal | Command |
 |---|---|
-| First-time setup | `npm install && npm run setup` |
+| First-time setup (needs [pnpm](https://pnpm.io/installation)) | `pnpm install && npm run setup` |
 | Assemble + run a `.a` file | `node src/cli/lcc.js <file>.a` |
 | Assemble only | `node src/core/assembler.js <file>.a` |
 | Run a pre-built `.e` binary | `node src/cli/lcc.js <file>.e` |

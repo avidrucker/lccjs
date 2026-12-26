@@ -1,5 +1,7 @@
 # lccjs ticket-lifecycle spec — the authoritative end-to-end phase contract
 
+> **Archived 2026-12-19 (Avi asked for this):** the puzzle / pmtools process this doc describes is paused. Kept for review: rules worth keeping get promoted to `CLAUDE.md` or the global rules.
+
 _Audience: AI agents, contributors · Tier: reference_
 
 > **Status:** authoritative for the **lccjs** side of the cross-repo parity pair
@@ -8,7 +10,7 @@ _Audience: AI agents, contributors · Tier: reference_
 > table is a *comparison target*, confirmed by an **independent verifier**, not by
 > the author.
 >
-> **Companion:** [`docs/claude_workflow.md`](./claude_workflow.md) is the prose
+> **Companion:** [`docs/archive/claude_workflow.md`](./claude_workflow.md) is the prose
 > protocol an agent reads to *do* the work. This file is the *normalized spec*:
 > every phase reduced to `trigger · invocation · inputs · outputs/side-effects ·
 > guards · exit codes · ordering`, so the two repos' lifecycles can be diffed
@@ -33,7 +35,7 @@ filed as its own follow-up ticket once confirmed — never silently "reconciled.
 - This spec was authored from **lccjs's own code/scripts only**
   (`scripts/preflight.js`, `scripts/claim.js`, `scripts/velocity-log.js`,
   `scripts/close.js`, `scripts/release.js`, the `npm run` wiring in
-  `package.json`, and `docs/claude_workflow.md`). The pmtools sibling's docs/code
+  `package.json`, and `docs/archive/claude_workflow.md`). The pmtools sibling's docs/code
   were **not** read while drafting.
 - A **different agent** runs the field-by-field cross-check against pmtools#92's
   independently-authored spec. The verifier ≠ the author, and both are named in

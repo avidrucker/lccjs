@@ -6,7 +6,7 @@
 
 ## 1. The canonical command example is the rule agents actually follow
 
-**What happened:** Agents were repeatedly hitting the `[claim] ✗ no agent identity set` error. The `--as <fruit>` flag was documented in `docs/do-this-not-that.md` under a rule titled "Always pass `--as <fruit>`" — but the primary workflow doc (`docs/claude_workflow.md`) showed the claim command as `npm run claim -- <issue>` in the "If I'm working in a git worktree" section. That's the line agents copy-paste.
+**What happened:** Agents were repeatedly hitting the `[claim] ✗ no agent identity set` error. The `--as <fruit>` flag was documented in `docs/do-this-not-that.md` under a rule titled "Always pass `--as <fruit>`" — but the primary workflow doc (`docs/archive/claude_workflow.md`) showed the claim command as `npm run claim -- <issue>` in the "If I'm working in a git worktree" section. That's the line agents copy-paste.
 
 **What I learned:** A rule buried in a secondary doc does not propagate. Agents read the first plausible-looking example and use it. The "authoritative" do-this-not-that entry was invisible because agents had already found a working-looking command before they got there. Making the fix meant correcting the canonical example at the source, not strengthening the rule elsewhere.
 
@@ -67,7 +67,7 @@ executeTRAP() {
 
 | Artifact | Change |
 |---|---|
-| `docs/claude_workflow.md` | Pre-claim section expanded to 3-step numbered checklist; canonical claim example now includes `--as <fruit>` (#895) |
+| `docs/archive/claude_workflow.md` | Pre-claim section expanded to 3-step numbered checklist; canonical claim example now includes `--as <fruit>` (#895) |
 | `docs/do-this-not-that.md` | Fixed wrong npm arg ordering in the `--as` example (#895) |
 | `src/plus/play.js` | New: spike prototype extension module with `flash` demo mnemonic (#896) |
 | `src/plus/assemblerplus.js` | Added `registerExtension(ext)` with `trapVec` shorthand auto-encoder (#896) |
@@ -76,7 +76,7 @@ executeTRAP() {
 
 ## Open threads
 
-- #897 filed but not yet resolved: the close-before-commit workflow fix needs the same treatment as #895 (numbered list + callout in `docs/claude_workflow.md`).
+- #897 filed but not yet resolved: the close-before-commit workflow fix needs the same treatment as #895 (numbered list + callout in `docs/archive/claude_workflow.md`).
 - `--module <path>` generalisation of the play hook is a natural follow-on to #896 — the export contract is already generic enough to support it.
 
 ## Related artifacts
@@ -85,4 +85,4 @@ executeTRAP() {
 - Issue #896 — play.js registration hook spike
 - Issue #897 — close-before-commit workflow fix (open)
 - [docs/do-this-not-that.md](../do-this-not-that.md) — `--as` rule corrected
-- [docs/claude_workflow.md](../claude_workflow.md) — pre-claim checklist expanded
+- [docs/archive/claude_workflow.md](../archive/claude_workflow.md) — pre-claim checklist expanded

@@ -71,7 +71,7 @@ Wave 1 (the healthy wave) ran at 42 %. A 40 % target would be ideal but fails im
 | `cluster:tests` | `tests/**` |
 | `cluster:scripts` | `scripts/**` |
 | `cluster:skills` | `.claude/skills/**` |
-| `cluster:docs-workflow` | `docs/claude_workflow.md`, `docs/do-this-not-that.md`, `docs/project-gotchas.md`, `docs/pitfalls.md` |
+| `cluster:docs-workflow` | `docs/archive/claude_workflow.md`, `docs/do-this-not-that.md`, `docs/project-gotchas.md`, `docs/pitfalls.md` |
 | `cluster:docs-research` | `docs/research/**` |
 | `cluster:docs-learnings` | `docs/learnings/**` |
 | `cluster:docs-site` | `docs/site/**` |

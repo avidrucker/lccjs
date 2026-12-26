@@ -2,7 +2,7 @@
 
 **Ticket:** #1122 · **Author:** agent GRAPE (opus-4.8) · **Date:** 2026-06-06 · **Role:** RESEARCH
 **Method:** read the existing evidence (per the very lesson of this ticket) rather than re-deriving —
-#1121's authoritative findings doc, the #1122 body, error row id=59, `docs/claude_workflow.md`,
+#1121's authoritative findings doc, the #1122 body, error row id=59, `docs/archive/claude_workflow.md`,
 `scripts/preflight.js`, and `RULES.md`. No re-investigation of HONEYDEW's #1076 work.
 
 ## The process bug (what happened)
@@ -37,15 +37,15 @@ more." Evaluated against where each failure is best *prevented*:
 | Candidate | Fits (A) work-before-claim? | Fits (B) evidence sweep? | Decision |
 |---|---|---|---|
 | **`RULES.md`** | Partially — but already implied by Rule 4 (worktree) + Rule 6 (no unscoped work). | No — research-method guidance, which RULES explicitly relocates to `docs/`. | **Reject.** RULES is kept deliberately lean ("violating it on a *random* task is both plausible and harmful"); no commit was even made here, so Rule 4 wasn't literally breached. A new rule would dilute the file. |
-| **`docs/claude_workflow.md`** ("At start") | ✅ Yes — this is where the claim→timestamp→work sequence and "what I do *not* do at start" already live. | ✅ Yes — slots in as a reading-sequence step alongside "read referenced docs" and "verify the repro." | **Adopt.** The durable, all-agents home. |
+| **`docs/archive/claude_workflow.md`** ("At start") | ✅ Yes — this is where the claim→timestamp→work sequence and "what I do *not* do at start" already live. | ✅ Yes — slots in as a reading-sequence step alongside "read referenced docs" and "verify the repro." | **Adopt.** The durable, all-agents home. |
 | **Memory (`feedback`)** | ✅ Directly reaches future *Claude* sessions — and this was a Claude lapse. | ✅ Same. | **Adopt.** Behavioral prevention for the agent that made the error. |
 | **`scripts/preflight.js`** (enforced) | N/A (preflight runs *after* you decide to claim). | ✅ High-leverage — could auto-surface `docs/logs/*M*` / `docs/research/*M*` for any `#M` the issue references, at point-of-action. | **Defer to a follow-up DEV ticket.** It's a code+test change; bundling it into this RESEARCH ticket would violate one-deliverable-per-close (Rule 12). Filed separately. |
 
-**Chosen placement: `docs/claude_workflow.md` + a `feedback` memory now; `preflight.js` automation as a filed follow-up.**
+**Chosen placement: `docs/archive/claude_workflow.md` + a `feedback` memory now; `preflight.js` automation as a filed follow-up.**
 
 ## What was added (this ticket's deliverable)
 
-1. **`docs/claude_workflow.md` → "At start"** — two additions:
+1. **`docs/archive/claude_workflow.md` → "At start"** — two additions:
    - A callout reframing investigation/research/"file-a-ticket" requests as *claimable work*:
      scope or claim before producing findings; the moment you start producing findings, that's
      claimable work. (Carve-out: if the request is genuinely just "file the issue" with no findings

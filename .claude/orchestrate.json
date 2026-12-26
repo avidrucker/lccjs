@@ -23,7 +23,7 @@
   },
   "storage": {
     "dbPath": "~/.lccjs/lccjs.db",
-    "velocity": { "enabled": true, "csvMirror": "docs/puzzle-velocity.csv", "logCommand": "pmtools velocity log" },
-    "errors": { "enabled": true, "csvMirror": "docs/errors.csv", "logCommand": "pmtools error log" }
+    "velocity": { "enabled": false, "csvMirror": "docs/puzzle-velocity.csv", "logCommand": "pmtools velocity log" },
+    "errors": { "enabled": false, "csvMirror": "docs/errors.csv", "logCommand": "pmtools error log" }
   }
 }
