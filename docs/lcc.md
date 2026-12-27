@@ -86,7 +86,11 @@ Current preserved behavior:
 - `-t`
 - `-nostats`
 - `-h`
-- `-o <outfile>`
+- `-o <outfile>` or `-o<outfile>`: name the output, like LCC 6.3/6.5 (#1669).
+  - **Extension:** replaced, not kept: an executable or linked program is `.e`, an object module `.o` (`-o out` → `out.e`, `-o a.b.c` → `a.b.e`).
+  - **Reports:** the `.lst`/`.bst` keep the input file's name.
+  - **`.e` input:** `-o` names the executable to load and run.
+  - **No name:** `Missing file name after -o` (when linking: `Missing output file name`), exit 1.
 - `-l<hexloadpoint>`: load and run the program at that address, like LCC 6.3/6.5 (#1668, #1687).
   - **Value:** hex by default; decimal after `#` (`-l#256`). `-L` also works, and `-l 100` takes the next argument.
   - **Relocation:** words marked as addresses (`A` header entries, e.g. `.word label`) get the load point added.

@@ -34,11 +34,11 @@ describe('flag parse wiring: -d / -o (#1396)', () => {
     });
   });
 
-  describe('-o <file> sets outputFileName (and consumes the next arg)', () => {
+  describe('-o <file> sets the output name (and consumes the next arg)', () => {
     test('lcc', () => {
       const lcc = new LCC();
       lcc.parseArguments(['-o', 'out.e', 'prog.a']);
-      expect(lcc.outputFileName).toBe('out.e');
+      expect(lcc.requestedOutputName).toBe('out.e'); // #1669: lcc keeps the requested name
       expect(lcc.args).toContain('prog.a'); // the file is not swallowed by -o
       expect(lcc.args).not.toContain('out.e');
     });
