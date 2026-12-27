@@ -8,9 +8,12 @@
  * callers.
  */
 class LccError extends Error {
-  // `options.explainKey` (optional) is a stable catalog key consumed by the
-  // --explain render seams (#1096). Single-argument construction is unchanged,
-  // so existing `new AssemblerError(msg)` callers are unaffected.
+  /**
+   * @param {string} message
+   * @param {object} [options]
+   * @param {string} [options.explainKey] Catalog key for `--explain` (#1096).
+   * @param {string} [options.id] Unique error ID shown under `--show-err-id` (#1562).
+   */
   constructor(message, options = {}) {
     super(message);
     this.name = this.constructor.name;
@@ -25,16 +28,20 @@ class LccError extends Error {
   }
 }
 
+/** The bytes aren't a valid LCC executable or object file (interpreter, picture). */
 class InvalidExecutableFormatError extends LccError {}
 
+/** An error while running a program (e.g. division by zero, bad input, unknown trap). */
 class InterpreterRuntimeError extends LccError {}
 
 // The program does not fit in memory at the requested load point: load point +
 // program size > 0xFFFF (#1668). The CLI prints LCC's "Memory overflow".
 class MemoryOverflowError extends InterpreterRuntimeError {}
 
+/** An assembly error. The assembler sets `exitCode` on it. */
 class AssemblerError extends LccError {}
 
+/** A linking error, including a malformed object module. */
 class LinkerError extends LccError {}
 
 // Thrown by the test-runner spec loader (loadTestSpec) on malformed JSON or a

@@ -266,7 +266,7 @@ class Interpreter {
   // without depending on filesystem-backed entrypoints.
   resetExecutionState() {
     this.mem = new Uint16Array(65536); // Memory (16-bit unsigned integers)
-    this.r = new Uint16Array(8);       // Registers r0 to r7 (16-bit signed integers)
+    this.r = new Uint16Array(8);       // Registers r0 to r7 (16-bit words, stored unsigned)
     this.pc = 0;                       // Program Counter
     this.ir = 0;                       // Instruction Register
     this.n = 0;                        // Negative flag
@@ -325,7 +325,6 @@ class Interpreter {
     return this.allowRuntimeDebugging && process.stdin.isTTY && !isTestMode;
   }
 
-  // Execute an in-memory executable buffer without requiring sibling files on disk.
   // writePostRunDisplays(runtimeOptions) — the -m (memory) and -r (register)
   // displays printed after a program ends (oracle parity). One method so both
   // run paths reach it: executeBuffer() calls it, and so does the CLI after
@@ -350,6 +349,56 @@ class Interpreter {
     }
   }
 
+  /**
+   * What `executeBuffer` returns when the program finishes.
+   * @typedef {object} ExecutionResult
+   * @property {string} inputFileName
+   * @property {string} output Everything the program wrote (also sent to the
+   *   instance's `write` sink as it ran).
+   * @property {boolean} maxStepsReached True when the run stopped at `maxSteps`.
+   * @property {Uint16Array} mem All 65,536 memory words after the run (a copy).
+   * @property {Uint16Array} registers r0–r7 after the run (a copy).
+   * @property {number} pc
+   * @property {number} instructionsExecuted
+   * @property {number} maxStackSize
+   * @property {number} loadPoint
+   * @property {number} memMax Highest address the program occupies.
+   * @property {string[]} headerLines The executable's header entries, as text.
+   * @property {{lst: string|null, bst: string|null}} reports Report texts when
+   *   `buildReports` is true, otherwise both null.
+   */
+
+  /**
+   * Runs an executable (`.e` file bytes) held in memory, with no files on disk.
+   * This is the interpreter's pure entry point. Program output goes to the
+   * `write` sink given to the constructor (default: `process.stdout.write`) and is
+   * also collected in the result's `output`.
+   *
+   * @param {Buffer|Uint8Array} buffer The executable's bytes; must start with `o`.
+   * @param {object} [options]
+   * @param {string} [options.inputFileName] Name used in messages and reports.
+   * @param {number} [options.loadPoint] Address to load at (`-l`); the program
+   *   must fit below 0x10000.
+   * @param {boolean} [options.allowDebugOnInfiniteLoop=false] Allow the interactive
+   *   debugger on a suspected infinite loop (real CLI runs only).
+   * @param {string} [options.inputBuffer] Input for the input traps (`sin`, `din`,
+   *   `hin`, `ain`), used before stdin.
+   * @param {object} [options.runtimeOptions] CLI display options, e.g. `regDisplay`
+   *   (`-r`) and `memDisplay` (`-m`), printed after the run.
+   * @param {boolean} [options.buildReports=false] Also build the `.lst`/`.bst` texts.
+   * @param {string} [options.userName] Required when `buildReports` is true.
+   * @param {Date} [options.now] Timestamp for the report header.
+   * @param {boolean} [options.pauseOnInput=false] When the input runs out, return
+   *   `{status: 'waiting-for-input', trapType}` instead of reading stdin.
+   * @param {boolean} [options.readStdin=true] False: once `inputBuffer` is used up,
+   *   input traps see end-of-file instead of reading the real stdin.
+   * @param {number} [options.maxSteps=0] Stop after this many instructions (0: no limit).
+   * @returns {ExecutionResult|{status: 'waiting-for-input', trapType: string}}
+   * @throws {InvalidExecutableFormatError} When `buffer` doesn't start with `o`.
+   * @throws {MemoryOverflowError} When the program doesn't fit at `loadPoint`.
+   * @throws {InterpreterRuntimeError} On a runtime error (e.g. division by zero, an
+   *   unknown trap, bad input), or when `buildReports` is true without `userName`.
+   */
   executeBuffer(buffer, options = {}) {
     const {
       inputFileName = this.inputFileName,

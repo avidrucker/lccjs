@@ -278,8 +278,11 @@ const EXPLANATIONS = {
   },
 };
 
-// Returns the { concept, correctForm } entry for a key, or null if the key is
-// absent / falsy. Callers treat null as "no explanation available".
+/**
+ * The explanation entry for an `--explain` key.
+ * @param {string|null|undefined} key e.g. `NOT_LCC_FORMAT`.
+ * @returns {{concept: string, correctForm: string}|null} null for an empty or unknown key.
+ */
 function getExplanation(key) {
   if (!key) return null;
   return Object.prototype.hasOwnProperty.call(EXPLANATIONS, key)
@@ -290,6 +293,12 @@ function getExplanation(key) {
 // Renders the indented `explain:` block for a key, or null if there is no entry.
 // Format: a distinct `explain:` prefix, with the correct-form line aligned under
 // the concept text so it reads as one block, separate from the error line above.
+/**
+ * The `--explain` block for a key, as printed under an error:
+ * `explain: <concept>` then the correct form on the next line, indented.
+ * @param {string|null|undefined} key
+ * @returns {string|null} null for an empty or unknown key.
+ */
 function formatExplanation(key) {
   const entry = getExplanation(key);
   if (!entry) return null;

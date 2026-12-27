@@ -5,16 +5,22 @@
 
 const fs = require('fs');
 
-// True for bytes that render as themselves in the ASCII gutter (space..~).
-// Pure — no I/O.
+/**
+ * True for bytes shown as themselves in the ASCII column (space through `~`).
+ * @param {number} byte
+ * @returns {boolean}
+ */
 function isPrintableASCII(byte) {
     return byte >= 32 && byte <= 126;
 }
 
-// Pure render of up to 16 bytes into one display line: space-separated
-// big-endian hex pairs (a lone trailing byte stays a single pair), padded to a
-// fixed width, then four spaces and the ASCII gutter (non-printables shown as
-// '.'). Accepts an array or a Buffer slice. Returns a string — the CLI prints it.
+/**
+ * Formats up to 16 bytes as one display line: hex pairs in file order
+ * (a lone trailing byte stays one pair), padded to a fixed width, then four
+ * spaces and the ASCII column (non-printable bytes shown as `.`). Pure.
+ * @param {ArrayLike<number>} bytes An array or a Buffer slice.
+ * @returns {string}
+ */
 function formatHexLine(bytes) {
     const arr = Array.from(bytes);
 

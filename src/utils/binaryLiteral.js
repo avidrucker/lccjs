@@ -12,6 +12,12 @@
 const BINARY_FORM = /^[+-]?0[bB]/;
 const MAX_DIGITS = 16;
 
+/**
+ * True when the token is written as a binary literal: an optional sign, then
+ * `0b` or `0B`. It doesn't check the digits; `parseBinaryLiteral` does.
+ * @param {unknown} str
+ * @returns {boolean}
+ */
 function isBinaryLiteralForm(str) {
   return typeof str === 'string' && BINARY_FORM.test(str);
 }

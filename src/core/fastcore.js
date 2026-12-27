@@ -28,6 +28,10 @@
  * the same result as calling step() repeatedly. The debugger, trace output,
  * breakpoints, and any subclass that overrides step() or storeMem() (e.g. the
  * interactive debugger's undo log) all force the reference loop.
+ * @param {object} it An `Interpreter` (or subclass) instance.
+ * @param {Function} Interpreter The `Interpreter` class itself, passed in to
+ *   avoid a circular require; used to detect overridden `step`/`storeMem`.
+ * @returns {boolean}
  */
 function canUseFastCore(it, Interpreter) {
   return (
@@ -45,6 +49,14 @@ function canUseFastCore(it, Interpreter) {
  * Returns the number of instructions executed. Stops early when `it.running`
  * becomes false (halt, error) or when a delegated handler turns on a per-step
  * hook (e.g. a trap entering debug mode), so the caller can switch loops.
+ * Call it only when `canUseFastCore` is true.
+ * @param {object} it An `Interpreter` instance; its pc, registers, flags, memory
+ *   and counters are updated in place.
+ * @param {number} maxSteps 0 (or less) for no limit.
+ * @param {Function} Interpreter The `Interpreter` class (see `canUseFastCore`).
+ * @returns {number} Instructions executed in this batch.
+ * @throws {InterpreterRuntimeError} Whatever a delegated handler throws (e.g.
+ *   division by zero in opcode 10, bad input in a trap).
  */
 function runFastBatch(it, maxSteps, Interpreter) {
   const mem = it.mem;
