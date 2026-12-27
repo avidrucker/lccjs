@@ -99,3 +99,34 @@ the rebuild produced no change.
 `.github/workflows/pages.yml`, `scripts/build-site.js`, `scripts/git-hooks/pre-push`.
 Background: [`docs/site-generation.md`](./site-generation.md),
 [`docs/showcase-local-dev.md`](./showcase-local-dev.md).
+
+---
+
+## Lint the code (`pnpm run lint`)
+
+### What runs
+
+ESLint 10 over every hand-written `.js` file in the repo, with the flat config in [`eslint.config.js`](../eslint.config.js) (issue #1682).
+
+- **Rules:** ESLint's recommended set only. Any rule beyond it needs Avi's confirmation first; candidates are listed in issue #1682.
+- **Environments:**
+  - CommonJS in Node by default;
+  - ES modules for the few files that use `import`/`export`;
+  - browser globals for `src/browser/` and `src/lang-lcc/`;
+  - worker globals for `lcc-worker.js`;
+  - Jest globals for `tests/`;
+  - browser + userscript-manager globals for `docs/userscript/`.
+- **Skipped** (generated, not written by hand): `dist/`, `docs/site/`, and lezer-generator's `src/lang-lcc/lcc.js` and `lcc.terms.js`.
+
+```bash
+pnpm run lint                         # whole repo
+pnpm exec eslint src/core/assembler.js  # one file
+```
+
+### Manual vs. automated
+
+**Manual only, for now.** No hook or CI job runs it yet: the baseline still has findings. Whether it runs in the pre-commit/pre-push hooks or CI is decided later (issue #1682, "Later").
+
+### Baseline (2026-12-27, `main` @ 793d990)
+
+209 errors and 9 warnings in 79 of 284 files. The full counts per rule and per area are on issue #1682. They're fixed area by area in their own tickets, not in bulk.

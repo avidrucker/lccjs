@@ -131,6 +131,12 @@ npm test -- --runTestsByPath tests/new/assembler.unit.spec.js
 npm test -- --runTestsByPath tests/new/lcc.oracle.e2e.spec.js
 ```
 
+Lint the code (ESLint, recommended rules; details in [`docs/common-workflows.md`](docs/common-workflows.md#lint-the-code-pnpm-run-lint)):
+
+```bash
+pnpm run lint
+```
+
 Test organization under `tests/new/`:
 
 - **unit** — pure helpers and pure APIs
