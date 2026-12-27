@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "version": "6.3",
+  "banner": "LCC Assemble/Link/Interpret/Debug Ver 6.3  Sun Dec 27 08:34:20 2026",
+  "demos": 26,
+  "capturedAt": "2026-12-27T13:34:20.088Z"
+ },
+ "results": {
+  "demoA": {
+   "exit": 0,
+   "eHex": "6f4305d002f001f000f0",
+   "outputSha": "25b1eee8152a3452dec04f38c78b9565e8814a971791862dea6fc2dc7597a12b",
+   "outputLength": 4,
+   "nzcv": "0000",
+   "regs": "r0 = 0005 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "79e6871f8f8f2f3870cc84e58b335dbe5cff8891a8ecf30928019caf0e7ae2d8"
+  },
+  "demoB": {
+   "exit": 0,
+   "eHex": "6f4317e006f04fe00af044e206f24be006f045e206f201f025e206f24ee20af239e406f406f03de406f406f238e406f400f0570068006100740027007300200079006f007500720020006600690072007300740020006e0061006d0065003f0020000000570068006100740027007300200079006f007500720020006c0061007300740020006e0061006d0065003f0020000000480069002c00200000002e0000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "outputSha": "d1a3f2dc59df666fd84455619641a86a111f886d7515dc0d867fb494994434af",
+   "outputLength": 73,
+   "nzcv": "0000",
+   "regs": "r0 = 0052 r1 = 005c r2 = 004e r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "9b066bebd6ec7675a4914b0d5325a036ba4afcb82953d213c11c77c9755a1d9e"
+  },
+  "demoC": {
+   "exit": 0,
+   "eHex": "6f430420221002f001f000f00500",
+   "outputSha": "9b46d3572a7970dd6948bf12c07c34632bdb70db2bba0205950cb9c0d21d3b8d",
+   "outputLength": 4,
+   "nzcv": "0000",
+   "regs": "r0 = 0007 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "b8b3494e37a9bbbc3180f9137b3a6d2624e4cfef4ac024210de1fa8bf7462e91"
+  },
+  "demoD": {
+   "exit": 0,
+   "eHex": "6f4305d0221002f001f00ca2631202f201f002d402f401f08ca6e11602f601f002f001f000f0",
+   "outputSha": "880eae59cdae6c7408dfd0ef06352c3a4967b53b7b13948f33fe2ceb06c39303",
+   "outputLength": 13,
+   "nzcv": "0000",
+   "regs": "r0 = 0007 r1 = 000a r2 = 0002 r3 = 0003 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "acd65efbf77004f5490a665c876a58458ab6c9ae0d797b5a0b2e272efa1a2a1b"
+  },
+  "demoE": {
+   "exit": 0,
+   "eHex": "6f43014800f000ae00aa8cab0720221002f001f04cad01aa01aec0c10500",
+   "outputSha": "9b46d3572a7970dd6948bf12c07c34632bdb70db2bba0205950cb9c0d21d3b8d",
+   "outputLength": 4,
+   "nzcv": "0000",
+   "regs": "r0 = 0007 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0001",
+   "bstTailSha": "743c3fb9f5c0bfcf60d170dd76aecfa2343ebec114d6b2acafc8e76b92341616"
+  },
+  "demoF": {
+   "exit": 1,
+   "eHex": "6f4342d005f001f041d002f001f005f001f0ffd004f001f0",
+   "outputSha": null,
+   "outputLength": null,
+   "nzcv": "0000",
+   "regs": "r0 = 0000 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "demoG": {
+   "exit": 0,
+   "eHex": "6f434be006f009f063e206f205f001f015e006f007f05ce206f202f067e206f201f056e206f203f069e206f201f020e006f008f04de206f204f000f045006e007400650072002000610020006e00650067006100740069007600650020006e0075006d006200650072003a002000000045006e0074006500720020006100200068006500780020006e0075006d006200650072003a002000000045006e00740065007200200061002000730069006e0067006c00650020006300680061007200610063007400650072003a002000000059006f007500200065006e00740065007200650064003a002000000020007300690067006e00650064000000200075006e007300690067006e00650064000000",
+   "outputSha": "2e40cb4e9213002c9d6d30d3f2d0909e9fb04d0b8c377b4caab203e412cafd54",
+   "outputLength": 183,
+   "nzcv": "0000",
+   "regs": "r0 = 007f r1 = 0067 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "30c9587ecaf8e2bdbb56345875b98350f894b2f5280dfdc4cefc1f8d7388ed26"
+  },
+  "demoH": {
+   "exit": 1,
+   "eHex": "6f430d2002f001f0",
+   "outputSha": null,
+   "outputLength": null,
+   "nzcv": "0000",
+   "regs": "r0 = 0000 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "demoI": {
+   "exit": 0,
+   "eHex": "6f430ad02080040002f001f021b0fa0f00f0",
+   "outputSha": "267c805e7a73745eb0754e1bb5bd5a822bf708987718070a5ebae820431cc95a",
+   "outputLength": 23,
+   "nzcv": "0100",
+   "regs": "r0 = 0000 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "918cce8a69c0331f97c77b23b8ca311f9304e5d07aaa07c32fa92d6bcc4bb8e2"
+  },
+  "demoJ": {
+   "exit": 0,
+   "eHex": "6f4361d20d2442800a0000d03f80050005f204f001f02110f90f6112f30f00f06300",
+   "outputSha": "da432b11dfaba79f4b628a0541e1f05d84fde4c4a56a573f017042b676bc49b2",
+   "outputLength": 16743681,
+   "nzcv": "0000",
+   "regs": "r0 = ffff r1 = 0063 r2 = 0063 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "e6ecc160bb3283cc72be792a61a9cea7e6d1dd75be9f3aa19d5cc1cccddb47e8"
+  },
+  "demoK": {
+   "exit": 0,
+   "eHex": "6f430bf001f00bd402340bf000f007001700",
+   "outputSha": "93ac5673a6dd1fc247ebfbae1e84b9079780a4251b80265d33ca50543a274557",
+   "outputLength": 179,
+   "nzcv": "0000",
+   "regs": "r0 = 0000 r1 = 0000 r2 = 000b r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "45c8b152ae32fc3b2744f705527735b66bf6a404fed05beabe5b6c2d973104fd"
+  },
+  "demoL": {
+   "exit": 1,
+   "eHex": "6f430cf001f003d003d20bd40cf001f0",
+   "outputSha": null,
+   "outputLength": null,
+   "nzcv": "0000",
+   "regs": "r0 = 0000 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "demoM": {
+   "exit": 0,
+   "eHex": "6f430df001f003d000a00df001f00248a11d00f000ae00aa8cab0df001f005d000a00ad000a00df001f04cad01aa01aec0c1",
+   "outputSha": "01c1e57373f05eb64a11dde075d61ff8e8b4429c4655c0a420b1863e3b4557e9",
+   "outputLength": 154,
+   "nzcv": "0110",
+   "regs": "r0 = 000a r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0007",
+   "bstTailSha": "d4472b8e616b955e12c1e9f6229c218f8508e2ab56dd51c351a1bdacaa972111"
+  },
+  "demoN": {
+   "exit": "signal:SIGFPE",
+   "eHex": "6f4303d000d248a002f001f000f0",
+   "outputSha": null,
+   "outputLength": null,
+   "nzcv": null,
+   "regs": null,
+   "bstTailSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "demoO": {
+   "exit": 0,
+   "eHex": "6f4309e006f012e00af00ce206f206f001f00bf000f04e0061006d0065003a002000000048006900200000000000000000000000000000000000000000000000",
+   "outputSha": "d116220162eaf6460c9b5d48929cd2fb0c3d44a50df213acd6d1898d810a7fd0",
+   "outputLength": 358,
+   "nzcv": "0000",
+   "regs": "r0 = 0015 r1 = 0011 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "b72a54588492087fd8a1aa247aa9395dbee9f962bfb81d273943dd134bb3c3f3"
+  },
+  "demoP": {
+   "exit": 0,
+   "eHex": "6f5307004302e006f0c0c1480069000a000000f84ff74f00f0",
+   "outputSha": "fd7cbbab9cfc1e1dad606d27ab4e99424eb74a779813a2f90f3ad8b337129b8a",
+   "outputLength": 8,
+   "nzcv": "0000",
+   "regs": "r0 = 0003 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0009",
+   "bstTailSha": "5bca05ff1ed27d463d0a3f9127ce6fb47b3912ded38891e4c9f820a79954c462"
+  },
+  "demoQ": {
+   "exit": 0,
+   "eHex": "6f41030043022002f000f004000a00",
+   "outputSha": "e0d402474e8100da6071bc80f3fb8861fa6dc83fc633fdf3f5449cac9b800a01",
+   "outputLength": 3,
+   "nzcv": "0000",
+   "regs": "r0 = 0004 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "34b0199ffb7ae87ce2700fa5199d8d1582ae0c734ef709bb0dbe97652d7bc871"
+  },
+  "demoR": {
+   "exit": 1,
+   "eHex": "6f4310d022a002f001f0",
+   "outputSha": null,
+   "outputLength": null,
+   "nzcv": "0000",
+   "regs": "r0 = 0000 r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "demoS": {
+   "exit": 0,
+   "eHex": "6f43122004f001f025a004f001f026a004f001f00a2204f201f085a204f201f086a204f201f000f001803412",
+   "outputSha": "910b15536bf917841728ba85ccfd5fedfb1d61fe7be4e4af73b6c548c0b9bdfc",
+   "outputLength": 29,
+   "nzcv": "0000",
+   "regs": "r0 = 8001 r1 = 1234 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "ddb796af728249f0ea3532f52b5ac014bb5803724388c776cbe99f85b01458a8"
+  },
+  "demoT": {
+   "exit": 0,
+   "eHex": "6f43aad0f0d2015404f401f00fd24aa004f001f0ffd24ba004f001f008d20154a080030006e606f6020e10e606f601f000f042006900740020003300200069007300200073006500740000004200690074002000330020006900730020006e006f00740020007300650074000000",
+   "outputSha": "206a149b594e1dc1df07879910bded1853cc3e4119bdbba984675044d0cc5b2a",
+   "outputLength": 28,
+   "nzcv": "0100",
+   "regs": "r0 = 0050 r1 = 0008 r2 = 0000 r3 = 0025 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "8878cc87b1be29aabff42301f5c3127c548cfc9a0d863cf24871e08c804a92c9"
+  },
+  "demoU": {
+   "exit": 0,
+   "eHex": "6f43ffd004f001f003d228e406f402f201f04da03be406f404f001f011d004f001f005d21be406f402f201f04da02ee406f404f001f00fd27f800e000e2004f001f00ce406f402f201f04da01fe406f404f001f061b2f00f00f034125300690067006e00200065007800740065006e00640069006e00670020006600690065006c006400200023002000000052006500730075006c0074003a0020000000",
+   "outputSha": "fadb6f92130fdba3361990e6be30e3b8293673fbdccceb3ac5ea5299ebffc424",
+   "outputLength": 754,
+   "nzcv": "0100",
+   "regs": "r0 = 0000 r1 = ffff r2 = 0045 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "82fbf57cf6803fcd81c939c0d4784e9bfd5b455e6be17029dcb613c16b13b112"
+  },
+  "demoV": {
+   "exit": 0,
+   "eHex": "6f430ad003d247a002f001f00ad002d248a002f001f00ad003d249a002f000f0",
+   "outputSha": "54f660b1a36242da3df934fd570ad777dfbe4f874769b18a577c4e1d82f05285",
+   "outputLength": 8,
+   "nzcv": "0000",
+   "regs": "r0 = 0001 r1 = 0003 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "8b7fb917c3fb6e7868b76b3f4cca1521fe808fda23eb988e603cdec3441d29a2"
+  },
+  "demoW": {
+   "exit": 0,
+   "eHex": "6f4301d002d201b002f001f0010400f003d004d2011002f001f0010600f005d005d201b002f001f0010000f006d0258002f001f0010a00f007d0288002f001f0010800f001d0208002f001f0010200f00820211002f001f0010c00f0022004f000f0ffff",
+   "outputSha": "09168e9167c5cac290c502a8edc2e29ddbeaac165935117e42c07e80a2a9a0d6",
+   "outputLength": 21,
+   "nzcv": "0110",
+   "regs": "r0 = ffff r1 = 0005 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "f27a719b05bcda30fd64f59385296a99e32633ab9c08e3ccd3aa90a3533e2474"
+  },
+  "demoX": {
+   "exit": 0,
+   "eHex": "6f43014800f000ae00aa8cab601104f001f00fd004f001f0ffd004f001f000d12f1004f001f002f001f0052004f04cad01aa01aec0c1ffff",
+   "outputSha": "d3439b8bef105b416bfbf97878c1b97c7edf58fea7ff841035f54f2fc2b4d40d",
+   "outputLength": 26,
+   "nzcv": "1000",
+   "regs": "r0 = ffff r1 = 0000 r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0001",
+   "bstTailSha": "3ca021d22ae0d48180642d281693b29825bfea87d0f463248b8a45104fd4514f"
+  },
+  "demoY": {
+   "exit": 0,
+   "eHex": "6f41160041170043122002f001f0102202f201f00e2402f401f0092602f601f00a2002f001f0062802f801f000f005000b00110015001400",
+   "outputSha": "0df2e42909201a74bf9f3f711766595c99d0f8ef3bb1fa8a47845ab856edf9df",
+   "outputLength": 18,
+   "nzcv": "0000",
+   "regs": "r0 = 0014 r1 = 000b r2 = 0011 r3 = 0005 r4 = 0015 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "0a7f17bea2e773fc5e55c0d27f9a49bf044ebd7901394e0f357bd2c78d76d67f"
+  },
+  "demoZ": {
+   "exit": 0,
+   "eHex": "6f411a00411b0043172002f001f0152002f001f0132002f001f0112002f001f025100b300a2202f201f0010e651202f201f002e002f000f005000b0018001900",
+   "outputSha": "0f10c95c0081c7f9d44ad0a8cb09fae80550965b0853e61d12119780409dcdb0",
+   "outputLength": 21,
+   "nzcv": "0000",
+   "regs": "r0 = 0018 r1 = 001e r2 = 0000 r3 = 0000 r4 = 0000 fp = 0000 sp = 0000 lr = 0000",
+   "bstTailSha": "fbd160c869f72aaa3c7a926e98baad509276b770c5594ed93c18d14dd3377b7c"
+  }
+ }
+}
