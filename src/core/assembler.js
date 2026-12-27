@@ -71,6 +71,10 @@ const { isBinaryLiteralForm, parseBinaryLiteral } = require('../utils/binaryLite
 const REPORT_MULTI_ERRORS = false;
 
 class Assembler {
+  /**
+   * Makes an assembler with its instruction table built and every per-run field
+   * set to its empty value (see resetAssemblyState).
+   */
   constructor() {
     /**
      * Genuinely constant / built-once configuration. These are NOT per-run
@@ -91,6 +95,16 @@ class Assembler {
     this.resetAssemblyState();
   }
 
+  /**
+   * Builds the core mnemonic table from the rows of `INSTRUCTIONS` in src/core/isa.js,
+   * in their order. Each row's `form` picks its encoder; the row carries the opcode,
+   * eopcode, trap vector or condition code.
+   *
+   * @returns {object} Lowercase mnemonic → `{encoder, operandShape}`: the encoder
+   *   `(operands: string[]) => number|null`, bound to this instance, and the row's `shape`
+   *   (the operand shape shown in diagnostics). AssemblerPlus adds its mnemonics to
+   *   this table in its constructor.
+   */
   _buildCoreTable() {
     // One entry per row of INSTRUCTIONS (src/core/isa.js), in its order. The
     // row's form picks the encoder (resolved once, in CORE_TABLE_SPEC); the
@@ -116,8 +130,14 @@ class Assembler {
     }
   }
 
-  // Reset all per-run assembler state so the core logic can be reused
-  // without depending on a fresh class instance or any filesystem setup.
+  /**
+   * Clears all per-run state, so one instance can assemble several sources without
+   * a fresh instance or any file setup.
+   *
+   * Not cleared: `defaultLoadPoint` and `_instructionTable` (built once, not per-run);
+   * `onProgress` (assembleSource sets it on every call); `requestedOutputName`, the
+   * `-o` name lcc.js sets, which today survives a reset (issue #1749).
+   */
   resetAssemblyState() {
     this.symbolTable = {};
     this.locCtr = 0;
@@ -166,6 +186,12 @@ class Assembler {
     this.sourceMap = null;
   }
 
+  /**
+   * @param {string} message
+   * @param {number} [exitCode=1]
+   * @returns {AssemblerError} With an added `exitCode` property, which the CLI uses as
+   *   the process's exit code.
+   */
   createAssemblyError(message, exitCode = 1) {
     const error = new AssemblerError(message);
     error.exitCode = exitCode;
@@ -189,6 +215,17 @@ class Assembler {
     }
   }
 
+  /**
+   * Stops the assembly. When `throwOnAssemblyError` is true, throws
+   * `createAssemblyError(message, code)`. Otherwise calls `fatalExit(message, code)`,
+   * which ends the process with `code` and prints nothing (under Jest it throws a
+   * plain Error instead). Printing the error is the caller's job: `error()` and
+   * `unlocatedError()` print before calling this.
+   *
+   * @param {string} message
+   * @param {number} [code=1]
+   * @returns {never}
+   */
   abortAssembly(message, code = 1) {
     if (this.throwOnAssemblyError) {
       throw this.createAssemblyError(message, code);
@@ -197,8 +234,19 @@ class Assembler {
     fatalExit(message, code);
   }
 
-  // Capture the current in-memory assembly state in a structured result so
-  // callers can consume assembled output without depending on instance mutation.
+  /**
+   * Captures the current in-memory assembly state as a result object, so callers
+   * don't depend on reading the instance's fields. The symbol table, listing entries
+   * and words are copies.
+   *
+   * @param {object} [options]
+   * @param {boolean} [options.buildReports=false] Also build the `.lst`/`.bst` texts.
+   * @param {string} [options.userName] Required when `buildReports` is true.
+   * @param {boolean} [options.includeComments=false]
+   * @param {Date} [options.now]
+   * @returns {AssemblyResult}
+   * @throws {AssemblerError} When `buildReports` is true without `userName`.
+   */
   createAssemblyResult({ buildReports = false, userName, includeComments = false, now } = {}) {
     let reports = { lst: null, bst: null };
 
@@ -229,10 +277,14 @@ class Assembler {
     };
   }
 
-  // Emit a progress/banner line WITHOUT coupling the pure seam to the console.
-  // The CLI wrapper (main()) sets this.onProgress = console.log; in-process and
-  // browser callers leave it null, so assembleSource() produces no stdout noise.
-  // Keeps the "Starting assembly pass N" oracle-parity output on the CLI. (#1397)
+  /**
+   * Passes a progress line ("Starting assembly pass N") to `this.onProgress`, if
+   * set. The CLI's `main()` sets it to `console.log`, keeping the LCC-matching
+   * stdout; in-process and browser callers leave it null, so `assembleSource()`
+   * prints no progress lines (issue #1397).
+   *
+   * @param {string} message
+   */
   emitProgress(message) {
     if (typeof this.onProgress === 'function') {
       this.onProgress(message);
@@ -460,8 +512,15 @@ class Assembler {
     }
   }
 
-  // Build the listing/statistics file contents without writing them to disk.
-  // This lets tests and future wrappers verify output in memory.
+  /**
+   * Builds the `.lst` and `.bst` texts in memory without writing them, so tests and
+   * wrappers can check them. Delegates to src/utils/reportArtifacts.js.
+   *
+   * @param {string} userName Shown in the report header.
+   * @param {boolean} [includeComments=false]
+   * @param {Date} [now] Timestamp for the header (default: now).
+   * @returns {{lstContent: string, bstContent: string}}
+   */
   buildReportArtifacts(userName, includeComments = false, now) {
     return buildReportArtifacts({
       assembler: this,
@@ -472,6 +531,21 @@ class Assembler {
     });
   }
 
+  /**
+   * Serializes the assembled program in LCC's object format, used for both `.e`
+   * and `.o` files:
+   *
+   * 1. `o`, then `secondIntroHeader` if given (LCC+ passes `p`).
+   * 2. The header entries, sorted by address: `S` (start address, only after a
+   *    `.start`), a `G` per `.globl` label, an `E`/`e`/`V` per external reference
+   *    site, an `A` per address that needs adjusting. Each is its type letter and a
+   *    16-bit little-endian address; `G`/`E`/`e`/`V` then add the label and a 0 byte.
+   *    At equal addresses the order stays S, G, external, A.
+   * 3. `C`, then each word as 16-bit little-endian.
+   *
+   * @param {string} [secondIntroHeader='']
+   * @returns {Buffer[]}
+   */
   buildOutputFileChunks(secondIntroHeader = '') {
     const chunks = [Buffer.from('o', 'ascii')];
 
@@ -559,10 +633,27 @@ class Assembler {
     return chunks;
   }
 
+  /**
+   * @param {string} [secondIntroHeader=''] See buildOutputFileChunks.
+   * @returns {Buffer} The whole `.e`/`.o` file's bytes.
+   */
   toOutputBuffer(secondIntroHeader = '') {
     return Buffer.concat(this.buildOutputFileChunks(secondIntroHeader));
   }
 
+  /**
+   * The command-line entry point (`node src/core/assembler.js <file>`, and lcc.js
+   * after it sets `inputFileName` and the per-run fields on the instance).
+   *
+   * When `inputFileName` is unset, `args` must hold exactly one file name: none
+   * prints the usage to stdout and exits 0; more than one prints it to stderr and
+   * exits 1. An unreadable file prints `Cannot open input file <name>` and exits 1.
+   * Assembly errors end the process (`throwOnAssemblyError: false`). On success it
+   * writes the output file; for an object module it also prints `Output file <name>
+   * needs linking` and writes the `.lst`/`.bst` files.
+   *
+   * @param {string[]} [args=process.argv.slice(2)]
+   */
   main(args) {
     args = args || process.argv.slice(2);
 
@@ -627,6 +718,13 @@ class Assembler {
 
   }
 
+  /**
+   * Writes the output file (`outputFileName`) from buildOutputFileChunks. When the
+   * file can't be opened, prints `Cannot open output file <name>` and exits 1.
+   * AssemblerPlus overrides this to pass `p` and to require `.lccplus`.
+   *
+   * @param {string} [secondIntroHeader='']
+   */
   writeOutputFile(secondIntroHeader = '') {
     // Open the output file for writing
     try {
@@ -644,6 +742,15 @@ class Assembler {
     fs.closeSync(this.outFile);
   }  
 
+  /**
+   * Names the output file. With `-o <name>` from the CLI (`requestedOutputName`,
+   * issue #1669), the name given with `extension` in place of its own, as LCC does.
+   * Without it, the input file's name with its extension replaced.
+   *
+   * @param {string} inputFileName
+   * @param {string} extension Such as `.e` or `.o`.
+   * @returns {string}
+   */
   constructOutputFileName(inputFileName, extension) {
     // -o <name> from the CLI (#1669): LCC names the output after it, with the
     // extension replaced. Without -o: the input file's name, as before.
@@ -653,26 +760,45 @@ class Assembler {
     return constructSiblingFileName(inputFileName, extension);
   }
 
-  // validates that a label either starts at the beginning of a line
-  // or is terminated with a colon, or both
+  /**
+   * Whether a line starts with a label definition: its first token ends with `:`,
+   * or the line doesn't start with whitespace. So any word at column 0 is a label:
+   * an unindented `add r0, r1, 1` defines the label `add`.
+   *
+   * @param {string[]} tokens The line's tokens (at least one).
+   * @param {string} originalLine The line as written.
+   * @returns {boolean}
+   */
   isValidLabelDef(tokens, originalLine) {
     return (tokens[0].endsWith(':') || !this.isWhitespace(originalLine[0]));
   }
 
-  // validates that a label starts with a letter, _, $, or @, and is 
-  // (optionally) followed by letters, digits, _, $, or @
+  /**
+   * Whether `label` is a well-formed label: a letter, `_`, `$` or `@`, then any
+   * letters, digits, `_`, `$` or `@`.
+   *
+   * @param {string} label
+   * @returns {boolean}
+   */
   isValidLabel(label) {
     // Example pattern: starts with letter, _, $, @; followed by letters, digits, _, $, @
     return /^[A-Za-z_$@][A-Za-z0-9_$@]*$/.test(label);
   }
 
-  /*
-  * performPass currently handles multiple responsibilities:
-  * - Reading lines from the source file.
-  * - Tokenizing each line.
-  * - Handling labels, directives, and instructions.
-  * - Updating the location counter.
-  */
+  /**
+   * Runs one pass over `sourceLines`; `this.pass` (1 or 2) says which.
+   *
+   * For each line: checks its length, strips the comment (a `;` outside quotes),
+   * tokenizes it, and takes a label if isValidLabelDef says so (pass 1 records it in
+   * the symbol table; a second definition is `Duplicate label`). The next token,
+   * lowercased, is the mnemonic: one starting with `.` goes to handleDirective,
+   * anything else to handleInstruction. Pass 1 only advances the location counter;
+   * pass 2 writes the words and records a listing entry for every line.
+   *
+   * A location counter past 65536 reports `Program too big` and ends the pass. At
+   * the end of pass 2 it sets `programSize` and drops the last listing entry when
+   * that line is blank.
+   */
   performPass() {
     // At the beginning of Pass 1 capture where in locCtr-space code starts.
     // locCtr is always 0 here (reset before pass 1) so this equals defaultLoadPoint
@@ -813,6 +939,16 @@ class Assembler {
     }
   }
 
+  /**
+   * Loads a `.hex` file instead of assembling: each line, after removing its `;`
+   * comment and all whitespace, must be exactly 4 hex digits and gives one word.
+   * Blank and comment-only lines are skipped and get no listing entry. A bad line
+   * stops with `Error: line N in .hex file is not purely hexadecimal: "…"` or
+   * `… does not have exactly 4 nibbles: "…"`, where N counts every line. No words
+   * at all stops with `Empty file` (exit code 0). The start address is 0.
+   *
+   * Listing entries here have `macWord` (the word) and `comment`, not `codeWords`.
+   */
   parseHexFile() {
     this.outputBuffer = [];
     this.locCtr = 0;
@@ -885,6 +1021,12 @@ class Assembler {
     this.startLabel = null;    // No .start directive in raw hex files
   }
 
+  /**
+   * Loads a `.bin` file instead of assembling: each line, after removing its `;`
+   * comment and all whitespace, must be exactly 16 binary digits and gives one word.
+   * Otherwise the same as parseHexFile, with the messages `… is not purely binary`
+   * and `… does not have exactly 16 bits`.
+   */
   parseBinFile() {
     this.outputBuffer = [];     // Prepare output buffer
     this.locCtr = 0;
@@ -957,9 +1099,15 @@ class Assembler {
     this.startLabel = null;    // No .start directive in raw bin files
   } 
 
-  // Return the index of the line-comment ';' that is NOT inside a string or
-  // char literal, or -1 if the line has no comment. Mirrors tokenizeLine's
-  // string/escape tracking so comment-stripping and tokenizing agree (#1473).
+  /**
+   * Finds the `;` that starts the line's comment, skipping any `;` inside a string
+   * or char literal, so `.string "a;b"` keeps its semicolon as data, as LCC does
+   * (issue #1473). Tracks quotes and escapes the same way tokenizeLine does, so the
+   * two agree.
+   *
+   * @param {string} line
+   * @returns {number} Its index, or -1 when the line has no comment.
+   */
   findCommentIndex(line) {
     let inString = false;
     let stringDelimiter = '';
@@ -984,6 +1132,17 @@ class Assembler {
     return -1;
   }
 
+  /**
+   * Splits a line (its comment already removed) into tokens.
+   *
+   * Whitespace and commas separate tokens. A `:` ends its token and stays on it
+   * (`a:b` → `a:`, `b`); a `:` with nothing before it is dropped. A string or char
+   * literal, quotes and escapes included as written, is one token that ends at its
+   * closing quote: `.string "a, b;c"x` → `.string`, `"a, b;c"`, `x`.
+   *
+   * @param {string} line
+   * @returns {string[]}
+   */
   tokenizeLine(line) {
     let tokens = [];
     let currentToken = '';
@@ -1041,14 +1200,35 @@ class Assembler {
     return tokens;
   }  
 
+  /**
+   * @param {string} char
+   * @returns {boolean}
+   */
   isWhitespace(char) {
     return /\s/.test(char);
   }
 
+  /**
+   * Whether `str` starts and ends with a double quote, or starts and ends with a
+   * single quote (at least two characters).
+   *
+   * @param {string} str
+   * @returns {boolean}
+   */
   isStringLiteral(str) {
     return /^"(.*)"$/.test(str) || /^'(.*)'$/.test(str);
   }
 
+  /**
+   * Turns a string literal's content (without its quotes) into its characters.
+   *
+   * Escapes: `\n`, `\t`, `\r`, `\\` and `\"`. Any other escape, `\'` included
+   * (which char literals accept), reports `Unknown escape sequence: \<c>`. A
+   * backslash at the very end reports `Missing terminating quote`.
+   *
+   * @param {string} str
+   * @returns {string|null} null after an error, when errors don't stop the assembly.
+   */
   parseString(str) {
     let result = '';
     for (let i = 0; i < str.length; i++) {
@@ -1085,6 +1265,12 @@ class Assembler {
     return result;
   }
 
+  /**
+   * The directive names offered in `-v` "Did you mean" suggestions. AssemblerPlus
+   * adds `.lccplus`.
+   *
+   * @returns {string[]}
+   */
   _getValidDirectives() {
     return [
       '.start', '.org', '.orig', '.globl', '.global',
@@ -1093,6 +1279,27 @@ class Assembler {
     ];
   }
 
+  /**
+   * Handles one directive, in either pass.
+   *
+   * - `.start label`: sets the start label (resolved to an address after pass 1).
+   * - `.org`/`.orig n`: moves the location counter forward to `n` (0–0xFFFF); pass 2
+   *   fills the gap with zero words. Backward is `Backward address on .org`.
+   * - `.globl`/`.global label`, `.extern label`: mark the module as an object module
+   *   (`.o`); `.globl` exports the label and `.extern` declares it defined elsewhere.
+   * - `.blkw`/`.space`/`.zero n`: `n` zero words, 1 up to the space left. `n` is
+   *   decimal (read with `parseInt`, so `3abc` is 3, as in LCC 6.3 and 6.5) or `0b`
+   *   binary; `0x10` is `Bad number`.
+   * - `.fill`/`.word x`: one word, the value of a number, char, label or label±n
+   *   (also written with spaces around the sign). A local label records an `A`
+   *   entry; an external label records a `V` reference.
+   * - `.string`/`.stringz`/`.asciz "…"`: one word per character, then a 0 word.
+   *
+   * Anything else reports `Invalid operation` (with a suggestion under `-v`).
+   *
+   * @param {string} mnemonic The directive, with its leading `.`.
+   * @param {string[]} operands
+   */
   handleDirective(mnemonic, operands) {
     mnemonic = mnemonic.toLowerCase();
     switch (mnemonic) {
@@ -1321,6 +1528,16 @@ class Assembler {
     }
   }
 
+  /**
+   * Handles one instruction. Pass 1 only reserves its one word, so an unknown
+   * mnemonic is reported in pass 2 (`Invalid operation`, with a suggestion under
+   * `-v`). Pass 2 encodes it with the instruction table's encoder and writes the
+   * word, or a 0 word after a reported error, so pass-2 addresses always match the
+   * label values pass 1 recorded.
+   *
+   * @param {string} mnemonic
+   * @param {string[]} operands
+   */
   handleInstruction(mnemonic, operands) {
     if (this.pass === 1) {
       this.locCtr += 1;
@@ -1351,6 +1568,13 @@ class Assembler {
     this.locCtr += 1;
   }
 
+  /**
+   * In pass 2, appends `word & 0xFFFF` to the output and to the current listing
+   * entry's `codeWords`; in pass 1 does nothing. Does not move the location counter:
+   * callers do.
+   *
+   * @param {number} word
+   */
   writeMachineWord(word) {
     if (this.pass === 2) {
       this.outputBuffer.push(word & 0xFFFF); // Ensure 16-bit word
@@ -1360,7 +1584,14 @@ class Assembler {
     }
   }
 
-  // cmp sr1, sr2|imm5
+  /**
+   * `cmp sr1, sr2|imm5`: compares a register with a register or a number from -16
+   * to 15. A missing operand (`cmp r0`, `cmp r0,`) is `Missing operand`, as in
+   * LCC 6.3 and 6.5 (issue #1707).
+   *
+   * @param {string[]} operands
+   * @returns {number|null} The machine word, or null after a reported error.
+   */
   assembleCMP(operands) {
     let sr1 = this.getRegister(operands[0]);
     if (sr1 === null) {
@@ -1386,8 +1617,16 @@ class Assembler {
     return macword;
   }
 
-  // `label` or `label + N` written as three tokens (label, operator, number),
-  // starting at operands[i]: returns the label expression to evaluate.
+  /**
+   * Rejoins a label expression written as three tokens (`label + N`), starting at
+   * `operands[i]`. A label followed by an operator and no number is `Missing
+   * number`; a non-number third token is `Bad number`.
+   *
+   * @param {string[]} operands
+   * @param {number} i
+   * @returns {string} The label expression to evaluate (`operands[i]` alone when
+   *   there's nothing to join).
+   */
   joinLabelOffset(operands, i) {
     let label = operands[i];
     if (!this.isNumLiteral(operands[i]) && operands[i + 1] && operands[i + 2]) {
@@ -1404,7 +1643,16 @@ class Assembler {
     return label;
   }
 
-  // br / brz / ... label
+  /**
+   * `br`, `brz`, … `label`: a branch with a 9-bit offset from the next instruction
+   * (-256 to 255; otherwise `pcoffset9 out of range`). The target is a label, with
+   * an optional ±offset; a number is `Bad label`. For an external label the field
+   * holds only the offset, and an `e` reference is recorded (see externAddend).
+   *
+   * @param {string} mnemonic Selects the condition code.
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assembleBR(mnemonic, operands) {
     let macword = put('reg9', BRANCH_CODES[mnemonic.toLowerCase()]);
     if (operands[0] === null || operands[0] === undefined) {
@@ -1430,7 +1678,20 @@ class Assembler {
     return macword;
   }
 
-  // add / sub / and: dr, sr1, sr2|imm5
+  /**
+   * `add`/`sub`/`and dr, sr1, sr2|imm5`: the third operand is a register or a
+   * number from -16 to 15.
+   *
+   * The error wording differs by mnemonic, kept as it was (which one LCC uses is
+   * open in issue #1595): a missing first or second register is `Missing operand`
+   * for `and` and `Missing register` otherwise; only `add` rejects a missing third
+   * operand up front, while `sub` and `and` reach the number path with it and
+   * report `Bad number`.
+   *
+   * @param {object} row The mnemonic's row from isa.js.
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleAluThree(row, operands) {
     const m = row.mnemonic;
     let dr = this.getRegister(operands[0]);
@@ -1465,7 +1726,12 @@ class Assembler {
     return macword;
   }
 
-  // cea dr, imm5 = add dr, fp, imm5
+  /**
+   * `cea dr, imm5`: assembled as `add dr, fp, imm5`.
+   *
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleCEA(operands) {
     let dr = operands[0];
     let imm5op = operands[1];
@@ -1473,7 +1739,13 @@ class Assembler {
     return this.assembleAluThree(ISA_ROW.add, [dr, 'fp', imm5op]);
   }
 
-  // not / or / xor / sext / mul / div / rem: dr, sr
+  /**
+   * `not`/`or`/`xor`/`sext`/`mul`/`div`/`rem dr, sr`.
+   *
+   * @param {object} row The mnemonic's row from isa.js (opcode and eopcode).
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleRegPair(row, operands) {
     let dr = this.getRegister(operands[0]);
     let sr1 = this.getRegister(operands[1]);
@@ -1483,8 +1755,14 @@ class Assembler {
     return row.opcode | put('reg9', dr) | put('reg6', sr1) | (row.eop || 0);
   }
 
-  // srl / sra / sll / rol / ror: sr[, ct]. The count defaults to 1 and is masked
-  // to 4 bits, matching the oracle (#512).
+  /**
+   * `srl`/`sra`/`sll`/`rol`/`ror sr[, ct]`: the count defaults to 1. It isn't range
+   * checked; it's masked to 4 bits, as LCC does (issue #512).
+   *
+   * @param {object} row
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleShift(row, operands) {
     let sr = this.getRegister(operands[0]);
     if (sr === null) {
@@ -1496,7 +1774,13 @@ class Assembler {
     return row.opcode | put('reg9', sr) | put('ct', ct) | row.eop;
   }
 
-  // push sr / pop dr
+  /**
+   * `push sr` / `pop dr`.
+   *
+   * @param {object} row
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleStack(row, operands) {
     let r = this.getRegister(operands[0]);
     if (r === null) {
@@ -1505,7 +1789,19 @@ class Assembler {
     return row.opcode | put('reg9', r) | row.eop;
   }
 
-  // ld / st / lea: register, label (pc-relative 9-bit offset)
+  /**
+   * `ld`/`st`/`lea register, label`: a 9-bit offset from the next instruction
+   * (-256 to 255). The label may have a ±offset, also written as three tokens.
+   *
+   * An external label leaves only its offset in the field (see externAddend).
+   * Otherwise the three differ, kept as they were: `ld` and `st` report
+   * `pcoffset9 out of range for ld`/`for st`, and `lea` reports `pcoffset9 out of
+   * range`.
+   *
+   * @param {object} row
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assemblePcRel9(row, operands) {
     const m = row.mnemonic;
     let r = this.getRegister(operands[0]);
@@ -1567,7 +1863,15 @@ class Assembler {
     return parsed.offset;
   }
 
-  // bl / call / jsr label (pc-relative 11-bit offset)
+  /**
+   * `bl`/`call`/`jsr label`: an 11-bit offset from the next instruction (-1024 to
+   * 1023; otherwise `pcoffset11 out of range`). The operand must be a plain label,
+   * with no ±offset. For an external label the field is 0 and an `E` reference is
+   * recorded.
+   *
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assembleBL(operands) {
     let label = operands[0];
 
@@ -1596,7 +1900,14 @@ class Assembler {
     return OP_BL | put('bit11', 1) | put('pcoffset11', pcoffset11);
   }
 
-  // blr / jsrr / jmp: baser[, offset6]
+  /**
+   * `blr`/`jsrr`/`jmp baser[, offset6]`: the offset defaults to 0 and must be -32
+   * to 31. A missing register is `Missing operand`, as in LCC 6.3.
+   *
+   * @param {object} row
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleBaseOffset6(row, operands) {
     let baser = this.getRegister(operands[0]);
     if (baser === null) {
@@ -1612,7 +1923,14 @@ class Assembler {
     return row.opcode | put('reg6', baser) | put('offset6', offset6);
   }
 
-  // ldr / str: register, baser, offset6
+  /**
+   * `ldr`/`str register, baser[, offset6]`: the offset defaults to 0 (as
+   * docs/lcc-isa.md says) and must be -32 to 31.
+   *
+   * @param {object} row
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assembleMemOffset6(row, operands) {
     let r = this.getRegister(operands[0]);
     let baser = this.getRegister(operands[1]);
@@ -1625,7 +1943,12 @@ class Assembler {
     return row.opcode | put('reg9', r) | put('reg6', baser) | put('offset6', offset6);
   }
 
-  // ret[ offset6] = jmp lr, offset6
+  /**
+   * `ret[ offset6]`: assembled as `jmp lr, offset6`; the offset defaults to 0.
+   *
+   * @param {string[]} operands
+   * @returns {number}
+   */
   assembleRET(operands) {
     let baser = 7; // LR register
     let offset6 = 0;
@@ -1635,6 +1958,15 @@ class Assembler {
     return OP_JMP | put('reg6', baser) | put('offset6', offset6);
   }
 
+  /**
+   * `mov dr, sr|imm9`, `mvi dr, imm9`, `mvr dr, sr`. `mov` assembles as `mvr` for
+   * a register and as `mvi` for a number (-256 to 255); a missing number is
+   * `Missing number`.
+   *
+   * @param {string} mnemonic `mov`, `mvi` or `mvr`.
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assembleMOV(mnemonic, operands) {
     let dr = this.getRegister(operands[0]);
     if (dr === null) {
@@ -1685,6 +2017,14 @@ class Assembler {
     }
   }
 
+  /**
+   * A trap instruction with an optional register, r0 by default (`Bad register`
+   * for anything else). `halt` and `nl` take no operand and never reach here.
+   *
+   * @param {string[]} operands
+   * @param {number} trapVector From the mnemonic's row.
+   * @returns {number}
+   */
   assembleTrap(operands, trapVector) {
     let sr = 0; // Default to r0
     if (operands[0]) {
@@ -1698,6 +2038,17 @@ class Assembler {
   }
 
 
+  /**
+   * Reads a register operand: `r0`–`r7`, or `fp`, `sp`, `lr` (r5, r6, r7).
+   * Anything else is `Bad register` (with a suggestion under `-v`).
+   *
+   * Current behavior: uppercase `FP`/`SP`/`LR` pass the check (isRegister ignores
+   * case) but aren't mapped, so this returns NaN and the instruction encodes r0;
+   * LCC 6.3 and 6.5 read them as r5–r7 (issue #1748).
+   *
+   * @param {string|null|undefined} regStr
+   * @returns {number|null} The register number, or null when the operand is missing.
+   */
   getRegister(regStr) {
 
     if(regStr === null || regStr === undefined) {
@@ -1724,6 +2075,15 @@ class Assembler {
     return parseInt(regStr.substr(1), 10);
   }
 
+  /**
+   * Whether `str` has the form of a char literal: a single quote, a character or
+   * an escape pair, anything, then a closing single quote. Several characters are
+   * accepted here so parseCharLiteral can reject them with a clear message
+   * (issue #1475).
+   *
+   * @param {string} str
+   * @returns {boolean}
+   */
   isCharLiteral(str) {
     // A char literal is a single quote, at least one content unit (an escape
     // pair `\.` or a non-backslash, non-quote char), then a closing quote.
@@ -1733,15 +2093,31 @@ class Assembler {
     return match;
   }
 
-  // True if the operand looks like an attempted character literal that is not
-  // well-formed — i.e. it contains a single quote but isCharLiteral() rejects
-  // it (e.g. the '' / ' fragments left when the tokenizer splits a bare-quote
-  // literal like '''). Lets evaluateOperand emit 'malformed character literal'
-  // instead of the misleading 'Bad label'. lccjs parity deviation (#1482).
+  /**
+   * Whether an operand contains a single quote but isn't a well-formed char
+   * literal, such as the `''` and `'` pieces left when the tokenizer splits `'''`.
+   * Lets evaluateOperand say `malformed character literal` instead of a misleading
+   * `Bad label`, a documented lccjs deviation (issue #1482).
+   *
+   * @param {*} operand
+   * @returns {boolean}
+   */
   looksLikeMalformedCharLiteral(operand) {
     return typeof operand === 'string' && operand.includes("'") && !this.isCharLiteral(operand);
   }
 
+  /**
+   * The character code of a char literal: one character, or one of the escapes
+   * `\n`, `\t`, `\r`, `\\`, `\'`, `\"`.
+   *
+   * Any other escape reports `Invalid escape sequence` (LCC gives 0 silently, a
+   * documented deviation; issue #1476). Several characters report `Character
+   * literal must contain exactly one character` (LCC uses the first one, a
+   * documented deviation; issue #1482).
+   *
+   * @param {string} str
+   * @returns {number|null} null after an error, when errors don't stop the assembly.
+   */
   parseCharLiteral(str) {
     // Remove the single quotes
     let charContent = str.slice(1, -1);
@@ -1784,21 +2160,40 @@ class Assembler {
     }
   }
 
+  /**
+   * Whether the operand names a register; ignores case (see issue #1748).
+   *
+   * @param {*} regStr
+   * @returns {boolean}
+   */
   isRegister(regStr) {
     return /^(r[0-7]|fp|sp|lr)$/i.test(regStr);
   }
 
+  /**
+   * @param {*} op
+   * @returns {boolean} True for `+` and `-`.
+   */
   isOperator(op) {
     return op === '+' || op === '-';
   }
 
+  /**
+   * Splits `label`, `label+n` or `label - n` (`n` decimal or `0b` binary).
+   *
+   * @param {string} operand
+   * @returns {{label: string, offset: number, badBinaryOffset?: true}|null}
+   *   `offset` is 0 when there is none. A `0b` offset with a bad digit gives
+   *   `badBinaryOffset: true` and offset 0, without reporting it (evaluateOperand
+   *   does). null when `operand` isn't a label with an optional offset.
+   */
   parseLabelWithOffset(operand) {
     // This regex matches:
     //   1) A label: starting with letter, '_', '$', '@', followed by letters, digits, '_', '$', '@'
     //   2) An optional offset: a plus or minus sign, optional spaces, then digits
     //
     // Examples matched:
-    //   "myVar"          -> label = "myVar", offset = null
+    //   "myVar"          -> label = "myVar", offset = 0
     //   "myVar+2"        -> label = "myVar", offset = 2
     //   "myVar - 3"      -> label = "myVar", offset = -3
     //   "x+10"           -> label = "x", offset = 10
@@ -1835,6 +2230,16 @@ class Assembler {
     return { label, offset };
   }
 
+  /**
+   * Reads a number: a char literal, a `0b` binary literal (read as LCC 6.3/6.5 do;
+   * issue #1639), `0x`/`0X` hex, or else decimal with `parseInt`, which ignores
+   * trailing non-digits (`12abc` gives 12; LCC 6.3 and 6.5 also accept `mvi r0, 5x`
+   * as 5). `-0x5` gives -0 (decimal `parseInt` stops at the `x`; see issue #1700).
+   *
+   * @param {string|null|undefined} valueStr
+   * @returns {number|null} NaN when it isn't a number or the char literal is
+   *   invalid; null when `valueStr` is missing.
+   */
   parseNumber(valueStr) {
     let value;
 
@@ -1862,9 +2267,15 @@ class Assembler {
     return value;
   }
 
-  // Value of a 0b literal (see src/utils/binaryLiteral.js for LCC's rules). A bad
-  // digit is reported here with LCC's message; in multi-error mode the literal
-  // then counts as 0 so the caller does not add a second "Bad number" (#1639).
+  /**
+   * The value of a `0b` literal (LCC's rules are in src/utils/binaryLiteral.js).
+   * A bad digit reports `Bad bit in binary number`; when errors don't stop the
+   * assembly the literal then counts as 0, so callers don't add a second `Bad
+   * number` (issue #1639).
+   *
+   * @param {string} str
+   * @returns {number}
+   */
   binaryLiteralValue(str) {
     const parsed = parseBinaryLiteral(str);
     if (parsed.badBit) {
@@ -1874,6 +2285,18 @@ class Assembler {
     return parsed.value;
   }
 
+  /**
+   * Records one use of an `.extern` label, for the linker to fill in. Callers check
+   * `externLabels.has(label)` first. Every use site is recorded, not one per label:
+   * LCC's object format has one entry per use, and keeping only the first left
+   * later uses unfilled (issue #1474).
+   *
+   * Whether the label is defined anywhere is the linker's check, not this one's.
+   *
+   * @param {string} label
+   * @param {string} usageType `E`: an 11-bit `bl` offset; `e`: a 9-bit
+   *   offset; `V`: a whole `.word`.
+   */
   handleExternalReference(label, usageType) {
     // Records an external label reference for the linker to resolve.
     // Callers guard with `externLabels.has(label)` before calling here, so
@@ -2012,17 +2435,43 @@ class Assembler {
     }
   }  
 
+  /**
+   * Whether `str` is `0x` (lowercase x only) followed by hex digits.
+   *
+   * @param {string} str
+   * @returns {boolean}
+   */
   isValidHexNumber(str) {
     return /^0x[0-9A-Fa-f]+$/.test(str);
   }
 
-  // returns true if operand is either a char (which has an ascii value) 
-  // or a number (i.e. neither a string nor a label)
+  /**
+   * Whether an operand is a number or a char literal rather than a label: a char
+   * literal, anything JavaScript's `isNaN` treats as a number (so also `''` and
+   * `'  '`), `0x` hex, or `0b` binary.
+   *
+   * @param {*} operand
+   * @returns {boolean}
+   */
   isNumLiteral(operand) {
     return this.isCharLiteral(operand) || !isNaN(operand) || this.isValidHexNumber(operand) ||
       isBinaryLiteralForm(operand);
   }
 
+  /**
+   * Reads a number operand and checks it is in `min`..`max`. Not a number is `Bad
+   * number`; out of range is `<type> out of range`.
+   *
+   * A missing operand (null/undefined) returns null without reporting anything;
+   * callers report it.
+   *
+   * @param {string|null|undefined} valueStr
+   * @param {number} min
+   * @param {number} max
+   * @param {string} [type=''] Names the field in the range message, e.g. `imm5`.
+   * @param {string|null} [explainKey=null] The `--explain` entry for the range error.
+   * @returns {number|null}
+   */
   evaluateImmediate(valueStr, min, max, type='', explainKey=null) {
     let value = this.parseNumber(valueStr);
 
@@ -2039,8 +2488,13 @@ class Assembler {
     return value;
   }
 
-  // function which simply returns the value if it is a number.
-  // capped at 16 bits. Some instructions do not check for out of bounds numbers.
+  /**
+   * Reads a number operand with no range check, masked to 16 bits; some
+   * instructions don't check range. Not a number is `Bad number`.
+   *
+   * @param {string|null|undefined} valueStr
+   * @returns {number|null} null when the operand is missing.
+   */
   evaluateImmediateNaive(valueStr) {
     if(valueStr === null || valueStr === undefined) {
       return null;
@@ -2053,6 +2507,18 @@ class Assembler {
     return value & 0xFFFF;
   }
 
+  /**
+   * Reports an error that always stops the assembly.
+   *
+   * With `REPORT_MULTI_ERRORS` false (the current setting), `error()` already stops
+   * with exit code 1, so `code` has no effect: `failAssembly(msg, 0)` still gives
+   * exit code 1. With it true, `error()` doesn't stop, and this stops with `code`.
+   *
+   * @param {string} message
+   * @param {number} [code=1]
+   * @param {{found: string, expected: string}|null} [verboseContext=null]
+   * @param {string|null} [explainKey=null]
+   */
   failAssembly(message, code = 1, verboseContext = null, explainKey = null) {
     this.error(message, verboseContext, explainKey);
 
@@ -2061,11 +2527,21 @@ class Assembler {
     }
   }
 
-  // `explainKey` (optional) selects a --explain catalog entry appended after the
-  // diagnostic when explain mode is on. It is added last, so it composes with —
-  // and never replaces — a verbose suggestClosest "Did you mean?" suffix already
-  // baked into `message`. When explain mode is off (or the key is null) the
-  // returned string is byte-for-byte the pre-#1096 format.
+  /**
+   * Formats a located error: `Error on line N of <file>:`, the line, then the
+   * message. Under `-v`: an `[assembler]` prefix, the line indented, and a
+   * `found: …, expected: …` line when `verboseContext` is given. Under
+   * `--show-err-id`: `[<id>] ` after `Error `, the id being `id` or else the
+   * registry's id for the message (issues #1552, #1553). Under `--explain`: the
+   * `explainKey` entry last, so it never replaces a "Did you mean" already in
+   * `message`. With all three off, the text is unchanged from before issue #1096.
+   *
+   * @param {string} message
+   * @param {{found: string, expected: string}|null} [verboseContext=null]
+   * @param {string|null} [explainKey=null]
+   * @param {string|null} [id=null]
+   * @returns {string}
+   */
   formatAssemblerError(message, verboseContext = null, explainKey = null, id = null) {
     const explainBlock = this.explainModeOn ? formatExplanation(explainKey) : null;
     const explainClause = explainBlock ? `\n${explainBlock}` : '';
@@ -2084,10 +2560,15 @@ class Assembler {
     return `Error ${idClause}on line ${this.lineNum} of ${this.inputFileName}:\n${this.currentLine}\n${message}${explainClause}`;
   }
 
-  // An assembly error that belongs to no single source line (#1645): printed as
-  // the bare message (no "Error on line N of file:" header), with the same
-  // --show-err-id prefix and --explain block as located errors. Always stops
-  // assembly, like LCC 6.3 does for these.
+  /**
+   * Reports an error that belongs to no single line (issue #1645): prints the bare
+   * message (no `Error on line N` header), with the same `--show-err-id` prefix and
+   * `--explain` text as located errors, then always stops, as LCC 6.3 does.
+   *
+   * @param {string} message
+   * @param {string|null} [explainKey=null]
+   * @returns {never}
+   */
   unlocatedError(message, explainKey = null) {
     const resolvedId = lookupErrorId(message);
     const idClause = (this.showErrIdOn && resolvedId) ? `[${resolvedId}] ` : '';
@@ -2099,6 +2580,18 @@ class Assembler {
     this.abortAssembly(message, 1);
   }
 
+  /**
+   * Reports an error: formats it (formatAssemblerError), prints it to stderr,
+   * records it in `errors` and sets `errorFlag`. With `REPORT_MULTI_ERRORS` false
+   * (the current setting) it then stops the assembly with exit code 1, so only one
+   * error is reported, as LCC does. It prints even when the stop is a throw
+   * (issue #1727).
+   *
+   * @param {string} message
+   * @param {{found: string, expected: string}|null} [verboseContext=null]
+   * @param {string|null} [explainKey=null]
+   * @param {string|null} [id=null] Overrides the registry's id for the message.
+   */
   error(message, verboseContext = null, explainKey = null, id = null) {
     const errorMsg = this.formatAssemblerError(message, verboseContext, explainKey, id);
     console.error(errorMsg);
