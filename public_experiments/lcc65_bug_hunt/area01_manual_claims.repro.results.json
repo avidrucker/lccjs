@@ -1,0 +1,624 @@
+{
+ "meta": {
+  "generatedAt": "2026-12-27T04:33:51.840Z",
+  "tools": {
+   "lcc65": "/opt/cuh/lcc",
+   "lcc63": "/opt/cuh63/lcc",
+   "lccjs": "src/cli/lcc.js"
+  },
+  "lccjsCommit": "fe17839",
+  "cases": 15
+ },
+ "results": [
+  {
+   "id": "M01",
+   "claim": "#5 is decimal: add r0, r0, #5",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    mov r0, 0\n    add r0, r0, #5\n    dout r0\n    nl\n    halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n5\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "677 bytes",
+     "t.e": "6f4300d0251002f001f000f0",
+     "t.lst": "587 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n5\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "677 bytes",
+     "t.e": "6f4300d0251002f001f000f0",
+     "t.lst": "587 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 2 of t.a:\n    add r0, r0, #5\nBad number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "M05",
+   "claim": "plus and minus signs with decimal only: .word -0x5 should be rejected",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .word -0x5\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "560 bytes",
+     "t.e": "6f4300f0fbff",
+     "t.lst": "515 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "560 bytes",
+     "t.e": "6f4300f0fbff",
+     "t.lst": "515 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "555 bytes",
+     "t.e": "6f4300f00000",
+     "t.lst": "537 bytes"
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "claim": "plus and minus signs with decimal only: .word +0x5 should be rejected",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .word +0x5\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "560 bytes",
+     "t.e": "6f4300f00500",
+     "t.lst": "515 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "560 bytes",
+     "t.e": "6f4300f00500",
+     "t.lst": "515 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "555 bytes",
+     "t.e": "6f4300f00000",
+     "t.lst": "537 bytes"
+    }
+   }
+  },
+  {
+   "id": "M07",
+   "claim": "plus and minus signs with decimal only: .word -0b101 should be rejected",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .word -0b101\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "562 bytes",
+     "t.e": "6f4300f0fbff",
+     "t.lst": "517 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "562 bytes",
+     "t.e": "6f4300f0fbff",
+     "t.lst": "517 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "557 bytes",
+     "t.e": "6f4300f0fbff",
+     "t.lst": "539 bytes"
+    }
+   }
+  },
+  {
+   "id": "M08",
+   "claim": "plus and minus signs with decimal only: mov r0, -0x5 should be rejected",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    mov r0, -0x5\n    halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "562 bytes",
+     "t.e": "6f43fbd100f0",
+     "t.lst": "517 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n    mov r0, -0x5\nmov immediate value out of range\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "496 bytes",
+     "t.e": "6f43",
+     "t.lst": "481 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "557 bytes",
+     "t.e": "6f4300d000f0",
+     "t.lst": "539 bytes"
+    }
+   }
+  },
+  {
+   "id": "M09",
+   "claim": "plus and minus signs with decimal only: .word -'A' should be rejected",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .word -'A'\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 2 of t.a:\n    .word -'A'\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "426 bytes",
+     "t.e": "6f",
+     "t.lst": "426 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 2 of t.a:\n    .word -'A'\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "426 bytes",
+     "t.e": "6f",
+     "t.lst": "426 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 2 of t.a:\n    .word -'A'\nmalformed character literal\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "M11",
+   "claim": "# with sign: .word #-5",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .word #-5\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n    .word #-5\nBad number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "506 bytes",
+     "t.e": "6f4300f0",
+     "t.lst": "476 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n    .word #-5\nBad number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "506 bytes",
+     "t.e": "6f4300f0",
+     "t.lst": "476 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 2 of t.a:\n    .word #-5\nBad label\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "M12",
+   "claim": "embedded spaces not allowed in a binary constant in a .a file: .word 0b1010 0101",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .word 0b1010 0101\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "567 bytes",
+     "t.e": "6f4300f00a00",
+     "t.lst": "522 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "567 bytes",
+     "t.e": "6f4300f00a00",
+     "t.lst": "522 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "562 bytes",
+     "t.e": "6f4300f00a00",
+     "t.lst": "544 bytes"
+    }
+   }
+  },
+  {
+   "id": "M14",
+   "claim": ".org x3020 (the manual example spelling) pads to 0x3020",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .org x0010\n    .word 9\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 2 of t.a:\n    .org x0010\nBad number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 2 of t.a:\n    .org x0010\nBad number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\n",
+    "stderr": "Error on line 2 of t.a:\n    .org x0010\nInvalid number for .org directive\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "M17",
+   "claim": ".orig (named in the .org paragraph) is a directive",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    halt\n    .orig 0x10\n    .word 9\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "1003 bytes",
+     "t.e": "6f4300f00000000000000000000000000000000000000000000000000000000000000900",
+     "t.lst": "703 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "1003 bytes",
+     "t.e": "6f4300f00000000000000000000000000000000000000000000000000000000000000900",
+     "t.lst": "703 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "959 bytes",
+     "t.e": "6f4300f00000000000000000000000000000000000000000000000000000000000000900",
+     "t.lst": "806 bytes"
+    }
+   }
+  },
+  {
+   "id": "M20",
+   "claim": "\"trap 2\" is dout r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    mov r0, 7\n    trap 2\n    nl\n    halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n7\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "631 bytes",
+     "t.e": "6f4307d002f001f000f0",
+     "t.lst": "556 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n7\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "631 bytes",
+     "t.e": "6f4307d002f001f000f0",
+     "t.lst": "556 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 2 of t.a:\n    trap 2\nInvalid operation\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "M25",
+   "claim": "vectors b,c,d,e have mnemonics m, r, s, bp",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    m\n    r\n    s\n    bp\n    halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n0000: f00b\n0001: f00c\n0002: f00d\n0003: f00e\n0004: f000\npc = 0002  ir = f00d  NZCV = 0000\nr0 = 0000  r1 = 0000  r2 = 0000  r3 = 0000  \nr4 = 0000  fp = 0000  sp = 0000  lr = 0000  \nStack empty\nsoftware breakpoint\nhalt>>>  4:     halt\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "839 bytes",
+     "t.e": "6f430bf00cf00df00ef000f0",
+     "t.lst": "749 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n0000: f00b\n0001: f00c\n0002: f00d\n0003: f00e\n0004: f000\npc = 0002  ir = f00d  NZCV = 0000\nr0 = 0000  r1 = 0000  r2 = 0000  r3 = 0000  \nr4 = 0000  fp = 0000  sp = 0000  lr = 0000  \nStack empty\nsoftware breakpoint\nhalt>>>  4:     halt\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "839 bytes",
+     "t.e": "6f430bf00cf00df00ef000f0",
+     "t.lst": "749 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n0000: f00b\n0001: f00c\n0002: f00d\n0003: f00e\n0004: f000\npc = 0002  ir = f00d  NZCV = 0000\nr0 = 0000  r1 = 0000  r2 = 0000  r3 = 0000  \nr4 = 0000  fp = 0000  sp = 0000  lr = 0000  \nStack empty\nsoftware breakpoint\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "854 bytes",
+     "t.e": "6f430bf00cf00df00ef000f0",
+     "t.lst": "809 bytes"
+    }
+   }
+  },
+  {
+   "id": "M30",
+   "claim": ".globl is an alias of .global",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    .globl k\nk:  halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "571 bytes",
+     "t.e": "6f4700006b004300f0",
+     "t.lst": "526 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "571 bytes",
+     "t.e": "6f4700006b004300f0",
+     "t.lst": "526 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file t.o needs linking\nlst file = t.lst\nbst file = t.bst\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "197 bytes",
+     "t.lst": "188 bytes",
+     "t.o": "6f4700006b004300f0"
+    }
+   }
+  },
+  {
+   "id": "M30b",
+   "claim": "control for M30: .global k",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    .global k\nk:  halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file t.o needs linking\nlst file = t.lst\nbst file = t.bst\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "541 bytes",
+     "t.lst": "496 bytes",
+     "t.o": "6f4700006b004300f0"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file t.o needs linking\nlst file = t.lst\nbst file = t.bst\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "541 bytes",
+     "t.lst": "496 bytes",
+     "t.o": "6f4700006b004300f0"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file t.o needs linking\nlst file = t.lst\nbst file = t.bst\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "198 bytes",
+     "t.lst": "189 bytes",
+     "t.o": "6f4700006b004300f0"
+    }
+   }
+  },
+  {
+   "id": "M31",
+   "claim": "_start label gives the entry point",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "    mov r0, 1\n    dout r0\n    halt\n_start: mov r0, 2\n    dout r0\n    nl\n    halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n2\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "760 bytes",
+     "t.e": "6f5303004301d002f000f002d002f001f000f0",
+     "t.lst": "640 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n2\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "760 bytes",
+     "t.e": "6f5303004301d002f000f002d002f001f000f0",
+     "t.lst": "640 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n1\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "743 bytes",
+     "t.e": "6f4301d002f000f002d002f001f000f0",
+     "t.lst": "680 bytes"
+    }
+   }
+  }
+ ]
+}
