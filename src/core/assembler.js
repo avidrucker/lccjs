@@ -14,6 +14,7 @@ const path = require('path');
 const { buildReportArtifacts } = require('../utils/reportArtifacts');
 const {
   constructSiblingFileName,
+  lccOutputName,
   readTextInput,
   writeReportFiles,
 } = require('../utils/fileArtifacts');
@@ -581,6 +582,11 @@ class Assembler {
   }  
 
   constructOutputFileName(inputFileName, extension) {
+    // -o <name> from the CLI (#1669): LCC names the output after it, with the
+    // extension replaced. Without -o: the input file's name, as before.
+    if (this.requestedOutputName !== undefined) {
+      return lccOutputName(this.requestedOutputName, extension);
+    }
     return constructSiblingFileName(inputFileName, extension);
   }
 

@@ -97,7 +97,8 @@ describe('LCC Unit Tests', () => {
 
     lcc.main(['-o', 'custom.e', 'a.o']);
 
-    expect(lcc.outputFileName).toBe('custom.e');
+    // #1669: the -o name is kept as requested; the linker applies LCC's .e rule.
+    expect(lcc.requestedOutputName).toBe('custom.e');
     expect(lcc.linkObjectFiles).toHaveBeenCalledWith(['a.o']);
   });
 
@@ -135,16 +136,18 @@ describe('LCC Unit Tests', () => {
 
     lcc.parseArguments(['-o', 'custom.e', 'demoA.a']);
 
-    expect(lcc.outputFileName).toBe('custom.e');
+    expect(lcc.requestedOutputName).toBe('custom.e'); // #1669
     expect(lcc.args).toEqual(['demoA.a']);
   });
 
-  test('parseArguments() should reject missing output file names after -o', () => {
+  test('a missing name after -o is recorded at parse time and reported by main() (#1669)', () => {
     const lcc = new LCC();
+    lcc.parseArguments(['-o']);
+    expect(lcc.outputNameMissing).toBe(true);
 
-    expect(() => {
-      lcc.parseArguments(['-o']);
-    }).toThrow('Missing output file name after -o flag');
+    // console.log is already a jest spy (beforeAll in this file).
+    expect(() => new LCC().main(['-o'])).toThrow('Missing file name after -o');
+    expect(console.log).toHaveBeenCalledWith('Missing file name after -o'); // LCC's wording, on stdout
   });
 
   // ---------------------------------------------------------------------------

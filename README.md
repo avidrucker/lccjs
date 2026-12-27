@@ -93,7 +93,7 @@ node ./src/cli/lcc.js <infile> [options]
 | `-e` | Efficient mode (use with `-i`: forward-only stepping, lower memory) |
 | `-c` | Colorblind mode (use with `-i`: alternate ANSI palette) |
 | `-l<hex>` | Load point: load and run the program at that address (decimal with `-l#N`); bad values stop with `Bad load point specified` |
-| `-o <outfile>` | Output file name (for linking) |
+| `-o <outfile>` | Output file name (`-o out` or `-oout`; the extension becomes `.e`/`.o`); for `.e` input, the executable to run |
 | `-nostats` | Skip `.lst`/`.bst` report generation |
 | `-h` | Print help |
 

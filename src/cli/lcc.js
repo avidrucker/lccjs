@@ -14,7 +14,7 @@ const { loadTestSpec, loadFencedSpec } = require('../testrunner/specLoader');
 const { runTestSpec } = require('../testrunner/runner');
 const nameHandler = require('../utils/name.js');
 const { buildReportArtifacts } = require('../utils/reportArtifacts');
-const { constructSiblingFileName, writeReportFiles } = require('../utils/fileArtifacts');
+const { constructSiblingFileName, lccOutputName, writeReportFiles } = require('../utils/fileArtifacts');
 const { formatFlagDiagnostics } = require('../utils/flagDiagnostics');
 
 const newline = process.platform === 'win32' ? '\r\n' : '\n';
@@ -71,6 +71,18 @@ class LCC {
     if (this.options.testSpec !== undefined) {
       this.runTestMode(this.options.testSpec);
       return;
+    }
+
+    // -o with no name (#1669): LCC prints this on stdout and exits 1 before writing
+    // anything. When linking, its linker first lists the modules, then complains.
+    if (this.outputNameMissing) {
+      if (this.args.length > 0 && path.extname(this.args[0]).toLowerCase() === '.o') {
+        for (const f of this.args) console.log(`Linking ${f}`);
+        console.log('Missing output file name');
+        fatalExit('Missing output file name', 1);
+      }
+      console.log('Missing file name after -o');
+      fatalExit('Missing file name after -o', 1);
     }
 
     if (this.args.length === 0) {
@@ -135,8 +147,8 @@ class LCC {
     if (this.options.loadPoint !== undefined) {
       ilcc.options.loadPoint = this.options.loadPoint;
     }
-    if (this.outputFileName) {
-      ilcc.outputFileName = this.outputFileName;
+    if (this.requestedOutputName !== undefined) {
+      ilcc.outputFileName = this.requestedOutputName; // forwarded as given (#1669; ilcc: issue #1684)
     }
 
     // Forward inputBuffer (used in tests to simulate stdin)
@@ -159,7 +171,10 @@ class LCC {
     // Otherwise default to `link.e` in the CWD — matches oracle behavior.
     // If Charlie later prefers the output next to the first .o file, use:
     //   path.join(path.dirname(objectFiles[0]), 'link.e')
-    let outputFile = this.outputFileName || 'link.e';
+    // -o <name> (#1669): LCC always gives the linked program a .e extension.
+    let outputFile = this.requestedOutputName !== undefined
+      ? lccOutputName(this.requestedOutputName, '.e')
+      : 'link.e';
 
     // Create the Linker
     const linker = new Linker();
@@ -191,7 +206,14 @@ class LCC {
         this.executeFile(false, true); 
         break;
       case '.e':
-        this.outputFileName = infile;
+        // -o <name> (#1669): LCC loads and runs that executable instead; the
+        // reports keep the input's name.
+        this.outputFileName = this.requestedOutputName !== undefined
+          ? lccOutputName(this.requestedOutputName, '.e')
+          : infile;
+        if (this.requestedOutputName !== undefined && !fs.existsSync(this.outputFileName)) {
+          this.cannotOpenExecutable(this.outputFileName);
+        }
         this.executeFile(false);
         break;
       case '.o':
@@ -362,6 +384,23 @@ class LCC {
     console.log(`lcc.js Ver 0.1${newline}`);
   }
 
+  // `.e` input with -o naming a file that doesn't exist (#1669). LCC 6.3/6.5 print
+  // this on stdout, still write the input's .lst/.bst (0 instructions executed,
+  // program size 0), and exit 1.
+  cannotOpenExecutable(name) {
+    const message = `Cannot open executable file ${name}`;
+    console.log(message);
+    if (this.generateStats) {
+      const interpreter = new Interpreter();
+      interpreter.loadPoint = this.options.loadPoint || 0;
+      interpreter.memMax = interpreter.loadPoint - 1; // program size 0
+      this.interpreter = interpreter;
+      const { lstContent, bstContent } = this.buildReportArtifacts(false, false);
+      writeReportFiles(this.inputFileName, lstContent, bstContent);
+    }
+    fatalExit(message, 1);
+  }
+
   // A bad -l value (#1668): LCC 6.3/6.5 print this on stdout and exit 1 before
   // assembling anything. `shown` is the argument holding the value, or null when
   // `-l` was the last argument (then LCC prints the message with no suffix).
@@ -496,15 +535,19 @@ class LCC {
               const loadPoint = parseLoadPoint(value);
               if (loadPoint === null) this.badLoadPoint(shown);
               this.options.loadPoint = loadPoint;
-            } else if (arg === '-o') {
-              // Output file name
-              i++;
-              if (i < args.length) {
-                this.outputFileName = args[i];
+            } else if (arg.startsWith('-o')) {
+              // Output file name (#1669), as LCC 6.3/6.5 read it: attached (-oout.e)
+              // or the next argument, even one starting with '-'. The last -o wins.
+              // A missing name is reported once the mode is known (main()).
+              if (arg.length > 2) {
+                this.requestedOutputName = arg.slice(2);
+                this.outputNameMissing = false;
+              } else if (i + 1 < args.length) {
+                i++;
+                this.requestedOutputName = args[i];
+                this.outputNameMissing = false;
               } else {
-                // individual linking output should occur, but the final
-                // link.e file should not be created in this scenario
-                cliErrorExit('Missing output file name after -o flag', 1);
+                this.outputNameMissing = true;
               }
             } else {
               // Unknown flag — collect and warn at the end, don't abort (#1373).
@@ -546,6 +589,7 @@ class LCC {
 
     // Set input and output file names
     assembler.inputFileName = this.inputFileName;
+    assembler.requestedOutputName = this.requestedOutputName; // -o (#1669)
     assembler.outputFileName = this.outputFileName || this.constructOutputFileName(this.inputFileName);
 
     // Update this.outputFileName to match assembler's output
@@ -564,6 +608,9 @@ class LCC {
     } catch (error) {
       cliWrappedErrorExit(`Error assembling ${this.inputFileName}:`, error, 1);
     }
+
+    // The assembler decides the final name (.e or .o, -o applied, #1669); run that file.
+    this.outputFileName = assembler.outputFileName;
 
   }
 
@@ -624,7 +671,7 @@ class LCC {
       interpreter.memMax = interpreter.loadPoint + assembledWords - 1;
       if (this.generateStats) {
         const { lstContent, bstContent } = this.buildReportArtifacts(includeSourceCode, includeComments);
-        writeReportFiles(this.outputFileName, lstContent, bstContent);
+        writeReportFiles(this.inputFileName, lstContent, bstContent); // named after the input (#1669)
       }
       fatalExit('Memory overflow', 1);
     }
@@ -634,8 +681,8 @@ class LCC {
 
     if (this.generateStats) {
       // After execution, generate .lst and .bst files
-      lstFileName = constructSiblingFileName(this.outputFileName, '.lst');
-      bstFileName = constructSiblingFileName(this.outputFileName, '.bst');
+      lstFileName = constructSiblingFileName(this.inputFileName, '.lst');
+      bstFileName = constructSiblingFileName(this.inputFileName, '.bst');
 
       console.log(`lst file = ${lstFileName}`);
       console.log(`bst file = ${bstFileName}`);
@@ -663,7 +710,7 @@ class LCC {
       const { lstContent, bstContent } = this.buildReportArtifacts(includeSourceCode, includeComments);
 
       // Write the .lst and .bst files
-      writeReportFiles(this.outputFileName, lstContent, bstContent);
+      writeReportFiles(this.inputFileName, lstContent, bstContent); // named after the input (#1669)
     } else {
       // console.clear();
     }

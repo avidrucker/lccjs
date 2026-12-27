@@ -46,7 +46,19 @@ function writeReportFiles(baseInputFileName, lstContent, bstContent) {
   return { lstFileName, bstFileName };
 }
 
+// The file name LCC 6.3/6.5 use for `-o <name>` (#1669): the extension, if any, is
+// replaced by `ext` (.e for executables and linked programs, .o for object modules).
+// "out" -> out.e, "out.x" -> out.e, "a.b.c" -> a.b.e, "OUT.E" -> OUT.e, ".e" -> .e.
+// Only a dot after the last '/' counts as an extension.
+function lccOutputName(requested, ext) {
+  const slash = requested.lastIndexOf('/');
+  const dot = requested.lastIndexOf('.');
+  const base = dot > slash ? requested.slice(0, dot) : requested;
+  return base + ext;
+}
+
 module.exports = {
+  lccOutputName,
   constructSiblingFileName,
   readBinaryInput,
   readTextInput,

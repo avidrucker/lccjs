@@ -1,0 +1,846 @@
+[
+ {
+  "id": "a-none",
+  "args": "c.a",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-none",
+  "args": "c.a",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-none",
+  "args": "c.a",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-sep",
+  "args": "c.a -o out.e",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-sep",
+  "args": "c.a -o out.e",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-sep",
+  "args": "c.a -o out.e",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file out.e",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-attached",
+  "args": "c.a -oout.e",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-attached",
+  "args": "c.a -oout.e",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-attached",
+  "args": "c.a -oout.e",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "Flag {-oout.e} is not a known LCCjs flag.",
+  "created": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-before-input",
+  "args": "-o out.e c.a",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-before-input",
+  "args": "-o out.e c.a",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-before-input",
+  "args": "-o out.e c.a",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file out.e",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-noext",
+  "args": "c.a -o out",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-noext",
+  "args": "c.a -o out",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-noext",
+  "args": "c.a -o out",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file out",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-noext-attached",
+  "args": "c.a -oout",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-noext-attached",
+  "args": "c.a -oout",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-noext-attached",
+  "args": "c.a -oout",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "Flag {-oout} is not a known LCCjs flag.",
+  "created": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-otherext",
+  "args": "c.a -o out.x",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-otherext",
+  "args": "c.a -o out.x",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-otherext",
+  "args": "c.a -o out.x",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file out.x",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-twice",
+  "args": "c.a -o one.e -o two.e",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of two.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "two.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-twice",
+  "args": "c.a -o one.e -o two.e",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of two.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "two.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-twice",
+  "args": "c.a -o one.e -o two.e",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file two.e",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-missing",
+  "args": "c.a -o",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Missing file name after -o",
+  "stderr": "",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "a-missing",
+  "args": "c.a -o",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Missing file name after -o",
+  "stderr": "",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "a-missing",
+  "args": "c.a -o",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Missing output file name after -o flag",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "a-missing-before",
+  "args": "-o c.a",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "a-missing-before",
+  "args": "-o c.a",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "a-missing-before",
+  "args": "-o c.a",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "No input file specified.",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "a-flag-as-name",
+  "args": "c.a -o -r",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of -r.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "-r.e",
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-flag-as-name",
+  "args": "c.a -o -r",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of -r.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "-r.e",
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-flag-as-name",
+  "args": "c.a -o -r",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file -r",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-with-r",
+  "args": "c.a -o out.e -r",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5\n\n\n-------------------------------------------- Register display\npc = 0004  ir = 0000  NZCV = 0000\nr0 = 0005  r1 = 0000  r2 = 0000  r3 = 0000  \nr4 = 0000  fp = 0000  sp = 0000  lr = 0000  \n------------------------------------- End of register display",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-with-r",
+  "args": "c.a -o out.e -r",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of out.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5\n\n\n-------------------------------------------- Register display\npc = 0004  ir = 0000  NZCV = 0000\nr0 = 0005  r1 = 0000  r2 = 0000  r3 = 0000  \nr4 = 0000  fp = 0000  sp = 0000  lr = 0000  \n------------------------------------- End of register display",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst",
+   "out.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "a-with-r",
+  "args": "c.a -o out.e -r",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2",
+  "stderr": "Cannot open input file out.e",
+  "created": [
+   "c.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "e-sep",
+  "args": "c.e -o out.e",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Cannot open executable file out.e",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "e-sep",
+  "args": "c.e -o out.e",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Cannot open executable file out.e",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "e-sep",
+  "args": "c.e -o out.e",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "e-attached",
+  "args": "c.e -oout.e",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Cannot open executable file out.e",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "e-attached",
+  "args": "c.e -oout.e",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Cannot open executable file out.e",
+  "stderr": "",
+  "created": [
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "e-attached",
+  "args": "c.e -oout.e",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting interpretation of c.e\nlst file = c.lst\nbst file = c.bst\n====================================================== Output\n5",
+  "stderr": "Flag {-oout.e} is not a known LCCjs flag.",
+  "created": [
+   "c.bst",
+   "c.lst"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-none",
+  "args": "m2.a",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file m2.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "m2.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-none",
+  "args": "m2.a",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file m2.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "m2.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-none",
+  "args": "m2.a",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file m2.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "m2.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-sep",
+  "args": "m2.a -o out.o",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file out.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "out.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-sep",
+  "args": "m2.a -o out.o",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file out.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "out.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-sep",
+  "args": "m2.a -o out.o",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file m2.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "m2.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-attached",
+  "args": "m2.a -oout.o",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file out.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "out.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-attached",
+  "args": "m2.a -oout.o",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file out.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "out.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "obj-attached",
+  "args": "m2.a -oout.o",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nOutput file m2.o needs linking\nlst file = m2.lst\nbst file = m2.bst",
+  "stderr": "Flag {-oout.o} is not a known LCCjs flag.",
+  "created": [
+   "m2.bst",
+   "m2.lst",
+   "m2.o"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-none",
+  "args": "m1.o m2.o",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file link.e",
+  "stderr": "",
+  "created": [
+   "link.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-none",
+  "args": "m1.o m2.o",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file link.e",
+  "stderr": "",
+  "created": [
+   "link.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-none",
+  "args": "m1.o m2.o",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file link.e",
+  "stderr": "",
+  "created": [
+   "link.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-sep",
+  "args": "m1.o m2.o -o prog.e",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-sep",
+  "args": "m1.o m2.o -o prog.e",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-sep",
+  "args": "m1.o m2.o -o prog.e",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-attached",
+  "args": "m1.o m2.o -oprog.e",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-attached",
+  "args": "m1.o m2.o -oprog.e",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-attached",
+  "args": "m1.o m2.o -oprog.e",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file link.e",
+  "stderr": "Flag {-oprog.e} is not a known LCCjs flag.",
+  "created": [
+   "link.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-noext",
+  "args": "m1.o m2.o -o prog",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-noext",
+  "args": "m1.o m2.o -o prog",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog.e",
+  "stderr": "",
+  "created": [
+   "prog.e"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-noext",
+  "args": "m1.o m2.o -o prog",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "Linking m1.o\nLinking m2.o\nCreating executable file prog",
+  "stderr": "",
+  "created": [
+   "prog"
+  ],
+  "changed": []
+ },
+ {
+  "id": "link-missing",
+  "args": "m1.o m2.o -o",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Linking m1.o\nLinking m2.o\nMissing output file name",
+  "stderr": "",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "link-missing",
+  "args": "m1.o m2.o -o",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Linking m1.o\nLinking m2.o\nMissing output file name",
+  "stderr": "",
+  "created": [],
+  "changed": []
+ },
+ {
+  "id": "link-missing",
+  "args": "m1.o m2.o -o",
+  "tool": "lccjs",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Missing output file name after -o flag",
+  "created": [],
+  "changed": []
+ }
+]
