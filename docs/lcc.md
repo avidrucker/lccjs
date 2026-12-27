@@ -87,7 +87,10 @@ Current preserved behavior:
 - `-nostats`
 - `-h`
 - `-o <outfile>`
-- `-l<hexloadpoint>`
+- `-l<hexloadpoint>`: load and run the program at that address, like LCC 6.3/6.5 (#1668, #1687).
+  - **Value:** hex by default; decimal after `#` (`-l#256`). `-L` also works, and `-l 100` takes the next argument.
+  - **Relocation:** words marked as addresses (`A` header entries, e.g. `.word label`) get the load point added.
+  - **Errors:** a value with no digits, below 0 or above `ffff` prints `Bad load point specified: <arg>` and exits 1 before anything is written. A program that doesn't fit below `ffff` prints `Memory overflow` and exits 1.
 - `--plain-core` — run every instruction through the readable reference `step()` loop instead of the fast core (`src/core/fastcore.js`). Results are identical; it is slower. Useful for teaching, and for ruling out the fast core when investigating a bug (#1650).
 
 > **Two debuggers, mutually exclusive:** `-d` and `-i` enter *different* debuggers

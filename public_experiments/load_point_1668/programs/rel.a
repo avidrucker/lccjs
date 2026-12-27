@@ -1,0 +1,13 @@
+    ld r1, p
+    ldr r0, r1, 0
+    dout r0
+    nl
+    mov r0, r1
+    dout r0
+    nl
+    lea r0, x
+    dout r0
+    nl
+    halt
+x:  .word 7
+p:  .word x

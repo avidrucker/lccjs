@@ -1,0 +1,4156 @@
+[
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "(none)",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "(none)",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "(none)",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "(none)",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "(none)",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "(none)",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lff",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lff",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lff",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lff",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lff",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lff",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFF",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFF",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFF",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFF",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l0100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l0100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l0100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l0100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l0100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l0100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#256",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#256",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#256",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#256",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#256",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#256",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lzz",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lzz",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lzz",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lzz",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lzz",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lzz",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l1z",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l1z",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l1z",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l1z",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l1z",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l1z",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#abc",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#abc",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#abc",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#abc",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#abc",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#abc",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l-1",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l-1",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l-1",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l-1",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l-1",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l-1",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l10000",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l10000",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l10000",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l10000",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l10000",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l10000",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#65536",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#65536",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l#65536",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#65536",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#65536",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l#65536",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFF",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFF",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFF",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFF",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF2",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF2",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF2",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF2",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF2",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF2",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF3",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF3",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFF3",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF3",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF3",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFF3",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFA",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFA",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFA",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFA",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFA",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFA",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFB",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFB",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFB",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFB",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFB",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFB",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFC",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFC",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-lFFFC",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFC",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFC",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-lFFFC",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l 100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l 100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l 100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l 100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l 100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l 100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l100 -l200",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l100 -l200",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".a",
+  "flags": "-l100 -l200",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.e",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l100 -l200",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l100 -l200",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "c.a",
+  "input": ".e",
+  "flags": "-l100 -l200",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "5",
+  "stderr": "",
+  "written": [
+   "c.bst",
+   "c.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "(none)",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "(none)",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "(none)",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "(none)",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "(none)",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "(none)",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lff",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lff",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lff",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lff",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lff",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lff",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFF",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFF",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFF",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFF",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 266 | 266",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ff (hex) 255 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l0100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l0100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l0100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l0100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l0100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l0100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#256",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#256",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#256",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#256",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#256",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#256",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lzz",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lzz",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lzz",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lzz",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lzz",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -lzz",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lzz",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l1z",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 12 | 12",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l1z",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 12 | 12",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l1z",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l1z",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 12 | 12",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l1z",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 12 | 12",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 1 (hex) 1 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l1z",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#abc",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#abc",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#abc",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#abc",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#abc",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#abc",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#abc",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l-1",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l-1",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l-1",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l-1",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l-1",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l-1",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l-1",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l10000",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l10000",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l10000",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l10000",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l10000",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l10000",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l10000",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#65536",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#65536",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l#65536",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#65536",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#65536",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Bad load point specified: -l#65536",
+  "stderr": "",
+  "written": [],
+  "bstLoadPoint": null
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l#65536",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFF",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFF",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFF",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFF",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = ffff (hex) 65535 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFF",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | -5 | -5",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | -5 | -5",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF0",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | -5 | -5",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF0",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | -5 | -5",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff0 (hex) 65520 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF0",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF2",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | -3 | -3",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF2",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | -3 | -3",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF2",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF2",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | -3 | -3",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF2",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | -3 | -3",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff2 (hex) 65522 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF2",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF3",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF3",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFF3",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF3",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF3",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fff3 (hex) 65523 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFF3",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFA",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFA",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFA",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFA",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFA",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffa (hex) 65530 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFA",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFB",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFB",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFB",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFB",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFB",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffb (hex) 65531 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFB",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFC",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFC",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-lFFFC",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFC",
+  "tool": "lcc63",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFC",
+  "tool": "lcc65",
+  "exit": 1,
+  "stdout": "Memory overflow",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = fffc (hex) 65532 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-lFFFC",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l 100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l 100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l 100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l 100",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l 100",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 267 | 267",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 100 (hex) 256 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l 100",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l100 -l200",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 523 | 523",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l100 -l200",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 523 | 523",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".a",
+  "flags": "-l100 -l200",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.e",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l100 -l200",
+  "tool": "lcc63",
+  "exit": 0,
+  "stdout": "7 | 523 | 523",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l100 -l200",
+  "tool": "lcc65",
+  "exit": 0,
+  "stdout": "7 | 523 | 523",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 200 (hex) 512 (dec)"
+ },
+ {
+  "prog": "rel.a",
+  "input": ".e",
+  "flags": "-l100 -l200",
+  "tool": "lccjs",
+  "exit": 0,
+  "stdout": "7 | 11 | 11",
+  "stderr": "",
+  "written": [
+   "rel.bst",
+   "rel.lst"
+  ],
+  "bstLoadPoint": "Load point = 0 (hex) 0 (dec)"
+ }
+]

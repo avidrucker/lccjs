@@ -8,7 +8,8 @@ const Assembler = require('../core/assembler');
 const Interpreter = require('../core/interpreter');
 const Linker = require('../core/linker');
 const ILCC = require('../interactive/ilcc');
-const { LinkerError, TestSpecError, TestRunnerError } = require('../utils/errors');
+const { LinkerError, TestSpecError, TestRunnerError, MemoryOverflowError } = require('../utils/errors');
+const { parseLoadPoint } = require('../utils/loadPoint');
 const { loadTestSpec, loadFencedSpec } = require('../testrunner/specLoader');
 const { runTestSpec } = require('../testrunner/runner');
 const nameHandler = require('../utils/name.js');
@@ -361,6 +362,15 @@ class LCC {
     console.log(`lcc.js Ver 0.1${newline}`);
   }
 
+  // A bad -l value (#1668): LCC 6.3/6.5 print this on stdout and exit 1 before
+  // assembling anything. `shown` is the argument holding the value, or null when
+  // `-l` was the last argument (then LCC prints the message with no suffix).
+  badLoadPoint(shown) {
+    const message = shown === null ? 'Bad load point specified' : `Bad load point specified: ${shown}`;
+    console.log(message);
+    fatalExit(message, 1);
+  }
+
   parseArguments(args) {
     // Collected during the loop, reported once at the end as non-blocking
     // warnings (#1373): unknown flags, not-yet-implemented flags, and known
@@ -471,9 +481,21 @@ class LCC {
               // -ms<N> short form of --max-steps (instruction cap, #1350).
               const cap = parseInt(arg.substr(3), 10);
               if (!isNaN(cap)) this.options.maxSteps = cap;
-            } else if (arg.startsWith('-l')) {
-              // Load point
-              this.options.loadPoint = parseInt(arg.substr(2), 16);
+            } else if (/^-[lL]/.test(arg)) {
+              // Load point (#1668): hex, or decimal after '#'; `-l` alone takes the
+              // next argument. A bad value stops with LCC's message before anything
+              // is assembled or written.
+              let value = arg.slice(2);
+              let shown = arg;
+              if (value === '') {
+                if (i + 1 >= args.length) this.badLoadPoint(null);
+                i++;
+                value = args[i];
+                shown = args[i];
+              }
+              const loadPoint = parseLoadPoint(value);
+              if (loadPoint === null) this.badLoadPoint(shown);
+              this.options.loadPoint = loadPoint;
             } else if (arg === '-o') {
               // Output file name
               i++;
@@ -585,8 +607,27 @@ class LCC {
     // Store the interpreter instance
     this.interpreter = interpreter;
 
-    // Load the executable file
-    interpreter.loadExecutableFile(this.outputFileName);
+    // -l load point (#1687): load, relocate and start there.
+    interpreter.loadPoint = this.options.loadPoint || 0;
+
+    // Load the executable file. A program that doesn't fit at the load point:
+    // LCC prints "Memory overflow" on stdout, still writes the reports, exits 1 (#1668).
+    try {
+      interpreter.loadExecutableFile(this.outputFileName);
+    } catch (error) {
+      if (!(error instanceof MemoryOverflowError)) throw error;
+      console.log('Memory overflow');
+      // Nothing was loaded. Report what LCC does: program size = the assembled size
+      // for .a input, 0 for .e input; 0 instructions executed.
+      const assembledWords = (includeSourceCode && this.assembler && this.assembler.outputBuffer)
+        ? this.assembler.outputBuffer.length : 0;
+      interpreter.memMax = interpreter.loadPoint + assembledWords - 1;
+      if (this.generateStats) {
+        const { lstContent, bstContent } = this.buildReportArtifacts(includeSourceCode, includeComments);
+        writeReportFiles(this.outputFileName, lstContent, bstContent);
+      }
+      fatalExit('Memory overflow', 1);
+    }
 
     let lstFileName;
     let bstFileName;
