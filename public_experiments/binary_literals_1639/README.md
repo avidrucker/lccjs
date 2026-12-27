@@ -2,7 +2,7 @@
 
 _Audience: contributors · Tier: reference_
 
-LCC 6.3 and 6.5 accept `0b` binary literals, though neither manual mentions them. These probes map how they behave, so that lccjs can match.
+LCC 6.3 and 6.5 accept `0b` binary literals. Both manuals document the prefix and the zero-extension to 16 bits (`lcc.txt`, "Constants in assembly language programs"); an earlier version of this README wrongly said they don't (#1704). These probes map the details the manuals leave out, so that lccjs can match.
 
 ## Files
 
