@@ -1,0 +1,7 @@
+    .extern k
+    ld r0, kp
+    ldr r0, r0, 0
+    dout r0
+    nl
+    halt
+kp: .word k
