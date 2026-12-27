@@ -1,0 +1,653 @@
+{
+  "_doc": "Known sites that report an error without an ID, each with the ticket that will give it one (issue #1738). Keys: \"file | kind | message\" (no line numbers). Remove an entry when its site gets an ID; never add one without a ticket.",
+  "gaps": {
+    "src/cli/lcc.js | cliErrorExit | (built at run time)": {
+      "count": 2,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | cliErrorExit | Invalid --max-steps value: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | cliErrorExit | Missing spec path after --test": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | cliErrorExit | Missing value after --max-steps": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | cliErrorExit | No input file specified.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | ${…} test case(s) failed": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | (built at run time)": {
+      "count": 2,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | Memory overflow": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | Missing file name after -o": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | Missing output file name": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | No input file specified. Printing help message.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/cli/lcc.js | fatalExit | Printing help message after -h flag used.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | (built at run time)": {
+      "count": 3,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Empty file": {
+      "count": 3,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Error: .ap files are not supported by assembler.js - Did you mean to use assemblerPlus.js?": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Error: line ${…} in .bin file does not have exactly 16 bits: \"${…}\"": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Error: line ${…} in .bin file is not purely binary: \"${…}\"": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Error: line ${…} in .hex file does not have exactly 4 nibbles: \"${…}\"": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Error: line ${…} in .hex file is not purely hexadecimal: \"${…}\"": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Errors encountered during Pass 1.": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Errors encountered during Pass 2.": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Line exceeds maximum length of 300 characters": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.abortAssembly | Unsupported file type": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.createAssemblyError | (built at run time)": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.createAssemblyError | userName is required when buildReports is true": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.error | ${…} out of range": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.error | (built at run time)": {
+      "count": 3,
+      "issue": 1743
+    },
+    "src/core/assembler.js | assembler this.failAssembly | (built at run time)": {
+      "count": 2,
+      "issue": 1743
+    },
+    "src/core/assembler.js | cliErrorExit | Cannot open input file ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/assembler.js | cliErrorExit | Cannot open output file ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/assembler.js | cliErrorExit | Usage: assembler.js <input filename>": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/assembler.js | console.error | (built at run time)": {
+      "count": 2,
+      "issue": 1743
+    },
+    "src/core/assembler.js | fatalExit | (built at run time)": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/assembler.js | fatalExit | Usage: assembler.js <input filename>": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/assembler.js | new AssemblerError | (built at run time)": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | cliErrorExit | ${…} is not in lcc format": {
+      "count": 2,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Cannot open input file ${…}": {
+      "count": 2,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Error: --max-steps requires a value": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Error: -L option requires a value": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Invalid --max-steps value: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Invalid load point value: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | No input file specified.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Unexpected argument: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Unsupported file type for interpreter.js (expected .e)": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | cliErrorExit | Usage: node interpreter.js <input filename> [options]": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/interpreter.js | console.error | (built at run time)": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | console.error | Error on line 0 of ${…}": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | console.error | Possible infinite loop": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | console.error | [interpreter] ${…} ${…}${…}": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | new InterpreterRuntimeError | (built at run time)": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | new InterpreterRuntimeError | userName is required when buildReports is true": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/interpreter.js | new MemoryOverflowError | Memory overflow": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/core/linker.js | cliErrorExit | Error: No input object modules specified": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/linker.js | cliErrorExit | Missing output file name after -o": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/linker.js | cliErrorExit | Usage: node linker.js [-o outputfile.e] <object module 1> <object module 2> ...": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/linker.js | console.error | (built at run time)": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/core/linker.js | new LinkerError | (built at run time)": {
+      "count": 1,
+      "issue": 1743
+    },
+    "src/extra/disassembler.js | fatalExit | Cannot open file ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/disassembler.js | fatalExit | Invalid file signature": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/disassembler.js | fatalExit | Invalid file: ${…} entry label has no null terminator": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/disassembler.js | fatalExit | Unexpected end of file while reading start address": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/disassembler.js | fatalExit | Unknown header entry type: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/disassembler.js | fatalExit | Usage: node disassembler.js <filename>": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/linkerStepsPrinter.js | cliErrorExit | Error: No input object modules specified": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/linkerStepsPrinter.js | cliErrorExit | Missing output file name after -o": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/linkerStepsPrinter.js | cliErrorExit | Usage: node linkerStepsPrinter.js [-o outputfile.e] <object module 1> <object module 2> ...": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/extra/linkerStepsPrinter.js | console.error | Linker Error: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | cliErrorExit | Error assembling ${…}: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | cliErrorExit | Invalid --max-steps value: ${…}": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | cliErrorExit | Missing output file name after -o flag": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | cliErrorExit | Missing value after --max-steps": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | cliErrorExit | No input file specified.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | fatalExit | No input file specified.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/interactive/ilcc.js | fatalExit | Printing help message after -h flag used.": {
+      "count": 1,
+      "issue": 1742
+    },
+    "src/plus/assemblerplus.js | assembler this.error | Missing sound operand": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | assembler this.error | sound operand must be a register or slot number": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | assembler this.error | sound slot out of range": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | console.error | Cannot open input file ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | console.error | Empty file": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | console.error | Missing .lccplus directive. Add \".lccplus\" near the top of your .ap source file.": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | console.error | Unsupported file type (LCC+ only handles .ap files)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | console.error | Usage: assemblerplus.js <input filename>": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Cannot open input file ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Empty file": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Errors encountered during Pass 1": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Errors encountered during Pass 2": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Missing .lccplus directive": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Undefined label": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Unsupported file type (LCC+ only handles .ap files)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/assemblerplus.js | fatalExit | Usage: assemblerplus.js <input filename>": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | ${…} is not in LCC+ format (missing 'op')": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | (built at run time)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Bad command line switch: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Cannot open input file ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Error: -L option requires a value": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Invalid load point value: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | No input file specified.": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Unexpected argument: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Unsupported file type for LCC+ (expected .ep)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | Usage: node interpreterplus.js <input filename> [options]": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | console.error | [interpreter] ${…} ${…}${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | (built at run time)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Bad command line switch: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Cannot open input file ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Error: -L option requires a value": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Invalid load point value: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | No input file specified.": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Not an LCC+ .ep file": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Unexpected argument: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Unsupported file type": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | Usage: node interpreterplus.js <input filename> [options]": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | fatalExit | breakpoint hit off-TTY": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | new InvalidExecutableFormatError | Incomplete A entry in header": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | new InvalidExecutableFormatError | Incomplete G entry in header": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | new InvalidExecutableFormatError | Incomplete start address in header": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | new InvalidExecutableFormatError | Invalid file signature: missing \"o\"": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | new InvalidExecutableFormatError | Invalid file signature: missing \"p\"": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/interpreterplus.js | new InvalidExecutableFormatError | Unknown header entry: '${…}'": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/lccplus.js | console.error | Unknown flag: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/lccplus.js | console.error | Unsupported file type for lccplus (expected .ap or .ep)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/lccplus.js | console.error | Usage: lccplus.js <input file (.ap or .ep)> [-v|--verbose] [--explain] [--play]": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/lccplus.js | fatalExit | No input file specified.": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/lccplus.js | fatalExit | Unknown flag: ${…}": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/plus/lccplus.js | fatalExit | Unsupported file type for lccplus (expected .ap or .ep)": {
+      "count": 1,
+      "issue": 1744
+    },
+    "src/testrunner/runner.js | new TestRunnerError | Test-runner program not found: ${…}": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | \"exit:\" must be an integer in ${…} (got: ${…}).": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | \"timeout:\" must be a positive number in ${…} (got: ${…}).": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} \"exit_code\" must be an integer.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} \"name\" must be a string.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} \"timeout_sec\" must be a positive number.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} is missing a string \"expected_output\" field.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} is missing a string \"input\" field.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} is missing its \"--- end ---\" delimiter.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} is missing its \"--- expected ---\" block.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} is missing its \"--- input ---\" block.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} must be an object.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | ${…} reached \"--- end ---\" before \"--- expected ---\".": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Expected \"exit:\", \"timeout:\", or \"--- input ---\" in ${…} (got: ${…}).": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Expected a \"test:\" line to start a test case (got: ${…}).": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Fenced test spec \"program:\" header has no value.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Fenced test spec is empty.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Fenced test spec must be a string or Buffer.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Fenced test spec must begin with a \"program:\" header (got: ${…}).": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Fenced test spec must contain at least one test case.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Malformed test spec JSON: ${…}": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Test spec \"tests\" must be an array of test cases.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Test spec \"tests\" must contain at least one test case.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Test spec is missing a string \"program\" field.": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Test spec must be a JSON object with \"program\" and \"tests\".": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/testrunner/specLoader.js | new TestSpecError | Unknown key \"${…}:\" in ${…} (expected \"exit:\" or \"timeout:\").": {
+      "count": 1,
+      "issue": 1745
+    },
+    "src/utils/hexDisplay.js | console.error | Cannot open file ${…}": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/hexDisplay.js | console.error | Usage: node hexDisplay.js <filename>": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/name.js | console.error | Name cannot be empty": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/name.js | fatalExit | Fatal: name.nnn not found and stdin is not a terminal.": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/name.js | fatalExit | Name cannot be empty": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/picture.js | console.error | (built at run time)": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/picture.js | console.error | Cannot open file ${…}": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/picture.js | console.error | Usage: node picture.js <filename>": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/picture.js | new InvalidExecutableFormatError | File does not start with 'o'": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/picture.js | new InvalidExecutableFormatError | Unexpected end of file": {
+      "count": 1,
+      "issue": 1746
+    },
+    "src/utils/picture.js | new InvalidExecutableFormatError | Unexpected end of file while reading ${…} entry": {
+      "count": 2,
+      "issue": 1746
+    },
+    "src/utils/picture.js | new InvalidExecutableFormatError | Unknown header entry type: ${…}": {
+      "count": 1,
+      "issue": 1746
+    }
+  }
+}

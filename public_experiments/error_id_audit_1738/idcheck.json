@@ -1,0 +1,15 @@
+{
+ "documented": 61,
+ "registry": 33,
+ "usedInSrc": 56,
+ "idsWithSeveralMessages": [],
+ "documentedButNotUsed": [
+  "asm-011",
+  "asm-027",
+  "asm-028",
+  "asm-029",
+  "asm-030"
+ ],
+ "usedButNotDocumented": [],
+ "registryNotDocumented": []
+}

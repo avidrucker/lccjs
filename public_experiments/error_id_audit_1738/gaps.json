@@ -1,0 +1,1321 @@
+{
+ "staticNoId": [
+  {
+   "file": "src/cli/lcc.js",
+   "line": 63,
+   "kind": "fatalExit",
+   "message": "No input file specified. Printing help message.",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 82,
+   "kind": "fatalExit",
+   "message": "Missing output file name",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 85,
+   "kind": "fatalExit",
+   "message": "Missing file name after -o",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 89,
+   "kind": "cliErrorExit",
+   "message": "No input file specified.",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 249,
+   "kind": "cliErrorExit",
+   "message": null,
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 259,
+   "kind": "cliErrorExit",
+   "message": null,
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 316,
+   "kind": "fatalExit",
+   "message": "${…} test case(s) failed",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 401,
+   "kind": "fatalExit",
+   "message": null,
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 410,
+   "kind": "fatalExit",
+   "message": null,
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 462,
+   "kind": "fatalExit",
+   "message": "Printing help message after -h flag used.",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 501,
+   "kind": "cliErrorExit",
+   "message": "Missing spec path after --test",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 509,
+   "kind": "cliErrorExit",
+   "message": "Missing value after --max-steps",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 513,
+   "kind": "cliErrorExit",
+   "message": "Invalid --max-steps value: ${…}",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 676,
+   "kind": "fatalExit",
+   "message": "Memory overflow",
+   "part": "CLI (lcc.js)"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 170,
+   "kind": "new AssemblerError",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 188,
+   "kind": "assembler this.abortAssembly",
+   "message": "Line exceeds maximum length of 300 characters",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 194,
+   "kind": "assembler this.createAssemblyError",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 197,
+   "kind": "fatalExit",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 207,
+   "kind": "assembler this.createAssemblyError",
+   "message": "userName is required when buildReports is true",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 376,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: .ap files are not supported by assembler.js - Did you mean to use assemblerPlus.js?",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 381,
+   "kind": "assembler this.abortAssembly",
+   "message": "Unsupported file type",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 394,
+   "kind": "assembler this.abortAssembly",
+   "message": "Empty file",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 398,
+   "kind": "assembler this.abortAssembly",
+   "message": "Errors encountered during Pass 1.",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 440,
+   "kind": "assembler this.abortAssembly",
+   "message": "Errors encountered during Pass 2.",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 574,
+   "kind": "fatalExit",
+   "message": "Usage: assembler.js <input filename>",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 577,
+   "kind": "cliErrorExit",
+   "message": "Usage: assembler.js <input filename>",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 587,
+   "kind": "cliErrorExit",
+   "message": "Cannot open input file ${…}",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 635,
+   "kind": "cliErrorExit",
+   "message": "Cannot open output file ${…}",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 857,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .hex file is not purely hexadecimal: \"${…}\"",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 860,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .hex file does not have exactly 4 nibbles: \"${…}\"",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 880,
+   "kind": "assembler this.abortAssembly",
+   "message": "Empty file",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 929,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .bin file is not purely binary: \"${…}\"",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 932,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .bin file does not have exactly 16 bits: \"${…}\"",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 952,
+   "kind": "assembler this.abortAssembly",
+   "message": "Empty file",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1318,
+   "kind": "assembler this.failAssembly",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1337,
+   "kind": "assembler this.error",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1713,
+   "kind": "assembler this.failAssembly",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1969,
+   "kind": "assembler this.error",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2036,
+   "kind": "assembler this.error",
+   "message": "${…} out of range",
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2057,
+   "kind": "assembler this.error",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2060,
+   "kind": "assembler this.abortAssembly",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2096,
+   "kind": "console.error",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2099,
+   "kind": "assembler this.abortAssembly",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2104,
+   "kind": "console.error",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2111,
+   "kind": "assembler this.abortAssembly",
+   "message": null,
+   "part": "assembler"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 296,
+   "kind": "new InterpreterRuntimeError",
+   "message": "userName is required when buildReports is true",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 505,
+   "kind": "cliErrorExit",
+   "message": "Usage: node interpreter.js <input filename> [options]",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 529,
+   "kind": "cliErrorExit",
+   "message": "Error: -L option requires a value",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 536,
+   "kind": "cliErrorExit",
+   "message": "Invalid load point value: ${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 541,
+   "kind": "cliErrorExit",
+   "message": "Error: --max-steps requires a value",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 545,
+   "kind": "cliErrorExit",
+   "message": "Invalid --max-steps value: ${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 566,
+   "kind": "cliErrorExit",
+   "message": "Unsupported file type for interpreter.js (expected .e)",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 569,
+   "kind": "cliErrorExit",
+   "message": "Unexpected argument: ${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 581,
+   "kind": "cliErrorExit",
+   "message": "No input file specified.",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 592,
+   "kind": "cliErrorExit",
+   "message": "Cannot open input file ${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 599,
+   "kind": "cliErrorExit",
+   "message": "${…} is not in lcc format",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 623,
+   "kind": "cliErrorExit",
+   "message": "${…} is not in lcc format",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 652,
+   "kind": "cliErrorExit",
+   "message": "Cannot open input file ${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 720,
+   "kind": "new MemoryOverflowError",
+   "message": "Memory overflow",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 834,
+   "kind": "console.error",
+   "message": "Possible infinite loop",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1968,
+   "kind": "console.error",
+   "message": "Error on line 0 of ${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1969,
+   "kind": "console.error",
+   "message": null,
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 2084,
+   "kind": "new InterpreterRuntimeError",
+   "message": null,
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 2097,
+   "kind": "console.error",
+   "message": "[interpreter] ${…} ${…}${…}",
+   "part": "interpreter"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 68,
+   "kind": "cliErrorExit",
+   "message": "Usage: node linker.js [-o outputfile.e] <object module 1> <object module 2> ...",
+   "part": "linker"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 75,
+   "kind": "cliErrorExit",
+   "message": "Missing output file name after -o",
+   "part": "linker"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 86,
+   "kind": "cliErrorExit",
+   "message": "Error: No input object modules specified",
+   "part": "linker"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 567,
+   "kind": "console.error",
+   "message": null,
+   "part": "linker"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 570,
+   "kind": "new LinkerError",
+   "message": null,
+   "part": "linker"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 60,
+   "kind": "fatalExit",
+   "message": "Cannot open file ${…}",
+   "part": "extra (disassembler.js)"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 68,
+   "kind": "fatalExit",
+   "message": "Invalid file signature",
+   "part": "extra (disassembler.js)"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 82,
+   "kind": "fatalExit",
+   "message": "Unexpected end of file while reading start address",
+   "part": "extra (disassembler.js)"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 94,
+   "kind": "fatalExit",
+   "message": "Invalid file: ${…} entry label has no null terminator",
+   "part": "extra (disassembler.js)"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 105,
+   "kind": "fatalExit",
+   "message": "Unknown header entry type: ${…}",
+   "part": "extra (disassembler.js)"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 660,
+   "kind": "fatalExit",
+   "message": "Usage: node disassembler.js <filename>",
+   "part": "extra (disassembler.js)"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 663,
+   "kind": "console.error",
+   "message": "Linker Error: ${…}",
+   "part": "extra (linkerStepsPrinter.js)"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 680,
+   "kind": "cliErrorExit",
+   "message": "Usage: node linkerStepsPrinter.js [-o outputfile.e] <object module 1> <object module 2> ...",
+   "part": "extra (linkerStepsPrinter.js)"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 689,
+   "kind": "cliErrorExit",
+   "message": "Missing output file name after -o",
+   "part": "extra (linkerStepsPrinter.js)"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 700,
+   "kind": "cliErrorExit",
+   "message": "Error: No input object modules specified",
+   "part": "extra (linkerStepsPrinter.js)"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 41,
+   "kind": "fatalExit",
+   "message": "No input file specified.",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 47,
+   "kind": "cliErrorExit",
+   "message": "No input file specified.",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 81,
+   "kind": "cliErrorExit",
+   "message": "Error assembling ${…}: ${…}",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 167,
+   "kind": "fatalExit",
+   "message": "Printing help message after -h flag used.",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 173,
+   "kind": "cliErrorExit",
+   "message": "Missing value after --max-steps",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 177,
+   "kind": "cliErrorExit",
+   "message": "Invalid --max-steps value: ${…}",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 197,
+   "kind": "cliErrorExit",
+   "message": "Missing output file name after -o flag",
+   "part": "interactive debugger"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 70,
+   "kind": "console.error",
+   "message": "Usage: assemblerplus.js <input filename>",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 71,
+   "kind": "fatalExit",
+   "message": "Usage: assemblerplus.js <input filename>",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 82,
+   "kind": "console.error",
+   "message": "Cannot open input file ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 83,
+   "kind": "fatalExit",
+   "message": "Cannot open input file ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 90,
+   "kind": "console.error",
+   "message": "Unsupported file type (LCC+ only handles .ap files)",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 91,
+   "kind": "fatalExit",
+   "message": "Unsupported file type (LCC+ only handles .ap files)",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 105,
+   "kind": "console.error",
+   "message": "Empty file",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 106,
+   "kind": "fatalExit",
+   "message": "Empty file",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 109,
+   "kind": "fatalExit",
+   "message": "Errors encountered during Pass 1",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 117,
+   "kind": "fatalExit",
+   "message": "Errors encountered during Pass 2",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 143,
+   "kind": "fatalExit",
+   "message": "Undefined label",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 171,
+   "kind": "assembler this.error",
+   "message": "Missing sound operand",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 182,
+   "kind": "assembler this.error",
+   "message": "sound operand must be a register or slot number",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 194,
+   "kind": "assembler this.error",
+   "message": "sound slot out of range",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 227,
+   "kind": "console.error",
+   "message": "Missing .lccplus directive. Add \".lccplus\" near the top of your .ap source file.",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 228,
+   "kind": "fatalExit",
+   "message": "Missing .lccplus directive",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 103,
+   "kind": "console.error",
+   "message": "Usage: node interpreterplus.js <input filename> [options]",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 104,
+   "kind": "fatalExit",
+   "message": "Usage: node interpreterplus.js <input filename> [options]",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 119,
+   "kind": "console.error",
+   "message": "Error: -L option requires a value",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 120,
+   "kind": "fatalExit",
+   "message": "Error: -L option requires a value",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 126,
+   "kind": "console.error",
+   "message": "Invalid load point value: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 127,
+   "kind": "fatalExit",
+   "message": "Invalid load point value: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 130,
+   "kind": "console.error",
+   "message": "Bad command line switch: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 131,
+   "kind": "fatalExit",
+   "message": "Bad command line switch: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 137,
+   "kind": "console.error",
+   "message": "Unexpected argument: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 138,
+   "kind": "fatalExit",
+   "message": "Unexpected argument: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 145,
+   "kind": "console.error",
+   "message": "No input file specified.",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 146,
+   "kind": "fatalExit",
+   "message": "No input file specified.",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 152,
+   "kind": "console.error",
+   "message": "Unsupported file type for LCC+ (expected .ep)",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 153,
+   "kind": "fatalExit",
+   "message": "Unsupported file type",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 162,
+   "kind": "console.error",
+   "message": "Cannot open input file ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 163,
+   "kind": "fatalExit",
+   "message": "Cannot open input file ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 168,
+   "kind": "console.error",
+   "message": "${…} is not in LCC+ format (missing 'op')",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 169,
+   "kind": "fatalExit",
+   "message": "Not an LCC+ .ep file",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 295,
+   "kind": "console.error",
+   "message": "[interpreter] ${…} ${…}${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 298,
+   "kind": "console.error",
+   "message": null,
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 304,
+   "kind": "fatalExit",
+   "message": null,
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 318,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Invalid file signature: missing \"o\"",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 322,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Invalid file signature: missing \"p\"",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 340,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete start address in header",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 348,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete G entry in header",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 362,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete A entry in header",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 369,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unknown header entry: '${…}'",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 450,
+   "kind": "fatalExit",
+   "message": "breakpoint hit off-TTY",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 43,
+   "kind": "console.error",
+   "message": "Unknown flag: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 44,
+   "kind": "fatalExit",
+   "message": "Unknown flag: ${…}",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 49,
+   "kind": "console.error",
+   "message": "Usage: lccplus.js <input file (.ap or .ep)> [-v|--verbose] [--explain] [--play]",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 50,
+   "kind": "fatalExit",
+   "message": "No input file specified.",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 91,
+   "kind": "console.error",
+   "message": "Unsupported file type for lccplus (expected .ap or .ep)",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 92,
+   "kind": "fatalExit",
+   "message": "Unsupported file type for lccplus (expected .ap or .ep)",
+   "part": "LCC+"
+  },
+  {
+   "file": "src/testrunner/runner.js",
+   "line": 216,
+   "kind": "new TestRunnerError",
+   "message": "Test-runner program not found: ${…}",
+   "part": "src/testrunner/runner.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 30,
+   "kind": "new TestSpecError",
+   "message": "Malformed test spec JSON: ${…}",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 34,
+   "kind": "new TestSpecError",
+   "message": "Test spec must be a JSON object with \"program\" and \"tests\".",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 38,
+   "kind": "new TestSpecError",
+   "message": "Test spec is missing a string \"program\" field.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 43,
+   "kind": "new TestSpecError",
+   "message": "Test spec \"tests\" must be an array of test cases.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 46,
+   "kind": "new TestSpecError",
+   "message": "Test spec \"tests\" must contain at least one test case.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 52,
+   "kind": "new TestSpecError",
+   "message": "${…} must be an object.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 55,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing a string \"input\" field.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 58,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing a string \"expected_output\" field.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 65,
+   "kind": "new TestSpecError",
+   "message": "${…} \"name\" must be a string.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 71,
+   "kind": "new TestSpecError",
+   "message": "${…} \"exit_code\" must be an integer.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 77,
+   "kind": "new TestSpecError",
+   "message": "${…} \"timeout_sec\" must be a positive number.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 121,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec must be a string or Buffer.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 131,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec is empty.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 135,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec must begin with a \"program:\" header (got: ${…}).",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 141,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec \"program:\" header has no value.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 157,
+   "kind": "new TestSpecError",
+   "message": "Expected a \"test:\" line to start a test case (got: ${…}).",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 175,
+   "kind": "new TestSpecError",
+   "message": "Expected \"exit:\", \"timeout:\", or \"--- input ---\" in ${…} (got: ${…}).",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 183,
+   "kind": "new TestSpecError",
+   "message": "\"exit:\" must be an integer in ${…} (got: ${…}).",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 189,
+   "kind": "new TestSpecError",
+   "message": "\"timeout:\" must be a positive number in ${…} (got: ${…}).",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 193,
+   "kind": "new TestSpecError",
+   "message": "Unknown key \"${…}:\" in ${…} (expected \"exit:\" or \"timeout:\").",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 200,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing its \"--- input ---\" block.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 206,
+   "kind": "new TestSpecError",
+   "message": "${…} reached \"--- end ---\" before \"--- expected ---\".",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 212,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing its \"--- expected ---\" block.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 223,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing its \"--- end ---\" delimiter.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 233,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec must contain at least one test case.",
+   "part": "src/testrunner/specLoader.js"
+  },
+  {
+   "file": "src/utils/hexDisplay.js",
+   "line": 57,
+   "kind": "console.error",
+   "message": "Usage: node hexDisplay.js <filename>",
+   "part": "utils (hexDisplay.js)"
+  },
+  {
+   "file": "src/utils/hexDisplay.js",
+   "line": 66,
+   "kind": "console.error",
+   "message": "Cannot open file ${…}",
+   "part": "utils (hexDisplay.js)"
+  },
+  {
+   "file": "src/utils/name.js",
+   "line": 95,
+   "kind": "fatalExit",
+   "message": "Fatal: name.nnn not found and stdin is not a terminal.",
+   "part": "utils (name.js)"
+  },
+  {
+   "file": "src/utils/name.js",
+   "line": 105,
+   "kind": "console.error",
+   "message": "Name cannot be empty",
+   "part": "utils (name.js)"
+  },
+  {
+   "file": "src/utils/name.js",
+   "line": 106,
+   "kind": "fatalExit",
+   "message": "Name cannot be empty",
+   "part": "utils (name.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 54,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unexpected end of file",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 59,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "File does not start with 'o'",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 74,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unexpected end of file while reading ${…} entry",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 86,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unexpected end of file while reading ${…} entry",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 96,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unknown header entry type: ${…}",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 149,
+   "kind": "console.error",
+   "message": "Usage: node picture.js <filename>",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 158,
+   "kind": "console.error",
+   "message": "Cannot open file ${…}",
+   "part": "utils (picture.js)"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 165,
+   "kind": "console.error",
+   "message": null,
+   "part": "utils (picture.js)"
+  }
+ ],
+ "runtimeNoId": {
+  "AssemblerError": [
+   "Empty file",
+   "userName is required when buildReports is true",
+   "Unsupported file type",
+   "Line exceeds maximum length of # characters",
+   "Errors encountered during Pass #."
+  ],
+  "fatalExit": [
+   "Bad load point specified",
+   "Memory overflow",
+   "Cannot open executable file out.e",
+   "Missing file name after -o",
+   "Missing output file name",
+   "# test case(s) failed",
+   "Runtime Error",
+   "breakpoint hit off-TTY",
+   "Missing .lccplus directive",
+   "sound slot out of range",
+   "Empty file",
+   "Line exceeds maximum length of # characters",
+   "No input file specified.",
+   "Unsupported file type for lccplus (expected .ap or .ep)"
+  ],
+  "MemoryOverflowError": [
+   "Memory overflow"
+  ],
+  "cliErrorExit": [
+   "Cannot open input file nofile.e",
+   "Malformed test spec JSON",
+   "Test-runner program not found",
+   "Cannot open input file doesNotExist.a",
+   "Cannot open input file doesNotExist.e",
+   "Unsupported file type for interpreter.js (expected .e)",
+   "badSignature.e is not in lcc format",
+   "badSignatureBeforeStats.e is not in lcc format"
+  ],
+  "LinkerError": [
+   "<label> is an undefined external reference",
+   "Header address out of range",
+   "d#_#He\t is an undefined external reference",
+   "ghost is an undefined external reference",
+   "More than one global declaration for main",
+   "missing is an undefined external reference",
+   "bad input",
+   "prnt is an undefined external reference",
+   "xyz_far_away is an undefined external reference",
+   "Invalid S entry",
+   "Multiple entry points",
+   "More than one global declaration for shared",
+   "bad.o not a linkable file",
+   "linker failed"
+  ],
+  "TestSpecError": [
+   "Malformed test spec JSON",
+   "Test spec must be a JSON object with \"program\" and \"tests\".",
+   "Test spec is missing a string \"program\" field.",
+   "Test spec \"tests\" must be an array of test cases.",
+   "Test spec \"tests\" must contain at least one test case.",
+   "tests[#] is missing a string \"input\" field.",
+   "tests[#] is missing a string \"expected_output\" field.",
+   "tests[#] must be an object.",
+   "tests[#] \"exit_code\" must be an integer.",
+   "tests[#] \"timeout_sec\" must be a positive number.",
+   "tests[#] \"name\" must be a string.",
+   "Fenced test spec is empty.",
+   "Fenced test spec must begin with a \"program:\" header (got",
+   "Fenced test spec \"program:\" header has no value.",
+   "Fenced test spec must contain at least one test case.",
+   "Expected a \"test:\" line to start a test case (got",
+   "Expected \"exit:\", \"timeout:\", or \"--- input ---\" in test case \"c\" (got",
+   "test case \"c\" reached \"--- end ---\" before \"--- expected ---\".",
+   "test case \"c\" is missing its \"--- end ---\" delimiter.",
+   "\"exit:\" must be an integer in test case \"c\" (got",
+   "\"timeout:\" must be a positive number in test case \"c\" (got",
+   "Unknown key \"bogus:\" in test case \"c\" (expected \"exit:\" or \"timeout:\")."
+  ],
+  "TestRunnerError": [
+   "Test-runner program not found"
+  ],
+  "InvalidExecutableFormatError": [
+   "Unknown header entry",
+   "Unexpected end of file",
+   "File does not start with 'o'",
+   "Unknown header entry type",
+   "Unexpected end of file while reading S entry"
+  ],
+  "InterpreterRuntimeError": [
+   "Floating point exception",
+   "userName is required when buildReports is true"
+  ]
+ }
+}
