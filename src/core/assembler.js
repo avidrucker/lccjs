@@ -1304,10 +1304,10 @@ class Assembler {
       this.failAssembly('Missing operand', 1);
     }
     let sr2orImm5 = operands[1];
-    // A missing operand is undefined, not null, so this guard never fires and
-    // `cmp r0` assembles as `cmp r0, 0`. Kept as it is until the oracle settles
-    // what `cmp r0` should do (#1595).
-    if (sr2orImm5 === null) return null;
+    // LCC 6.3 and 6.5 reject `cmp r0` and `cmp r0,` with "Missing operand" (#1707).
+    if (sr2orImm5 === null || sr2orImm5 === undefined) {
+      this.failAssembly('Missing operand', 1);
+    }
     let macword = OP_CMP | put('reg6', sr1);
 
     if(!this.isRegister(sr2orImm5)) {

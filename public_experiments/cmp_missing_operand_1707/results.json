@@ -1,0 +1,2630 @@
+{
+ "meta": {
+  "generatedAt": "2026-12-27T05:22:17.173Z",
+  "tools": {
+   "lcc65": "/opt/cuh/lcc",
+   "lcc63": "/opt/cuh63/lcc",
+   "lccjs": "src/cli/lcc.js"
+  },
+  "lccjsCommit": "d1f9fdd",
+  "cases": 64
+ },
+ "results": [
+  {
+   "id": "C01",
+   "area": "operands",
+   "claim": "cmp r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "549 bytes",
+     "t.e": "6f43208000f0",
+     "t.lst": "531 bytes"
+    }
+   }
+  },
+  {
+   "id": "C02",
+   "area": "operands",
+   "claim": "cmp r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "550 bytes",
+     "t.e": "6f43208000f0",
+     "t.lst": "532 bytes"
+    }
+   }
+  },
+  {
+   "id": "C03",
+   "area": "operands",
+   "claim": "cmp",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "469 bytes",
+     "t.e": "6f43",
+     "t.lst": "454 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "469 bytes",
+     "t.e": "6f43",
+     "t.lst": "454 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   cmp\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C04",
+   "area": "operands",
+   "claim": "cmp r0, 0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, 0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "557 bytes",
+     "t.e": "6f43208000f0",
+     "t.lst": "512 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "557 bytes",
+     "t.e": "6f43208000f0",
+     "t.lst": "512 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "552 bytes",
+     "t.e": "6f43208000f0",
+     "t.lst": "534 bytes"
+    }
+   }
+  },
+  {
+   "id": "C05",
+   "area": "operands",
+   "claim": "cmp r0, r1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, r1\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f43018000f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f43018000f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "553 bytes",
+     "t.e": "6f43018000f0",
+     "t.lst": "535 bytes"
+    }
+   }
+  },
+  {
+   "id": "C06",
+   "area": "operands",
+   "claim": "cmp r0, -1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, -1\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f433f8000f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f433f8000f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "553 bytes",
+     "t.e": "6f433f8000f0",
+     "t.lst": "535 bytes"
+    }
+   }
+  },
+  {
+   "id": "C07",
+   "area": "operands",
+   "claim": "add r0, r1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   add r0, r1\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   add r0, r1\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "476 bytes",
+     "t.e": "6f43",
+     "t.lst": "461 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   add r0, r1\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "476 bytes",
+     "t.e": "6f43",
+     "t.lst": "461 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   add r0, r1\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C08",
+   "area": "operands",
+   "claim": "add r0, r1,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   add r0, r1,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   add r0, r1,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   add r0, r1,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   add r0, r1,\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C09",
+   "area": "operands",
+   "claim": "sub r0, r1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   sub r0, r1\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sub r0, r1\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "476 bytes",
+     "t.e": "6f43",
+     "t.lst": "461 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sub r0, r1\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "476 bytes",
+     "t.e": "6f43",
+     "t.lst": "461 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   sub r0, r1\nBad number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C10",
+   "area": "operands",
+   "claim": "sub r0, r1,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   sub r0, r1,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sub r0, r1,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sub r0, r1,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   sub r0, r1,\nBad number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C11",
+   "area": "operands",
+   "claim": "and r0, r1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   and r0, r1\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   and r0, r1\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "476 bytes",
+     "t.e": "6f43",
+     "t.lst": "461 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   and r0, r1\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "476 bytes",
+     "t.e": "6f43",
+     "t.lst": "461 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   and r0, r1\nBad number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C12",
+   "area": "operands",
+   "claim": "and r0, r1,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   and r0, r1,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   and r0, r1,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   and r0, r1,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   and r0, r1,\nBad number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C13",
+   "area": "operands",
+   "claim": "mul r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mul r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mul r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mul r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mul r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C14",
+   "area": "operands",
+   "claim": "div r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   div r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   div r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   div r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   div r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C15",
+   "area": "operands",
+   "claim": "rem r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   rem r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   rem r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   rem r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   rem r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C16",
+   "area": "operands",
+   "claim": "or r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   or r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   or r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   or r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   or r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C17",
+   "area": "operands",
+   "claim": "xor r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   xor r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   xor r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   xor r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   xor r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C18",
+   "area": "operands",
+   "claim": "sext r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   sext r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sext r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sext r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   sext r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C19",
+   "area": "operands",
+   "claim": "mvr r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mvr r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvr r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvr r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mvr r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C20",
+   "area": "operands",
+   "claim": "not r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   not r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   not r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   not r0\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   not r0\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C21",
+   "area": "operands",
+   "claim": "mul r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mul r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mul r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mul r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mul r0,\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C22",
+   "area": "operands",
+   "claim": "or r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   or r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   or r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   or r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "473 bytes",
+     "t.e": "6f43",
+     "t.lst": "458 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   or r0,\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C23",
+   "area": "operands",
+   "claim": "sext r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   sext r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sext r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "475 bytes",
+     "t.e": "6f43",
+     "t.lst": "460 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   sext r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "475 bytes",
+     "t.e": "6f43",
+     "t.lst": "460 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   sext r0,\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C24",
+   "area": "operands",
+   "claim": "mvr r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mvr r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvr r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvr r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mvr r0,\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C25",
+   "area": "operands",
+   "claim": "not r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   not r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   not r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   not r0,\nMissing register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   not r0,\nMissing register\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C26",
+   "area": "operands",
+   "claim": "mov r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mov r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "471 bytes",
+     "t.e": "6f43",
+     "t.lst": "456 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "471 bytes",
+     "t.e": "6f43",
+     "t.lst": "456 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mov r0\nMissing number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C27",
+   "area": "operands",
+   "claim": "mov r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mov r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0,\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mov r0,\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mov r0,\nMissing number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C28",
+   "area": "operands",
+   "claim": "mvi r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mvi r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvi r0\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "471 bytes",
+     "t.e": "6f43",
+     "t.lst": "456 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvi r0\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "471 bytes",
+     "t.e": "6f43",
+     "t.lst": "456 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mvi r0\nMissing number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C29",
+   "area": "operands",
+   "claim": "mvi r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mvi r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvi r0,\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   mvi r0,\nMissing number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   mvi r0,\nMissing number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C30",
+   "area": "operands",
+   "claim": "ld r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   ld r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   ld r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "420 bytes",
+     "t.e": "6f",
+     "t.lst": "420 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   ld r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "420 bytes",
+     "t.e": "6f",
+     "t.lst": "420 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   ld r0\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C31",
+   "area": "operands",
+   "claim": "ld r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   ld r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   ld r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   ld r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   ld r0,\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C32",
+   "area": "operands",
+   "claim": "st r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   st r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   st r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "420 bytes",
+     "t.e": "6f",
+     "t.lst": "420 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   st r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "420 bytes",
+     "t.e": "6f",
+     "t.lst": "420 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   st r0\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C33",
+   "area": "operands",
+   "claim": "st r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   st r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   st r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   st r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   st r0,\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C34",
+   "area": "operands",
+   "claim": "lea r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   lea r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   lea r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   lea r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "421 bytes",
+     "t.e": "6f",
+     "t.lst": "421 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   lea r0\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C35",
+   "area": "operands",
+   "claim": "lea r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   lea r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   lea r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "422 bytes",
+     "t.e": "6f",
+     "t.lst": "422 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 3 of t.a:\n   lea r0,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "422 bytes",
+     "t.e": "6f",
+     "t.lst": "422 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   lea r0,\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C36",
+   "area": "operands",
+   "claim": "ldr r0, fp",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   ldr r0, fp\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f43406100f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f43406100f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "553 bytes",
+     "t.e": "6f43406100f0",
+     "t.lst": "535 bytes"
+    }
+   }
+  },
+  {
+   "id": "C37",
+   "area": "operands",
+   "claim": "ldr r0, fp,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   ldr r0, fp,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "559 bytes",
+     "t.e": "6f43406100f0",
+     "t.lst": "514 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "559 bytes",
+     "t.e": "6f43406100f0",
+     "t.lst": "514 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f43406100f0",
+     "t.lst": "536 bytes"
+    }
+   }
+  },
+  {
+   "id": "C38",
+   "area": "operands",
+   "claim": "str r0, fp",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   str r0, fp\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f43407100f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "558 bytes",
+     "t.e": "6f43407100f0",
+     "t.lst": "513 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "553 bytes",
+     "t.e": "6f43407100f0",
+     "t.lst": "535 bytes"
+    }
+   }
+  },
+  {
+   "id": "C39",
+   "area": "operands",
+   "claim": "str r0, fp,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   str r0, fp,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "559 bytes",
+     "t.e": "6f43407100f0",
+     "t.lst": "514 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "559 bytes",
+     "t.e": "6f43407100f0",
+     "t.lst": "514 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f43407100f0",
+     "t.lst": "536 bytes"
+    }
+   }
+  },
+  {
+   "id": "C40",
+   "area": "operands",
+   "claim": "srl r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   srl r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4322a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4322a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "549 bytes",
+     "t.e": "6f4322a000f0",
+     "t.lst": "531 bytes"
+    }
+   }
+  },
+  {
+   "id": "C41",
+   "area": "operands",
+   "claim": "sra r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   sra r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4323a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4323a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "549 bytes",
+     "t.e": "6f4323a000f0",
+     "t.lst": "531 bytes"
+    }
+   }
+  },
+  {
+   "id": "C42",
+   "area": "operands",
+   "claim": "sll r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   sll r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4324a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4324a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "549 bytes",
+     "t.e": "6f4324a000f0",
+     "t.lst": "531 bytes"
+    }
+   }
+  },
+  {
+   "id": "C43",
+   "area": "operands",
+   "claim": "rol r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   rol r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4325a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4325a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "549 bytes",
+     "t.e": "6f4325a000f0",
+     "t.lst": "531 bytes"
+    }
+   }
+  },
+  {
+   "id": "C44",
+   "area": "operands",
+   "claim": "ror r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   ror r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4326a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "554 bytes",
+     "t.e": "6f4326a000f0",
+     "t.lst": "509 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "549 bytes",
+     "t.e": "6f4326a000f0",
+     "t.lst": "531 bytes"
+    }
+   }
+  },
+  {
+   "id": "C45",
+   "area": "operands",
+   "claim": "srl r0,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   srl r0,\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "555 bytes",
+     "t.e": "6f4322a000f0",
+     "t.lst": "510 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "555 bytes",
+     "t.e": "6f4322a000f0",
+     "t.lst": "510 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "550 bytes",
+     "t.e": "6f4322a000f0",
+     "t.lst": "532 bytes"
+    }
+   }
+  },
+  {
+   "id": "C46",
+   "area": "operands",
+   "claim": "jsrr",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   jsrr\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   jsrr\nBad register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "467 bytes",
+     "t.e": "6f43",
+     "t.lst": "452 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   jsrr\nBad register\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "467 bytes",
+     "t.e": "6f43",
+     "t.lst": "452 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   jsrr\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C47",
+   "area": "operands",
+   "claim": "blr",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   blr\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": null,
+    "stdout": "",
+    "stderr": "",
+    "created": {
+     "t.bst": "0 bytes",
+     "t.e": "",
+     "t.lst": "0 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 1 of t.a:\n   blr\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "418 bytes",
+     "t.e": "6f",
+     "t.lst": "418 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   blr\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "C48",
+   "area": "operands",
+   "claim": "ret",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   ret\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": "error:ENOBUFS",
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\nPossible infinite loop\n  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n\n[... 1032672 more chars cut by probe.js]",
+    "stderr": "",
+    "created": {
+     "t.bst": "0 bytes",
+     "t.e": "6f43c0c100f0",
+     "t.lst": "0 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": "error:ENOBUFS",
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\nPossible infinite loop\n  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n     <pc = 1/0>\nret>>>  0:    ret\n\n[... 1032672 more chars cut by probe.js]",
+    "stderr": "",
+    "created": {
+     "t.bst": "0 bytes",
+     "t.e": "6f43c0c100f0",
+     "t.lst": "0 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "555 bytes",
+     "t.e": "6f43c0c100f0",
+     "t.lst": "537 bytes"
+    }
+   }
+  },
+  {
+   "id": "C49",
+   "area": "operands",
+   "claim": "jmp",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   jmp\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": null,
+    "stdout": "",
+    "stderr": "",
+    "created": {
+     "t.bst": "0 bytes",
+     "t.e": "",
+     "t.lst": "0 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nError on line 1 of t.a:\n   jmp\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "418 bytes",
+     "t.e": "6f",
+     "t.lst": "418 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   jmp\nMissing operand\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "D01",
+   "area": "cmp",
+   "claim": "cmp r0 ; note",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0 ; note\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0 ; note\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "479 bytes",
+     "t.e": "6f43",
+     "t.lst": "464 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0 ; note\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "479 bytes",
+     "t.e": "6f43",
+     "t.lst": "464 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "593 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "566 bytes"
+    }
+   }
+  },
+  {
+   "id": "D02",
+   "area": "cmp",
+   "claim": "cmp r0, ; note",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, ; note\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0, ; note\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "480 bytes",
+     "t.e": "6f43",
+     "t.lst": "465 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0, ; note\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "480 bytes",
+     "t.e": "6f43",
+     "t.lst": "465 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "594 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "567 bytes"
+    }
+   }
+  },
+  {
+   "id": "D03",
+   "area": "cmp",
+   "claim": "cmp r0;note",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0;note\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0;note\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0;note\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "477 bytes",
+     "t.e": "6f43",
+     "t.lst": "462 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "591 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "564 bytes"
+    }
+   }
+  },
+  {
+   "id": "D04",
+   "area": "cmp",
+   "claim": "cmp\tr5",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp\tr5\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp\tr5\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp\tr5\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "586 bytes",
+     "t.e": "6f43608100f00300",
+     "t.lst": "559 bytes"
+    }
+   }
+  },
+  {
+   "id": "D05",
+   "area": "cmp",
+   "claim": "cmp fp",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp fp\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp fp\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp fp\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "472 bytes",
+     "t.e": "6f43",
+     "t.lst": "457 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "586 bytes",
+     "t.e": "6f43608100f00300",
+     "t.lst": "559 bytes"
+    }
+   }
+  },
+  {
+   "id": "D06",
+   "area": "cmp",
+   "claim": "cmp r0 ,",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0 ,\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0 ,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0 ,\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "588 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "561 bytes"
+    }
+   }
+  },
+  {
+   "id": "D07",
+   "area": "cmp",
+   "claim": "cmp r0, r7",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, r7\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f43078000f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f43078000f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "590 bytes",
+     "t.e": "6f43078000f00300",
+     "t.lst": "563 bytes"
+    }
+   }
+  },
+  {
+   "id": "D08",
+   "area": "cmp",
+   "claim": "cmp r7, 15",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r7, 15\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f43ef8100f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f43ef8100f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "590 bytes",
+     "t.e": "6f43ef8100f00300",
+     "t.lst": "563 bytes"
+    }
+   }
+  },
+  {
+   "id": "D09",
+   "area": "cmp",
+   "claim": "cmp r0, -16",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, -16\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "596 bytes",
+     "t.e": "6f43308000f00300",
+     "t.lst": "536 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "596 bytes",
+     "t.e": "6f43308000f00300",
+     "t.lst": "536 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "591 bytes",
+     "t.e": "6f43308000f00300",
+     "t.lst": "564 bytes"
+    }
+   }
+  },
+  {
+   "id": "D10",
+   "area": "cmp",
+   "claim": "cmp r0, x",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, x\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0, x\nBad number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "470 bytes",
+     "t.e": "6f43",
+     "t.lst": "455 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\n   cmp r0, x\nBad number\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "470 bytes",
+     "t.e": "6f43",
+     "t.lst": "455 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\n",
+    "stderr": "Error on line 1 of t.a:\n   cmp r0, x\nBad number\n",
+    "created": {}
+   }
+  },
+  {
+   "id": "E01",
+   "area": "cmp",
+   "claim": "label then cmp r0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "top: cmp r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\ntop: cmp r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 1 of t.a:\ntop: cmp r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "474 bytes",
+     "t.e": "6f43",
+     "t.lst": "459 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "551 bytes",
+     "t.e": "6f43208000f0",
+     "t.lst": "533 bytes"
+    }
+   }
+  },
+  {
+   "id": "F01",
+   "area": "cmp",
+   "claim": "cmp r0, 0",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, 0\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "594 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "534 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "594 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "534 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "589 bytes",
+     "t.e": "6f43208000f00300",
+     "t.lst": "562 bytes"
+    }
+   }
+  },
+  {
+   "id": "F02",
+   "area": "cmp",
+   "claim": "cmp r0, r1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, r1\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f43018000f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f43018000f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "590 bytes",
+     "t.e": "6f43018000f00300",
+     "t.lst": "563 bytes"
+    }
+   }
+  },
+  {
+   "id": "F03",
+   "area": "cmp",
+   "claim": "cmp r0, -1",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   cmp r0, -1\n   halt\nx: .word 3\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f433f8000f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "595 bytes",
+     "t.e": "6f433f8000f00300",
+     "t.lst": "535 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "590 bytes",
+     "t.e": "6f433f8000f00300",
+     "t.lst": "563 bytes"
+    }
+   }
+  },
+  {
+   "id": "F04",
+   "area": "cmp",
+   "claim": "cmp r0 on line 2",
+   "args": [
+    "t.a"
+   ],
+   "stdin": "",
+   "files": {
+    "t.a": "   mov r0, 1\n   cmp r0\n   halt\n"
+   },
+   "pre": [],
+   "lcc65": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n   cmp r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "511 bytes",
+     "t.e": "6f4301d0",
+     "t.lst": "481 bytes"
+    }
+   },
+   "lcc63": {
+    "exit": 1,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nError on line 2 of t.a:\n   cmp r0\nMissing operand\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "511 bytes",
+     "t.e": "6f4301d0",
+     "t.lst": "481 bytes"
+    }
+   },
+   "lccjs": {
+    "exit": 0,
+    "stdout": "Starting assembly pass 1\nStarting assembly pass 2\nStarting interpretation of t.e\nlst file = t.lst\nbst file = t.bst\n====================================================== Output\n\n",
+    "stderr": "",
+    "created": {
+     "t.bst": "588 bytes",
+     "t.e": "6f4301d0208000f0",
+     "t.lst": "561 bytes"
+    }
+   }
+  }
+ ]
+}

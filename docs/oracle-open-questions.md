@@ -167,8 +167,10 @@ default value, report an error, or drop the word? In particular, is
 
 **lccjs now.** Three different behaviors depending on the mnemonic:
 
-- `cmp r0` assembles silently to `0x8020` (`cmp r0, 0`), because a guard checks
-  `=== null` while a missing operand is `undefined`.
+- **Answered for `cmp` (issue #1707, 2026-12-27):** LCC 6.3 and 6.5 reject `cmp r0`
+  and `cmp r0,` with "Missing operand", and lccjs now does too. (Before the fix, lccjs
+  assembled `cmp r0` silently as `cmp r0, 0`.) Whether an implicit `0` should exist
+  as a feature is Charlie's question, issue #1708.
 - `add r0, r0` reports "Missing operand", but `and r0, r1` reports
   "Bad number".
 - Shift count 1 and offset6 0 are documented defaults.
