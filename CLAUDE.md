@@ -32,6 +32,9 @@ npm test                                      # primary suite (tests/new, --runI
 npm run test:all                              # full suite incl. slow tests
 npm run test:oracle                           # oracle-parity suite (needs oracle binary; see below)
 npm test -- --runTestsByPath tests/new/assembler.unit.spec.js   # run a single test file
+
+# Lint (ESLint, recommended rules only; see docs/common-workflows.md)
+pnpm run lint
 ```
 
 Tests use `--runInBand` deliberately — the oracle/e2e suites shell out to a real binary and write temp files, so parallel workers would race. Keep new e2e tests serial-safe.
