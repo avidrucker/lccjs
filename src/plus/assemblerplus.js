@@ -24,6 +24,12 @@ const SOUND_ALIAS_SLOTS = {
 };
 
 class AssemblerPlus extends Assembler {
+  /**
+   * Makes a core Assembler and adds the LCC+ mnemonics to its instruction table:
+   * the traps `clear`, `sleep`, `nbain`, `cursor`, `srand`, `millis`, `resetc`
+   * (each with an optional register), `rand dr, sr`, `sound`, the sound aliases
+   * `ding` … `bop` (slots 0–6), `who`/`whodis` and `boop`.
+   */
   constructor() {
     super();
     this.isLCCPlusFile = false;  // Will turn true if we encounter .lccplus
@@ -49,9 +55,17 @@ class AssemblerPlus extends Assembler {
     t['boop']   = { encoder: (_ops) => this.assembleTrap([], TRAP_BOOP),  operandShape: '(none)' };
   }
 
-  // Register an external extension module's mnemonics into _instructionTable.
-  // ext.mnemonics: { [name]: { trapVec, operandShape } } — encoder is auto-generated.
-  // ext.getMnemonics(this): for complex encoders that need the assembler instance.
+  /**
+   * Adds an extension module's mnemonics (such as src/plus/play.js) to the
+   * instruction table, replacing any of the same name.
+   *
+   * @param {object} ext
+   * @param {Object<string, {trapVec?: number, operandShape: string}>} [ext.mnemonics]
+   *   An entry with `trapVec` gets an encoder for that trap with an optional
+   *   register; any other entry is used as it is.
+   * @param {(assembler: AssemblerPlus) => Object<string, object>} [ext.getMnemonics]
+   *   Used instead of `mnemonics` when given, for encoders that need the instance.
+   */
   registerExtension(ext) {
     const entries = typeof ext.getMnemonics === 'function'
       ? ext.getMnemonics(this)
@@ -63,6 +77,17 @@ class AssemblerPlus extends Assembler {
     }
   }
 
+  /**
+   * The command-line entry point for `.ap` files; lccplus.js calls it too.
+   * Runs both passes itself (not through assembleSource()), then writes the `.ep`
+   * file. Errors print to stderr and exit: a usage error, an unreadable or
+   * non-`.ap` file, `Empty file` (exit 0), any assembly error, an undefined
+   * `.start` label (reported after pass 2 as `Undefined label`, unlike core;
+   * issue #1756), and a missing `.lccplus`.
+   *
+   * @param {string[]} [args=process.argv.slice(2)] The one input file name, when
+   *   `inputFileName` isn't already set.
+   */
   main(args) {
     args = args || process.argv.slice(2);
     if (!this.inputFileName) {
@@ -150,8 +175,13 @@ class AssemblerPlus extends Assembler {
     this.writeOutputFile();
   }
 
-  // assembly+: rand dr, sr1
-  // machine code: 1010 dr sr1 0 01110
+  /**
+   * `rand dr, sr`: extended opcode `EOP_RAND`. A missing register is `Missing
+   * register`.
+   *
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assembleRAND(operands) {
     let dr = this.getRegister(operands[0]);
     let sr1 = this.getRegister(operands[1]);
@@ -166,6 +196,14 @@ class AssemblerPlus extends Assembler {
     return macword;
   }
 
+  /**
+   * `sound r<n>` plays the slot held in the register at run time; `sound <n>`
+   * plays slot n (0–6), given as anything JavaScript's `Number()` reads as an
+   * integer. Anything but exactly one operand is `Missing sound operand`.
+   *
+   * @param {string[]} operands
+   * @returns {number|null}
+   */
   assembleSound(operands) {
     if (operands.length !== 1) {
       this.error('Missing sound operand');
@@ -185,10 +223,22 @@ class AssemblerPlus extends Assembler {
     return this.assembleSoundLiteral(slot);
   }
 
+  /**
+   * @param {string} alias `ding`, `doink`, `beep`, `ping`, `popsound`, `softbeep`
+   *   or `bop` (slots 0–6).
+   * @returns {number|null}
+   */
   assembleSoundAlias(alias) {
     return this.assembleSoundLiteral(SOUND_ALIAS_SLOTS[alias]);
   }
 
+  /**
+   * The sound trap with the slot number in the register field and the literal
+   * flag set. A slot outside 0–6 is `sound slot out of range`.
+   *
+   * @param {number} slot
+   * @returns {number|null}
+   */
   assembleSoundLiteral(slot) {
     if (slot < 0 || slot > 6) {
       this.error('sound slot out of range');
@@ -197,15 +247,23 @@ class AssemblerPlus extends Assembler {
     return this.assembleTrap([`r${slot}`], TRAP_SOUND) | TRAP_SOUND_LITERAL_FLAG;
   }
 
-  // Extend the core valid-directive pool with .lccplus so the verbose
-  // "did you mean?" suggester can offer it on a near-miss (e.g. .lcplus,
-  // .lccplu) in a .ap file. Kept out of core Assembler._getValidDirectives()
-  // so .lccplus is never suggested for a plain .a source. (#1034)
+  /**
+   * The core directives plus `.lccplus`, for `-v` "Did you mean" suggestions in
+   * `.ap` files only (issue #1034).
+   *
+   * @returns {string[]}
+   */
   _getValidDirectives() {
     return super._getValidDirectives().concat(['.lccplus']);
   }
 
-  // Override or extend handleDirective to add .lccplus
+  /**
+   * Handles `.lccplus`, which marks the file as LCC+ (needed to write the `.ep`
+   * file), then passes any other directive to the core.
+   *
+   * @param {string} mnemonic
+   * @param {string[]} operands
+   */
   handleDirective(mnemonic, operands) {
     const lowerMnemonic = mnemonic.toLowerCase();
 
@@ -219,7 +277,10 @@ class AssemblerPlus extends Assembler {
     super.handleDirective(mnemonic, operands);
   }
 
-  // Override writeOutputFile to insert the "p" header entry 
+  /**
+   * Writes the `.ep` file, whose header starts `op`. Without `.lccplus` in the
+   * source it prints `Missing .lccplus directive …` and exits 1.
+   */
   writeOutputFile() {
     if (this.isLCCPlusFile) {
       super.writeOutputFile('p');
