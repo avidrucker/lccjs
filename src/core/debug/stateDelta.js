@@ -16,8 +16,13 @@
 
 'use strict';
 
-// diffRegisters(prevRegs, currRegs) — compare two 8-element register arrays.
-// Returns the changed registers in index order: [{ i, oldVal, newVal }].
+/**
+ * Compares two 8-register arrays.
+ * @param {ArrayLike<number>} prevRegs r0–r7 before.
+ * @param {ArrayLike<number>} currRegs r0–r7 after.
+ * @returns {{i: number, oldVal: number, newVal: number}[]} The changed registers,
+ *   in index order; empty when none changed.
+ */
 function diffRegisters(prevRegs, currRegs) {
   const changed = [];
   for (let i = 0; i < 8; i++) {
@@ -28,8 +33,13 @@ function diffRegisters(prevRegs, currRegs) {
   return changed;
 }
 
-// diffFlags(prevFlags, currFlags) — value-based flag diff (interactive TUI).
-// prev/curr are { n, z, c, v }. Returns { n, z, c, v } booleans: true where changed.
+/**
+ * Which flags changed value (for the interactive TUI, not the LCC-style debugger;
+ * see the note at the top of this file).
+ * @param {{n: number, z: number, c: number, v: number}} prevFlags
+ * @param {{n: number, z: number, c: number, v: number}} currFlags
+ * @returns {{n: boolean, z: boolean, c: boolean, v: boolean}} True where changed.
+ */
 function diffFlags(prevFlags, currFlags) {
   return {
     n: prevFlags.n !== currFlags.n,
@@ -39,7 +49,12 @@ function diffFlags(prevFlags, currFlags) {
   };
 }
 
-// pcChanged(prevPc, currPc) — true if the program counter changed (value-based).
+/**
+ * True when the program counter changed value (for the interactive TUI).
+ * @param {number} prevPc
+ * @param {number} currPc
+ * @returns {boolean}
+ */
 function pcChanged(prevPc, currPc) {
   return prevPc !== currPc;
 }

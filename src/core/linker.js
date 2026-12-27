@@ -25,9 +25,13 @@ class Linker {
     this.silent = false;
   }
 
-  // Reset all per-link state so the same Linker instance can be reused across
-  // multiple link() calls without state leaking from one run into the next.
-  // This is the single definition of the per-link field set.
+  /**
+   * Resets all per-link state so the same instance can link again without
+   * anything leaking from the last run. This is the one place the per-link
+   * fields are defined. Configuration (`verboseModeOn`, `showErrIdOn`, `silent`)
+   * is kept.
+   * @returns {void}
+   */
   resetState() {
     this.machineCode = [];
     // previously: mcaIndex
@@ -49,6 +53,14 @@ class Linker {
     this.outputFileName = null;  // Output file name
   }
 
+  /**
+   * The standalone linker's CLI: `node linker.js [-o out.e] a.o b.o …`. Links the
+   * files and writes the executable. Wrapper side: prints progress, writes files,
+   * and ends the process on a usage error.
+   * @param {string[]} [args] Default: `process.argv.slice(2)`.
+   * @returns {void}
+   * @throws {LinkerError} On a link error (after printing it).
+   */
   main(args) {
     args = args || process.argv.slice(2);
 
@@ -195,7 +207,15 @@ class Linker {
     return module;
   }
 
-  // Method to read object modules from files
+  /**
+   * Reads and parses one object file, and adds it to `objectModules`. Wrapper side.
+   * @param {string} filename
+   * @returns {void}
+   * @throws {LinkerError} When the file isn't a valid module, after printing the
+   *   error (unless `silent`). The thrown error carries the message only
+   *   (issue #1734).
+   * @throws {Error} When the file can't be read (e.g. ENOENT).
+   */
   readObjectModule(filename) {
     const buffer = fs.readFileSync(filename);
     try {
@@ -209,6 +229,17 @@ class Linker {
     }
   }
 
+  /**
+   * Links object files into an executable file. Wrapper side: prints
+   * `Linking <file>` per input and `Creating executable file <name>`, then writes
+   * the file. The pure equivalent is `linkObjectModules`.
+   * @param {string[]} filenames
+   * @param {string} [outputFileName] Default `linktest.e` in the working directory,
+   *   as LCC's standalone linker does (`lcc.js` always passes a name).
+   * @returns {void}
+   * @throws {LinkerError} On any link error, after printing it (unless `silent`).
+   * @throws {Error} When an input can't be read or the output can't be written.
+   */
   link(filenames, outputFileName) {
     this.resetState();
     this.inputFiles = filenames; // Save input files
@@ -244,6 +275,18 @@ class Linker {
     this.createExecutable();
   }
 
+  /**
+   * Adds one parsed module at the current address: records its start (`S`),
+   * globals (`G`) and references to fix later (`E`, `e`, `V`, `A`), each offset
+   * by where the module lands, then appends its code.
+   * @param {{headers: {type: string, address: number, label?: string}[],
+   *   code: number[]}} module From `parseObjectModuleBuffer`. Typed loosely
+   *   because the `default:` branch checks for any other entry type.
+   * @returns {void}
+   * @throws {LinkerError} On a header address outside the module (`lnk-012`), a
+   *   second start (`lnk-008`), a duplicate global (`lnk-009`) or an unknown entry
+   *   (`lnk-010`). The thrown error carries the message only (issue #1734).
+   */
   processModule(module) {
     // Process headers
     let headers = module.headers;
@@ -308,6 +351,12 @@ class Linker {
     }
   }
 
+  /**
+   * The message for an undefined external reference, with a "did you mean"
+   * suggestion from the defined globals in verbose mode.
+   * @param {string} label
+   * @returns {string}
+   */
   _undefinedExternalRefMsg(label) {
     let msg = `${label} is an undefined external reference`;
     if (this.verboseModeOn) {
@@ -317,6 +366,15 @@ class Linker {
     return msg;
   }
 
+  /**
+   * Fills in every reference to a global label now that all addresses are known:
+   * - `E`: adds the label's pc-relative offset into the low 11 bits (cut to 11 bits);
+   * - `e`: the same into the low 9 bits;
+   * - `V`: adds the label's address to the whole word (cut to 16 bits).
+   * @returns {void}
+   * @throws {LinkerError} When a referenced label isn't a global in any module
+   *   (`lnk-011`). The thrown error carries the message only (issue #1734).
+   */
   adjustExternalReferences() {
     // Adjust externalReferenceTable11 (11-bit addresses)
     for (let ref of this.externalReferenceTable11) {
@@ -350,19 +408,31 @@ class Linker {
     }
   }
 
+  /**
+   * Relocates each module's own addresses (`A` entries): adds where the module
+   * landed to the word, cut to 16 bits.
+   * @returns {void}
+   */
   adjustLocalReferences() {
     for (let ref of this.addressAdjustmentTable) {
       this.machineCode[ref.address] = (this.machineCode[ref.address] + ref.moduleStart) & 0xffff;
     }
   }
 
-  // Pure in-memory seam (#1224 design → #1274): link an array of object-module
-  // Buffers into a single executable image, returning data and throwing typed
-  // LinkerError — no console output, no fs, no process.exit. Mirrors
-  // assembler.assembleSource / interpreter.executeBuffer. The CLI wrapper
-  // (link/main) owns file reads, progress logs, output writes, and exit codes.
-  // `options.fileNames` (optional, parallel to `buffers`) supplies filenames for
-  // parse-error context only. Composes the existing parseObjectModuleBuffer seam.
+  /**
+   * Links object modules held in memory into one executable image. This is the
+   * linker's pure entry point (#1224, #1274): no console output, no files, no
+   * `process.exit`. Mirrors `assembleSource` and `executeBuffer`. The CLI wrapper
+   * (`link`/`main`) owns file reads, progress messages, writes and exit codes.
+   * Modules are placed in the order given.
+   * @param {Buffer[]} buffers The `.o` files' bytes.
+   * @param {object} [options]
+   * @param {string[]} [options.fileNames=[]] Names parallel to `buffers`, used
+   *   only in parse-error messages (default `<buffer>`).
+   * @returns {{outputBytes: Buffer}} The executable's bytes.
+   * @throws {LinkerError} On any link error. Parse errors carry `id`/`explainKey`;
+   *   errors from later steps don't yet (issue #1734).
+   */
   linkObjectModules(buffers, options = {}) {
     const { fileNames = [] } = options;
     this.resetState();
@@ -385,20 +455,26 @@ class Linker {
     }
   }
 
-  // Result builder for the pure seam, mirroring assembler.createAssemblyResult
-  // ({ outputBytes, ... }) and interpreter.createExecutionResult. Returns an
-  // object (not a bare Buffer) so fields can be added later without breaking
-  // callers — the same reasoning the assembler/interpreter seams already follow.
+  /**
+   * Builds `linkObjectModules`' result. An object rather than a bare Buffer, so
+   * fields can be added later without breaking callers (as the assembler's and
+   * interpreter's results do).
+   * @param {{outputBytes: Buffer}} parts
+   * @returns {{outputBytes: Buffer}}
+   */
   createLinkResult({ outputBytes }) {
     return { outputBytes };
   }
 
-  // Build the .e executable image as an in-memory Buffer (pure: no fs, no
-  // console). Byte layout is the linker output format: 'o' signature, optional
-  // 'S' start entry, 'G' global entries, 'A' address entries, 'C' header
-  // terminator, then little-endian machine-code words. The single source of
-  // truth for the output bytes: createExecutable() (CLI wrapper) writes this to
-  // disk; linkObjectModules() (pure seam) returns it as result.outputBytes.
+  /**
+   * The executable's bytes, from the linked state. Pure. The one source of the
+   * output bytes: `createExecutable` writes them, `linkObjectModules` returns them.
+   *
+   * Layout: `o`; an `S` entry when a module had a start; a `G` entry per global;
+   * an `A` entry per `V` reference, then per `A` reference (both stay relocatable
+   * in the executable); `C`; then the code as little-endian words.
+   * @returns {Buffer}
+   */
   buildExecutableBuffer() {
     const parts = [];
 
@@ -453,6 +529,11 @@ class Linker {
     return Buffer.concat(parts);
   }
 
+  /**
+   * Writes `buildExecutableBuffer()` to `outputFileName`. Wrapper side.
+   * @returns {void}
+   * @throws {Error} When the file can't be written.
+   */
   createExecutable() {
     // CLI wrapper path: write the (pure) executable image to disk. Uses the
     // same fs.openSync/writeSync/closeSync calls as before — only the byte
@@ -462,8 +543,17 @@ class Linker {
     fs.closeSync(outFile);
   }
 
-  // `explainKey` (optional, #1098) selects a --explain catalog entry printed
-  // after the error line when explain mode is on; default output is unchanged.
+  /**
+   * Reports a link error and stops linking by throwing. Unless `silent`, prints
+   * the message to stderr (as `Error [id]: …` under `--show-err-id`, with a
+   * `[linker] ` prefix in verbose mode) and its explanation under `--explain`
+   * (#1098).
+   * @param {string} message
+   * @param {string|null} [explainKey=null]
+   * @param {string|null} [id=null] e.g. `lnk-011`.
+   * @returns {never}
+   * @throws {LinkerError} Always, carrying the message only (issue #1734).
+   */
   error(message, explainKey = null, id = null) {
     // The pure seam sets `silent` so it can throw without writing to the
     // console; the CLI wrapper leaves it false and keeps the existing output.
