@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { buildReportArtifacts } = require('../utils/reportArtifacts');
-const { InvalidExecutableFormatError, InterpreterRuntimeError, InputPauseSignal } = require('../utils/errors');
+const { InvalidExecutableFormatError, InterpreterRuntimeError, MemoryOverflowError, InputPauseSignal } = require('../utils/errors');
 const {
   constructSiblingFileName,
   readBinaryInput,
@@ -628,6 +628,10 @@ class Interpreter {
       cliErrorExit(`${fileName} is not a valid LCC executable file`, 1, 'NOT_LCC_FORMAT', 'int-016');
     }
 
+    // A program that doesn't fit at the load point is rejected before the banner,
+    // like LCC 6.3/6.5, which print only "Memory overflow" (#1668).
+    this.checkFitsAtLoadPoint(buffer);
+
     // this prints out when called by lcc.js
     console.log(`Starting interpretation of ${fileName}`);
 
@@ -643,6 +647,31 @@ class Interpreter {
     this.initialMem = this.mem.slice(); // Makes a copy of the memory array
   }
 
+  // Throws MemoryOverflowError when the program's code words don't fit between the
+  // load point and 0xFFFE: LCC 6.3/6.5 reject load point + size > 0xFFFF (#1668).
+  // Only walks the header far enough to find the code; malformed headers are left
+  // for loadExecutableBuffer to report.
+  checkFitsAtLoadPoint(buffer) {
+    if (!this.loadPoint) return;
+    let offset = 1; // past 'o'
+    while (offset < buffer.length) {
+      const entry = String.fromCharCode(buffer[offset++]);
+      if (entry === 'C') break;
+      if (entry === 'S' || entry === 'A') { offset += 2; continue; }
+      if (entry === 'G') {
+        offset += 2;
+        while (offset < buffer.length && buffer[offset] !== 0) offset++;
+        offset++;
+        continue;
+      }
+      return; // unknown entry: loadExecutableBuffer reports it
+    }
+    const words = Math.floor(Math.max(0, buffer.length - offset) / 2);
+    if (this.loadPoint + words > 0xFFFF) {
+      throw new MemoryOverflowError('Memory overflow');
+    }
+  }
+
   // extracts header entries and loads machine code into memory
   loadExecutableBuffer(buffer) {
     let offset = 0;
@@ -655,6 +684,7 @@ class Interpreter {
     // Do not store the 'o' signature in headerLines
 
     let startAddress = 0; // Default start address
+    const relocationAddresses = []; // A entries: words holding an address (#1687)
 
     // Read header entries until 'C' is encountered
     while (offset < buffer.length) {
@@ -694,6 +724,7 @@ class Interpreter {
         const address = buffer.readUInt16LE(offset);
         offset += 2;
         this.headerLines.push(`A ${address.toString(16).padStart(4, '0')}`);
+        relocationAddresses.push(address);
       } else {
         // Skip unknown entries or handle as needed
         this.raiseRuntimeError(new InvalidExecutableFormatError(`Unknown header entry: '${entryChar}'`, { explainKey: 'BAD_EXE_HEADER', id: 'int-015' }));
@@ -709,6 +740,15 @@ class Interpreter {
     }
 
     this.memMax = memIndex - 1; // Last memory address used
+
+    // Relocate: each A entry marks a word holding a program address, so add the
+    // load point to it, as LCC 6.3/6.5 do (#1687). A no-op at load point 0.
+    if (this.loadPoint) {
+      for (const address of relocationAddresses) {
+        const at = (this.loadPoint + address) & 0xFFFF;
+        this.mem[at] = (this.mem[at] + this.loadPoint) & 0xFFFF;
+      }
+    }
 
     // Set PC to loadPoint + startAddress
     this.pc = (this.loadPoint + startAddress) & 0xFFFF;

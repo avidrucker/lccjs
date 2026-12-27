@@ -92,7 +92,7 @@ node ./src/cli/lcc.js <infile> [options]
 | `-i` | Interactive stepping debugger (`.a` and `.e` files) |
 | `-e` | Efficient mode (use with `-i`: forward-only stepping, lower memory) |
 | `-c` | Colorblind mode (use with `-i`: alternate ANSI palette) |
-| `-l<hex>` | Load point (hex address offset for `.lst`/`.bst` display) |
+| `-l<hex>` | Load point: load and run the program at that address (decimal with `-l#N`); bad values stop with `Bad load point specified` |
 | `-o <outfile>` | Output file name (for linking) |
 | `-nostats` | Skip `.lst`/`.bst` report generation |
 | `-h` | Print help |

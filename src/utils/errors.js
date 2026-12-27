@@ -29,6 +29,10 @@ class InvalidExecutableFormatError extends LccError {}
 
 class InterpreterRuntimeError extends LccError {}
 
+// The program does not fit in memory at the requested load point: load point +
+// program size > 0xFFFF (#1668). The CLI prints LCC's "Memory overflow".
+class MemoryOverflowError extends InterpreterRuntimeError {}
+
 class AssemblerError extends LccError {}
 
 class LinkerError extends LccError {}
@@ -60,5 +64,6 @@ module.exports = {
   TestRunnerError,
   InvalidExecutableFormatError,
   InterpreterRuntimeError,
+  MemoryOverflowError,
   InputPauseSignal,
 };
