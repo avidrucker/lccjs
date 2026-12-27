@@ -1,0 +1,5 @@
+Starting assembly pass 1
+Starting assembly pass 2
+Starting interpretation of sweep.e
+lst file = sweep.lst
+bst file = sweep.bst
