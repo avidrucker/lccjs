@@ -77,6 +77,33 @@ class Linker {
     this.link(this.inputFiles, this.outputFileName);
   }
 
+  /**
+   * One header entry of an object module.
+   * - `S`: start address.
+   * - `G`: a global label's definition.
+   * - `E`: a reference to an external label in an 11-bit pc offset (e.g. `bl`).
+   * - `e`: a reference to an external label in a 9-bit pc offset (e.g. `ld`, `br`).
+   * - `V`: a whole word holding an external label's address (e.g. `.word x`).
+   * - `A`: an address to relocate.
+   * @typedef {{type: 'S'|'A', address: number} |
+   *   {type: 'G'|'E'|'e'|'V', address: number, label: string}} ObjectHeaderEntry
+   */
+
+  /**
+   * Parses the bytes of an object module (`.o`) held in memory. This is the
+   * linker's pure entry point for reading modules; the file-reading wrapper is
+   * `readObjectModule`.
+   *
+   * The format: `o`, then header entries (`S`/`A`: a 2-byte address; `G`/`E`/`e`/`V`:
+   * a 2-byte address and a NUL-terminated label), then `C`, then the code as
+   * little-endian words. A trailing odd byte after the code is ignored.
+   *
+   * @param {Buffer} buffer The module's bytes.
+   * @param {string} [filename='<buffer>'] Name used in error messages.
+   * @returns {{headers: ObjectHeaderEntry[], code: number[]}}
+   * @throws {LinkerError} When the bytes don't start with `o`, a header entry is
+   *   cut short or unknown, a label has no NUL terminator, or there's no `C` marker.
+   */
   parseObjectModuleBuffer(buffer, filename = '<buffer>') {
     let offset = 0;
 

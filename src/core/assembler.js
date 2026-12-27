@@ -239,6 +239,69 @@ class Assembler {
     }
   }
 
+  /**
+   * One line of the assembly listing, recorded in pass 2.
+   * @typedef {object} ListingEntry
+   * @property {number} lineNum Source line number (1-based).
+   * @property {number} locCtr Address of the line's first word.
+   * @property {string} sourceLine The line as written.
+   * @property {number[]} codeWords Words the line produced (empty for none).
+   * @property {string|null} label
+   * @property {string|null} mnemonic
+   * @property {string[]} operands
+   * @property {string} comment
+   */
+
+  /**
+   * What `assembleSource` returns for a `.a` file.
+   * @typedef {object} AssemblyResult
+   * @property {string} inputFileName
+   * @property {string} outputFileName The `.e` name, or `.o` for an object module.
+   * @property {boolean} isObjectModule True when the source makes a `.o` that needs linking.
+   * @property {number} startAddress Where execution starts (`.start` label, else 0).
+   * @property {number} loadPoint
+   * @property {Object<string, number>} symbolTable Label → address (a copy).
+   * @property {ListingEntry[]} listing Copies of the listing entries.
+   * @property {number[]} outputBuffer The assembled words (a copy).
+   * @property {Buffer} outputBytes The bytes of the `.e`/`.o` file: header, then code.
+   * @property {{lst: string|null, bst: string|null}} reports Report texts when
+   *   `buildReports` is true, otherwise both null.
+   * @property {{addressToLine: Map<number, {lineNumber: number, sourceLine: string}>,
+   *   allLines: string[]}} sourceMap Address → source line, for the debugger.
+   */
+
+  /**
+   * Assembles LCC source held in memory. This is the assembler's pure entry point
+   * (the CLI's `main()` reads the file and calls this).
+   *
+   * Current behavior that breaks the pure-seam rule is tracked in issue #1727:
+   * for `.hex`/`.bin` input this logs a "Loading …" line and returns `undefined`,
+   * and each assembly error is also printed with `console.error` before it throws.
+   *
+   * @param {string} sourceCode The whole source file's text.
+   * @param {object} [options]
+   * @param {string} [options.inputFileName] Name used in messages; its extension
+   *   picks the format (`.a` assembles; `.hex`/`.bin` load words; anything else is
+   *   rejected). Defaults to the instance's current name.
+   * @param {string} [options.outputFileName]
+   * @param {number} [options.listingLoadPoint=0] Display-only `-l` offset for the listing.
+   * @param {boolean} [options.verboseModeOn=false]
+   * @param {boolean} [options.explainModeOn=false] Add `--explain` text to errors.
+   * @param {boolean} [options.showErrIdOn=false] Add error IDs to errors.
+   * @param {boolean} [options.throwOnAssemblyError=true] Throw on error. When false,
+   *   an error ends the process instead (CLI behavior).
+   * @param {boolean} [options.buildReports=false] Also build the `.lst`/`.bst` texts.
+   * @param {string} [options.userName] Required when `buildReports` is true.
+   * @param {boolean} [options.includeComments=false] Keep comments in the reports.
+   * @param {Date} [options.now] Timestamp for the report header (default: now).
+   * @param {((message: string) => void)|null} [options.onProgress=null] Receives the
+   *   "Starting assembly pass N" lines; null keeps them silent.
+   * @returns {AssemblyResult|undefined} The result for `.a` input; `undefined` for
+   *   `.hex`/`.bin` input (issue #1727).
+   * @throws {AssemblerError} On any assembly error, with `exitCode` (1, or 0 for an
+   *   empty file), when `throwOnAssemblyError` is true. Also when `buildReports`
+   *   is true without `userName`.
+   */
   assembleSource(sourceCode, options = {}) {
     const {
       inputFileName = this.inputFileName,

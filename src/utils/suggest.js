@@ -1,5 +1,12 @@
 'use strict';
 
+/**
+ * Edit distance between two strings: the fewest single-character inserts,
+ * deletes or substitutions that turn `a` into `b`. Case-sensitive.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
 function levenshtein(a, b) {
   const m = a.length, n = b.length;
   if (m === 0) return n;
@@ -23,8 +30,15 @@ function levenshtein(a, b) {
   return dp[m][n];
 }
 
-// Returns the lexicographically-first candidate within maxDistance of token,
-// or null if none qualifies. Returns null for an exact match (distance 0).
+/**
+ * The closest candidate to `token` (case-insensitive edit distance), for a
+ * "did you mean" hint. On a tie, the lexicographically first candidate wins.
+ * @param {string} token The unrecognized word.
+ * @param {string[]} candidates The valid words.
+ * @param {number} [maxDistance=2] Farthest distance still suggested.
+ * @returns {string|null} The suggestion, or null when none is within
+ *   `maxDistance`, or when `token` matches a candidate exactly.
+ */
 function suggestClosest(token, candidates, maxDistance = 2) {
   if (!token || !candidates || candidates.length === 0) return null;
   const t = token.toLowerCase();

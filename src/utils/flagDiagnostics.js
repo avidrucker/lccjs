@@ -17,11 +17,17 @@ function groupLine(flags, singular, plural) {
   return `${many ? 'Flags' : 'Flag'} {${flags.join(', ')}} ${many ? plural : singular}.`;
 }
 
-// formatFlagDiagnostics({ unknown, unimplemented, deviated }) — build the
-// warning line(s) for flags that are unknown, known-but-unimplemented, or a
-// documented LCCjs deviation. Pure; returns string[] (empty when nothing
-// applies). Order: unknown, unimplemented, then per-flag deviation lines. All
-// categories are non-blocking warnings (the caller continues). See #1373/#1371.
+/**
+ * Builds the warning lines for flags that are unknown, known but not
+ * implemented, or a documented lccjs deviation. Pure. All are warnings; the
+ * caller carries on. See #1373/#1371.
+ * @param {object} [groups]
+ * @param {string[]} [groups.unknown=[]] Flags lccjs doesn't know.
+ * @param {string[]} [groups.unimplemented=[]] Known flags not implemented yet.
+ * @param {string[]} [groups.deviated=[]] Flags in `FLAG_DEVIATIONS`; others are skipped.
+ * @returns {string[]} In this order: the unknown line, the unimplemented line,
+ *   then one line per deviated flag. Empty when nothing applies.
+ */
 function formatFlagDiagnostics({ unknown = [], unimplemented = [], deviated = [] } = {}) {
   const lines = [
     groupLine(unknown, 'is not a known LCCjs flag', 'are not known LCCjs flags'),

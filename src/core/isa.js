@@ -40,21 +40,37 @@ const FIELDS = Object.freeze({
   trapvec:    Object.freeze({ lo: 0,  width: 8 }),
 });
 
-/** Sign-extend the low `width` bits of `value`. */
+/**
+ * Sign-extend the low `width` bits of `value`.
+ * @param {number} value Bits above `width` are ignored.
+ * @param {number} width 1–16.
+ * @returns {number} In -2^(width-1) .. 2^(width-1) - 1.
+ */
 function signExtend(value, width) {
   const signBit = 1 << (width - 1);
   const v = value & ((1 << width) - 1);
   return (v & signBit) ? v - (1 << width) : v;
 }
 
-/** Read field `name` out of a 16-bit word (sign-extended if the field is signed). */
+/**
+ * Read field `name` out of a 16-bit word (sign-extended if the field is signed).
+ * @param {string} name A key of `FIELDS`, e.g. `imm5`.
+ * @param {number} word
+ * @returns {number}
+ */
 function field(name, word) {
   const f = FIELDS[name];
   const raw = (word >> f.lo) & ((1 << f.width) - 1);
   return f.signed ? signExtend(raw, f.width) : raw;
 }
 
-/** Place `value` into field `name`: masked to the field's width, then shifted. */
+/**
+ * Place `value` into field `name`: masked to the field's width, then shifted.
+ * Out-of-range values are cut to the field's width without an error.
+ * @param {string} name A key of `FIELDS`, e.g. `imm5`.
+ * @param {number} value
+ * @returns {number} The field's bits in position, for OR-ing into a word.
+ */
 function put(name, value) {
   const f = FIELDS[name];
   return (value & ((1 << f.width) - 1)) << f.lo;

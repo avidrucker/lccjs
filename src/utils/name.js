@@ -63,6 +63,18 @@ function readLineFromStdin() {
   return input;
 }
 
+/**
+ * Returns the user's name for report headers, from `name.nnn` in the current
+ * working directory (as LCC does). When the file is missing, asks for the name
+ * on the terminal and saves it there. A wrapper-side helper: it reads stdin,
+ * writes files and can end the process.
+ * @param {string} [inputPath] Ignored; kept for callers (the name file is always
+ *   resolved from the working directory).
+ * @returns {string} The name (trimmed when read from the file).
+ * @throws {Error} Under Jest only, where `fatalExit` throws: when `name.nnn` is
+ *   missing and stdin isn't a terminal, or when the typed name is empty. Outside
+ *   Jest those cases end the process with exit code 1.
+ */
 function createNameFile(inputPath) {
   // Match oracle LCC behavior by always resolving name.nnn from cwd.
   // The input path is accepted for API compatibility but intentionally unused.

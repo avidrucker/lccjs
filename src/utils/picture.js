@@ -6,9 +6,14 @@
 const fs = require('fs');
 const { InvalidExecutableFormatError } = require('./errors');
 
-// Reads a null-terminated string starting at `offset`. Returns { str, offset }
-// where the returned offset points just past the terminating NUL (or past the
-// end of the buffer if no NUL was found). Pure — no I/O.
+/**
+ * Reads a NUL-terminated string from `offset`. Pure. Doesn't fail when there's
+ * no NUL: it reads to the end of the buffer.
+ * @param {ArrayLike<number>} buffer
+ * @param {number} offset
+ * @returns {{str: string, offset: number}} The text, and the offset just past the
+ *   NUL (or `buffer.length` when there was none).
+ */
 function readNullTerminatedString(buffer, offset) {
     let str = '';
     while (offset < buffer.length) {
@@ -19,13 +24,27 @@ function readNullTerminatedString(buffer, offset) {
     return { str, offset };
 }
 
-// Pure parse of an LCC object/executable buffer into a structured "picture":
-//   { header: [...entries], codeWords: [...numbers] }
-// Each header entry carries a `type` char. Address-bearing entries (S/A) add a
-// numeric `address`; label-bearing entries (G/E/e/V) add `address` plus a string
-// `label`. The leading 'o' magic and the terminating 'C' are included as bare
-// entries. Throws InvalidExecutableFormatError on malformed input — no
-// console output, no process.exit, no file I/O (the CLI wrapper owns those).
+/**
+ * One entry in a picture's header. `type` is `o` or `C` (bare markers, no other
+ * fields), `S`/`A` (with `address`), or `G`/`E`/`e`/`V` (with `address` and `label`).
+ * @typedef {object} PictureHeaderEntry
+ * @property {string} type
+ * @property {number} [address]
+ * @property {string} [label]
+ */
+
+/**
+ * Parses an `.o` or `.e` file's bytes into a "picture" for display. Pure.
+ *
+ * More lenient than the linker's `parseObjectModuleBuffer`: a label with no NUL
+ * terminator runs to the end of the buffer, and a missing `C` marker isn't an
+ * error (the header just ends). A trailing odd byte is ignored.
+ *
+ * @param {Buffer} buffer
+ * @returns {{header: PictureHeaderEntry[], codeWords: number[]}}
+ * @throws {InvalidExecutableFormatError} When the buffer is empty, doesn't start
+ *   with `o`, ends inside an entry's address, or has an unknown entry type.
+ */
 function parseObjectPicture(buffer) {
     let offset = 0;
     const fileSize = buffer.length;
@@ -89,9 +108,12 @@ function parseObjectPicture(buffer) {
     return { header, codeWords };
 }
 
-// Pure render of a parsed picture (the inverse sink of parseObjectPicture) into
-// the multi-line display string. Code words wrap 8 per line. Returns a string;
-// the CLI is the only thing that prints it.
+/**
+ * Formats a parsed picture as display text: `Header:` with one entry per line
+ * (addresses as 4 hex digits), then `Code:` with 8 words per line. Pure.
+ * @param {{header: PictureHeaderEntry[], codeWords: number[]}} picture
+ * @returns {string} Lines joined with `\n`, no trailing newline.
+ */
 function formatPicture({ header, codeWords }) {
     const lines = ['Header:'];
     for (const entry of header) {

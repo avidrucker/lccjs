@@ -9,6 +9,18 @@
  */
 const { generateBSTLSTContent } = require('./genStats.js');
 
+/**
+ * Builds the `.lst` and `.bst` texts in memory (no files). Pass the assembler
+ * for an assembly listing, the interpreter for a run, or both.
+ * @param {object} options
+ * @param {object|null} [options.assembler=null] An `Assembler` after assembly.
+ * @param {object|null} [options.interpreter=null] An `Interpreter` after a run.
+ * @param {string} [options.userName] Shown in the report header; `ANONYMOUS` when empty.
+ * @param {string} options.inputFileName
+ * @param {boolean} [options.includeComments=false]
+ * @param {Date} [options.now] Header timestamp (default: now).
+ * @returns {{lstContent: string, bstContent: string}}
+ */
 function buildReportArtifacts(options) {
   const {
     assembler = null,

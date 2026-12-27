@@ -1,5 +1,26 @@
 // genStats.js
 
+/**
+ * Builds the text of one report: the `.lst` (codes in hex) or the `.bst`
+ * (codes in binary). Pure.
+ *
+ * Sections, in order: a header line with the date and `userName`; the
+ * executable's header entries; the code (from the assembler's listing, or
+ * else from the interpreter's memory as loaded); and, when an interpreter is
+ * given, the program's output and its run statistics.
+ *
+ * @param {object} options
+ * @param {boolean} options.isBST True for the `.bst` (binary), false for the `.lst` (hex).
+ * @param {object} [options.interpreter] An `Interpreter` after a run.
+ * @param {object} [options.assembler] An `Assembler` after assembly.
+ * @param {string} [options.userName] `ANONYMOUS` when empty.
+ * @param {string} [options.inputFileName]
+ * @param {boolean} [options.includeComments] Changes the code section's heading
+ *   (`Loc   Code` instead of `Loc   Code           Source Code`) and adds
+ *   `; <comment>` to words loaded from a `.bin` file. Source lines are shown either way.
+ * @param {Date} [options.now=new Date()] Header timestamp.
+ * @returns {string}
+ */
 function generateBSTLSTContent(options) {
   const {
     isBST,

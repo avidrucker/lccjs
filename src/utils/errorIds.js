@@ -53,10 +53,14 @@ const ASM_ERROR_IDS = Object.freeze({
   'Bad bit in binary number':               { id: 'asm-033', explainKey: 'BAD_BINARY_DIGIT' },
 });
 
-// normalize(message) — recover the condition key from a rendered message by stripping the
-// two runtime suffixes that vary per occurrence:
-//   - interpolation: `Invalid mnemonic: ${x}` → `Invalid mnemonic`
-//   - verbose suggestClosest: `Bad register. Did you mean 'r0'?` → `Bad register`
+/**
+ * The registry key for a rendered error message: strips the parts that vary per
+ * occurrence, a `. Did you mean …` hint and a `: <detail>` suffix.
+ * Examples: `Invalid mnemonic: foo` → `Invalid mnemonic`;
+ * `Bad register. Did you mean 'r0'?` → `Bad register`.
+ * @param {unknown} message null/undefined read as ''.
+ * @returns {string}
+ */
 function normalize(message) {
   return String(message == null ? '' : message)
     .replace(/\. Did you mean .*$/, '')   // verbose "Did you mean '…'?" suffix
@@ -111,16 +115,28 @@ const LNK_ERROR_IDS = Object.freeze({
   'Header address out of range':         { id: 'lnk-012', explainKey: 'BAD_OBJECT_HEADER' },
 });
 
-// lookupErrorId(message) — the registry id for a (possibly rendered) message, or null.
+/**
+ * The assembler error ID (`asm-NNN`) for a message, looked up by its normalized
+ * form in `ASM_ERROR_IDS`. Interpreter and linker IDs travel on their errors
+ * instead, so they aren't found here.
+ * @param {string|null|undefined} message
+ * @returns {string|null}
+ */
 function lookupErrorId(message) {
   if (!message) return null;
   const entry = ASM_ERROR_IDS[normalize(message)];
   return entry ? entry.id : null;
 }
 
-// validateErrorIds(reg) — load-time guard (mirrors ilcc validateCommandRegistry): every id
-// must match /^asm-\d{3}$/ and be unique. Throws on violation so a bad/duplicate id breaks
-// require(), not silently ships. Exported so a spec can prove it has teeth.
+/**
+ * Load-time check of an ID registry: every ID must look like `asm-NNN`, `int-NNN`
+ * or `lnk-NNN` (three digits) and be unique within the registry. Runs on
+ * `require()`, so a bad table fails loudly instead of shipping.
+ * @template {Object<string, {id: string}>} T
+ * @param {T} reg
+ * @returns {T} The same registry.
+ * @throws {Error} On a malformed or duplicate ID.
+ */
 function validateErrorIds(reg) {
   const seen = new Set();
   for (const [key, entry] of Object.entries(reg)) {
