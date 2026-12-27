@@ -1,0 +1,545 @@
+{"kind":"error","class":"AssemblerError","message":"Bad label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Bad register","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid number for .org directive","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid operation","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Undefined label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Duplicate label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Bad number","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Missing register","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"String constant missing leading quote","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Label on .start directive not in program","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Missing operand","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Missing number","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Backward address on .org","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"error","class":"AssemblerError","message":"Bad operand--not a valid label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Empty file","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"AssemblerError","message":"Character literal must contain exactly one character: 'ab'","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"offset6 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"pcoffset9 out of range for st","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"imm5 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"software breakpoint","id":"int-009","explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"mov immediate value out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"malformed character literal","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"pcoffset9 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Bad bit in binary number","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Missing terminating quote","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"mvi immediate out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Program too big","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Bad load point specified","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -lzz","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#abc","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l-1","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#-1","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l10000","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#65536","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -r","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -lzz","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l10000","id":null}
+{"kind":"fatalExit","message":"Bad load point specified","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -lzz","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#abc","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l-1","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#-1","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l10000","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l#65536","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -r","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -lzz","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -l10000","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"error","class":"MemoryOverflowError","message":"Memory overflow","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Memory overflow","id":null}
+{"kind":"fatalExit","message":"Bad load point specified: -lzz","id":null}
+{"kind":"fatalExit","message":"Cannot open executable file out.e","id":null}
+{"kind":"fatalExit","message":"Cannot open executable file out.e","id":null}
+{"kind":"fatalExit","message":"Missing file name after -o","id":null}
+{"kind":"fatalExit","message":"Missing file name after -o","id":null}
+{"kind":"fatalExit","message":"Missing file name after -o","id":null}
+{"kind":"fatalExit","message":"Missing output file name","id":null}
+{"kind":"fatalExit","message":"Missing output file name","id":null}
+{"kind":"cliErrorExit","message":"Cannot open input file nofile.e","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliWrappedErrorExit","message":"Error running demoN.e: Floating point exception","id":"int-001"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliWrappedErrorExit","message":"Error running demoN.e: Floating point exception","id":"int-001"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"cliWrappedErrorExit","message":"Error running demo-024-pass-by-name-thunks.e: Trap vector out of range","id":"int-008"}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"LinkerError","message":"Unterminated label in e entry","id":"lnk-004","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"pcoffset11 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"pcoffset9 out of range for st","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"pcoffset9 out of range for ld","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: G entry at 32767 in a 1107-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry $ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Invalid G entry","id":"lnk-003","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u0000 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unterminated label in G entry","id":"lnk-004","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry [ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d3ÿ_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"<buffer> not a linkable file","id":"lnk-001","explainKey":"NOT_LINKABLE"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry É in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: S entry at 1000 in a 18-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry f in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ; in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Invalid E entry","id":"lnk-003","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: V entry at 32767 in a 36-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ¡ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u0004 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"<buffer> is not a linkable module","id":"lnk-007","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unterminated label in E entry","id":"lnk-004","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: e entry at 19973 in a 23-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry d in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: E entry at 1107 in a 14-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ¸ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ý in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"¨2_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f1e_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry £ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1_ù is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"#2_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unterminated label in V entry","id":"lnk-004","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Ð in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Invalid e entry","id":"lnk-003","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry 6 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1_ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ¥ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"dV2_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d:_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f2_A0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d3_í is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d21 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Invalid S entry","id":"lnk-002","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry H in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"\u001f1_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1E_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Y in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"fý_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry â in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ½ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d2}0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \\ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry D in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1ø0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1_2A is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1_0He\t is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Invalid V entry","id":"lnk-003","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry × in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry T in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry § in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry & in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1_Ï is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d3e_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f©_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry % in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u0015 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"®1_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1d1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d2_\u0011 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ì in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_§ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry _ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ÿ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u0005 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Ó in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ò in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u0010 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u0003 in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f\u0002_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f1V_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Â in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"fA1_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ~ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry } in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Ü in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry c in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_G0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f1_ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry O in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_1ûe\u0004|d1_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ß in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Invalid A entry","id":"lnk-005","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"\u000e1_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry È in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_\u0006 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d2\u00060 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry L in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_Ó is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry v in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \t in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry b in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_C0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1ß0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Gf1_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry r in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ï in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry º in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"dA3_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry i in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1§0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1©1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f1_0V is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1_û is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry µ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry p in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry - in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ? in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ° in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1_\u0006 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"32_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d¸_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u001d in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"\u00061_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1ÿ2 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1_¢ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ¹ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Ö in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ë in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Cf2_0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ÷ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d1_Ý is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ª in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry   in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"d-_2 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry ú in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"f1_Ð is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \b in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry = in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry @ in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry n in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry M in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Þ1_1 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f2_ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f1_ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"d1µ0 is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"f1_{ is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry \u000e in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry  in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unknown header entry Á in file <buffer>","id":"lnk-006","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Unknown extended opcode: 18","id":"int-003","explainKey":"UNKNOWN_OPCODE"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"error","class":"LinkerError","message":"ghost is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Bad bit in binary number","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"imm5 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"mov immediate value out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"offset6 out of range","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"1 test case(s) failed","id":null}
+{"kind":"fatalExit","message":"1 test case(s) failed","id":null}
+{"kind":"fatalExit","message":"1 test case(s) failed","id":null}
+{"kind":"error","class":"TestSpecError","message":"Malformed test spec JSON: Expected property name or '}' in JSON at position 2 (line 1 column 3)","id":null,"explainKey":null}
+{"kind":"cliErrorExit","message":"Malformed test spec JSON: Expected property name or '}' in JSON at position 2 (line 1 column 3)","id":null}
+{"kind":"error","class":"TestRunnerError","message":"Test-runner program not found: /tmp/lccjs-test-mode-missing-GnsPiT/missing.a","id":null,"explainKey":null}
+{"kind":"cliErrorExit","message":"Test-runner program not found: /tmp/lccjs-test-mode-missing-GnsPiT/missing.a","id":null}
+{"kind":"fatalExit","message":"Missing register","id":null}
+{"kind":"fatalExit","message":"Missing register","id":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unknown header entry: 'X'","id":null,"explainKey":"BAD_EXE_HEADER"}
+{"kind":"fatalExit","message":"Runtime Error: Unknown header entry: 'X'","id":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unknown header entry: 'X'","id":null,"explainKey":"BAD_EXE_HEADER"}
+{"kind":"fatalExit","message":"Runtime Error: Unknown header entry: 'X'","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"fatalExit","message":"Runtime Error: Floating point exception","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"fatalExit","message":"Runtime Error: Floating point exception","id":null}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"fatalExit","message":"imm5 out of range","id":null}
+{"kind":"fatalExit","message":"Bad register","id":null}
+{"kind":"fatalExit","message":"Missing register","id":null}
+{"kind":"fatalExit","message":"Bad label","id":null}
+{"kind":"fatalExit","message":"offset6 out of range","id":null}
+{"kind":"fatalExit","message":"Missing number","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Invalid operation","id":null}
+{"kind":"fatalExit","message":"pcoffset11 out of range","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliWrappedErrorExit","message":"Error running div0.e: Floating point exception","id":"int-001"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliWrappedErrorExit","message":"Error running rem0.e: Floating point exception","id":"int-001"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"cliWrappedErrorExit","message":"Error running badtrap.e: Trap vector out of range","id":"int-008"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliWrappedErrorExit","message":"Error running div0.e: Floating point exception","id":"int-001"}
+{"kind":"fatalExit","message":"Undefined label","id":null}
+{"kind":"fatalExit","message":"Duplicate label","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"din: unexpected EOF on stdin","id":"int-005","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"din: unexpected EOF on stdin","id":"int-005","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"din: unexpected EOF on stdin","id":"int-005","explainKey":"EOF_ON_STDIN"}
+{"kind":"fatalExit","message":"imm5 out of range","id":null}
+{"kind":"fatalExit","message":"imm5 out of range","id":null}
+{"kind":"cliErrorExit","message":"broken.e is not a valid LCC executable file","id":"int-016"}
+{"kind":"fatalExit","message":"breakpoint hit off-TTY","id":null}
+{"kind":"fatalExit","message":"Error: line 1 in .bin file does not have exactly 16 bits: \"0101001001\"","id":null}
+{"kind":"fatalExit","message":"Error: line 1 in .bin file is not purely binary: \"0101001001001XYZ\"","id":null}
+{"kind":"fatalExit","message":"Error: line 1 in .hex file does not have exactly 4 nibbles: \"1A2\"","id":null}
+{"kind":"fatalExit","message":"Error: line 1 in .hex file is not purely hexadecimal: \"1G2F\"","id":null}
+{"kind":"error","class":"AssemblerError","message":"Bad register","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":null,"explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"AssemblerError","message":"pcoffset9 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"imm5 out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"mov immediate value out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"mvi immediate out of range","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Missing register","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Bad label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Undefined label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Duplicate label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid number for .org directive","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Backward address on .org","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Bad operand--not a valid label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid operation","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Program too big","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid operation. Did you mean 'add'?","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Unknown extended opcode: 14","id":"int-003","explainKey":"UNKNOWN_OPCODE"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"din: unexpected EOF on stdin","id":"int-005","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"sin: unexpected EOF on stdin","id":"int-004","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"ain: unexpected EOF on stdin","id":"int-007","explainKey":"EOF_ON_STDIN"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Floating point exception","id":"int-001"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Trap vector out of range","id":"int-008"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Unknown extended opcode: 14","id":"int-003"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: din: unexpected EOF on stdin","id":"int-005"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: sin: unexpected EOF on stdin","id":"int-004"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: ain: unexpected EOF on stdin","id":"int-007"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"t.e is not in lcc format","id":"int-010","explainKey":"NOT_LCC_FORMAT"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Invalid file signature: missing \"o\"","id":"int-011","explainKey":"NOT_LCC_FORMAT"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Incomplete start address in header","id":"int-012","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Incomplete G entry in header","id":"int-013","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Incomplete A entry in header","id":"int-014","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unknown header entry: 'Z'","id":"int-015","explainKey":"BAD_EXE_HEADER"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: t.e is not in lcc format","id":"int-010"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Invalid file signature: missing \"o\"","id":"int-011"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Incomplete start address in header","id":"int-012"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Incomplete G entry in header","id":"int-013"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Incomplete A entry in header","id":"int-014"}
+{"kind":"cliWrappedErrorExit","message":"Error running t.e: Unknown header entry: 'Z'","id":"int-015"}
+{"kind":"cliErrorExit","message":"/tmp/explain1247-NOT_LCC_FORMAT.e is not a valid LCC executable file","id":"int-016"}
+{"kind":"cliErrorExit","message":"Incomplete start address in header","id":"int-012"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"badSignature.e is not in lcc format","id":"int-010","explainKey":"NOT_LCC_FORMAT"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"software breakpoint","id":"int-009","explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"userName is required when buildReports is true","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"din: unexpected EOF on stdin","id":"int-005","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"hin: unexpected EOF on stdin","id":"int-006","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"ain: unexpected EOF on stdin","id":"int-007","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"sin: unexpected EOF on stdin","id":"int-004","explainKey":"EOF_ON_STDIN"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Incomplete start address in header","id":"int-012","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Incomplete G entry in header","id":"int-013","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Incomplete A entry in header","id":"int-014","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unknown header entry: 'X'","id":"int-015","explainKey":"BAD_EXE_HEADER"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"boom","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"oops","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Runtime Error: Floating point exception","id":null}
+{"kind":"fatalExit","message":"Runtime Error: boom","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"fatalExit","message":"Runtime Error: Floating point exception","id":null}
+{"kind":"fatalExit","message":"Invalid operation. Did you mean 'sleep'?","id":null}
+{"kind":"fatalExit","message":"Invalid operation","id":null}
+{"kind":"fatalExit","message":"Invalid operation. Did you mean 'sleep'?","id":null}
+{"kind":"error","class":"LinkerError","message":"<buffer> not a linkable file","id":"lnk-001","explainKey":"NOT_LINKABLE"}
+{"kind":"fatalExit","message":"Undefined label","id":null}
+{"kind":"fatalExit","message":"Missing terminating quote","id":null}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Invalid number for .org directive","id":null}
+{"kind":"fatalExit","message":"Invalid operation","id":null}
+{"kind":"fatalExit","message":"String constant missing leading quote","id":null}
+{"kind":"fatalExit","message":"Unknown escape sequence: \\q","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"fatalExit","message":"Runtime Error: Floating point exception","id":null}
+{"kind":"error","class":"AssemblerError","message":"userName is required when buildReports is true","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Unsupported file type","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Error: .ap files are not supported by assembler.js - Did you mean to use assemblerPlus.js?","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Undefined label","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Empty file","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Character literal must contain exactly one character: 'ab'","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Character literal must contain exactly one character: '/;'","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Character literal must contain exactly one character: '/n'","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Character literal must contain exactly one character: '//'","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Character literal must contain exactly one character: '/\\'","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"malformed character literal","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid escape sequence: \\;","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid operation","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Line exceeds maximum length of 300 characters","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"fatalExit","message":"Bad register. Did you mean 'r5'?","id":null}
+{"kind":"fatalExit","message":"Bad register","id":null}
+{"kind":"fatalExit","message":"malformed character literal","id":null}
+{"kind":"fatalExit","message":"Duplicate label","id":null}
+{"kind":"fatalExit","message":"imm5 out of range","id":null}
+{"kind":"fatalExit","message":"imm5 out of range","id":null}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"fatalExit","message":"Missing number","id":null}
+{"kind":"fatalExit","message":"Missing register","id":null}
+{"kind":"fatalExit","message":"Bad register","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Invalid operation","id":null}
+{"kind":"fatalExit","message":"mvi immediate out of range","id":null}
+{"kind":"fatalExit","message":"Bad label","id":null}
+{"kind":"fatalExit","message":"Missing .lccplus directive","id":null}
+{"kind":"fatalExit","message":"Missing register","id":null}
+{"kind":"fatalExit","message":"Missing register","id":null}
+{"kind":"fatalExit","message":"sound slot out of range","id":null}
+{"kind":"error","class":"LinkerError","message":"bad.o not a linkable file","id":"lnk-001","explainKey":"NOT_LINKABLE"}
+{"kind":"error","class":"LinkerError","message":"Invalid S entry","id":"lnk-002","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Invalid G entry","id":"lnk-003","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Unterminated label in G entry","id":"lnk-004","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"termNoCode.o is not a linkable module","id":"lnk-007","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"More than one global declaration for main","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"missing is an undefined external reference","id":null,"explainKey":null}
+{"kind":"cliErrorExit","message":"Error: No input object modules specified","id":null}
+{"kind":"error","class":"LinkerError","message":"bad input","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"ghost is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"prnt is an undefined external reference. Did you mean 'print'?","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"prnt is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"xyz_far_away is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Invalid S entry","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Multiple entry points","id":null,"explainKey":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unexpected end of file","id":null,"explainKey":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"File does not start with 'o'","id":null,"explainKey":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unknown header entry type: Z","id":null,"explainKey":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"Unexpected end of file while reading S entry","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Usage: assembler.js <input filename>","id":null}
+{"kind":"fatalExit","message":"Empty file","id":null}
+{"kind":"cliErrorExit","message":"Cannot open input file doesNotExist.a","id":null}
+{"kind":"fatalExit","message":"Line exceeds maximum length of 300 characters","id":null}
+{"kind":"fatalExit","message":"Missing file name after -o","id":null}
+{"kind":"cliErrorExit","message":"Usage: node interpreter.js <input filename> [options]","id":null}
+{"kind":"cliErrorExit","message":"Cannot open input file doesNotExist.e","id":null}
+{"kind":"cliErrorExit","message":"Unsupported file type for interpreter.js (expected .e)","id":null}
+{"kind":"cliErrorExit","message":"badSignature.e is not in lcc format","id":null}
+{"kind":"cliErrorExit","message":"badSignatureBeforeStats.e is not in lcc format","id":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"cliErrorExit","message":"Runtime Error: Trap vector out of range","id":"int-008"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliErrorExit","message":"Runtime Error: Floating point exception","id":"int-001"}
+{"kind":"fatalExit","message":"Undefined label","id":null}
+{"kind":"fatalExit","message":"Label on .start directive not in program","id":null}
+{"kind":"fatalExit","message":"Bad label","id":null}
+{"kind":"fatalExit","message":"Duplicate label","id":null}
+{"kind":"fatalExit","message":"pcoffset9 out of range","id":null}
+{"kind":"fatalExit","message":"pcoffset9 out of range for st","id":null}
+{"kind":"fatalExit","message":"Bad number","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"error","class":"LinkerError","message":"ghost is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"More than one global declaration for shared","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"missing is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"bad.o not a linkable file","id":"lnk-001","explainKey":"NOT_LINKABLE"}
+{"kind":"error","class":"LinkerError","message":"bad.o not a linkable file","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Invalid S entry","id":"lnk-002","explainKey":"BAD_OBJECT_HEADER"}
+{"kind":"error","class":"LinkerError","message":"Invalid S entry","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Multiple entry points","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"junk not a linkable file","id":"lnk-001","explainKey":"NOT_LINKABLE"}
+{"kind":"fatalExit","message":"Invalid operation","id":null}
+{"kind":"fatalExit","message":"Bad label","id":null}
+{"kind":"fatalExit","message":"imm5 out of range","id":null}
+{"kind":"fatalExit","message":"offset6 out of range","id":null}
+{"kind":"fatalExit","message":"mvi immediate out of range","id":null}
+{"kind":"fatalExit","message":"mov immediate value out of range","id":null}
+{"kind":"error","class":"AssemblerError","message":"Line exceeds maximum length of 300 characters","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Missing number","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Trap vector out of range","id":"int-008","explainKey":"TRAP_VECTOR_RANGE"}
+{"kind":"fatalExit","message":"Bad operand--not a valid label","id":null}
+{"kind":"fatalExit","message":"Missing operand","id":null}
+{"kind":"fatalExit","message":"Invalid operation","id":null}
+{"kind":"fatalExit","message":"Bad label","id":null}
+{"kind":"error","class":"TestSpecError","message":"Malformed test spec JSON: Expected property name or '}' in JSON at position 2 (line 1 column 3)","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Test spec must be a JSON object with \"program\" and \"tests\".","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Test spec is missing a string \"program\" field.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Test spec \"tests\" must be an array of test cases.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Test spec \"tests\" must contain at least one test case.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"tests[0] is missing a string \"input\" field.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"tests[0] is missing a string \"expected_output\" field.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"tests[0] must be an object.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"tests[0] \"exit_code\" must be an integer.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"tests[0] \"timeout_sec\" must be a positive number.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"tests[0] \"name\" must be a string.","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"No input file specified.","id":null}
+{"kind":"fatalExit","message":"Unsupported file type for lccplus (expected .ap or .ep)","id":null}
+{"kind":"error","class":"TestSpecError","message":"Fenced test spec is empty.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Fenced test spec must begin with a \"program:\" header (got: \"test: c\").","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Fenced test spec \"program:\" header has no value.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Fenced test spec must contain at least one test case.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Expected a \"test:\" line to start a test case (got: \"garbage line\").","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Expected \"exit:\", \"timeout:\", or \"--- input ---\" in test case \"c\" (got: \"--- expected ---\").","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"test case \"c\" reached \"--- end ---\" before \"--- expected ---\".","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"test case \"c\" is missing its \"--- end ---\" delimiter.","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"\"exit:\" must be an integer in test case \"c\" (got: \"nope\").","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"\"timeout:\" must be a positive number in test case \"c\" (got: \"-3\").","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"Unknown key \"bogus:\" in test case \"c\" (expected \"exit:\" or \"timeout:\").","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"No machine word produced (internal assembler error)","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Errors encountered during Pass 2.","id":null,"explainKey":null}
+{"kind":"error","class":"TestRunnerError","message":"Test-runner program not found: /tmp/does-not-exist-12345.a","id":null,"explainKey":null}
+{"kind":"fatalExit","message":"Fatal: name.nnn not found and stdin is not a terminal.","id":null}
+{"kind":"cliErrorExit","message":"Incomplete start address in header","id":"int-002"}
+{"kind":"cliErrorExit","message":"Runtime Error: Unknown opcode: 5","id":"int-001"}
+{"kind":"cliErrorExit","message":"Usage: ...","id":null}
+{"kind":"cliErrorExit","message":"Runtime Error: Floating point exception","id":"int-003"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"cliWrappedErrorExit","message":"Error running foo.e: Floating point exception","id":"int-001"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"x","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"ghost is an undefined external reference","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Invalid operation","id":null,"explainKey":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"input.e is not in lcc format","id":"int-010","explainKey":"NOT_LCC_FORMAT"}
+{"kind":"error","class":"InterpreterRuntimeError","message":"Floating point exception","id":"int-001","explainKey":"DIV_BY_ZERO"}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: A entry at 2 in a 2-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: V entry at 2 in a 2-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: e entry at 5 in a 2-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: E entry at 65535 in a 2-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: G entry at 3 in a 2-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"Header address out of range: S entry at 65535 in a 1-word module","id":null,"explainKey":null}
+{"kind":"error","class":"LccError","message":"base error","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"assembler failed","id":null,"explainKey":null}
+{"kind":"error","class":"LinkerError","message":"linker failed","id":null,"explainKey":null}
+{"kind":"error","class":"InvalidExecutableFormatError","message":"bad executable","id":null,"explainKey":null}
+{"kind":"error","class":"TestSpecError","message":"bad test spec","id":null,"explainKey":null}
+{"kind":"error","class":"InterpreterRuntimeError","message":"runtime failed","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Label on .start directive not in program","id":null,"explainKey":null}
+{"kind":"error","class":"AssemblerError","message":"Undefined label","id":null,"explainKey":null}

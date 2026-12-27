@@ -1,0 +1,2389 @@
+{
+ "root": "/tmp/wt-1738",
+ "sites": [
+  {
+   "file": "src/cli/lcc.js",
+   "line": 41,
+   "kind": "cliWrappedErrorExit",
+   "message": "Error handling name file:",
+   "id": "(passes through)",
+   "how": "id travels on the error"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 63,
+   "kind": "fatalExit",
+   "message": "No input file specified. Printing help message.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 82,
+   "kind": "fatalExit",
+   "message": "Missing output file name",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 85,
+   "kind": "fatalExit",
+   "message": "Missing file name after -o",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 89,
+   "kind": "cliErrorExit",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 249,
+   "kind": "cliErrorExit",
+   "message": null,
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 259,
+   "kind": "cliErrorExit",
+   "message": null,
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 316,
+   "kind": "fatalExit",
+   "message": "${…} test case(s) failed",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 401,
+   "kind": "fatalExit",
+   "message": null,
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 410,
+   "kind": "fatalExit",
+   "message": null,
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 462,
+   "kind": "fatalExit",
+   "message": "Printing help message after -h flag used.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 501,
+   "kind": "cliErrorExit",
+   "message": "Missing spec path after --test",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 509,
+   "kind": "cliErrorExit",
+   "message": "Missing value after --max-steps",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 513,
+   "kind": "cliErrorExit",
+   "message": "Invalid --max-steps value: ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 609,
+   "kind": "cliWrappedErrorExit",
+   "message": "Error assembling ${…}:",
+   "id": "(passes through)",
+   "how": "id travels on the error"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 676,
+   "kind": "fatalExit",
+   "message": "Memory overflow",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/cli/lcc.js",
+   "line": 702,
+   "kind": "cliWrappedErrorExit",
+   "message": "Error running ${…}:",
+   "id": "(passes through)",
+   "how": "id travels on the error"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 51,
+   "kind": "new Error",
+   "message": "isa.js row '${…}' has unknown form '${…}'",
+   "id": null,
+   "how": "plain Error: no id field"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 170,
+   "kind": "new AssemblerError",
+   "message": null,
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 188,
+   "kind": "assembler this.abortAssembly",
+   "message": "Line exceeds maximum length of 300 characters",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 194,
+   "kind": "assembler this.createAssemblyError",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 197,
+   "kind": "fatalExit",
+   "message": null,
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 207,
+   "kind": "assembler this.createAssemblyError",
+   "message": "userName is required when buildReports is true",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 376,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: .ap files are not supported by assembler.js - Did you mean to use assemblerPlus.js?",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 381,
+   "kind": "assembler this.abortAssembly",
+   "message": "Unsupported file type",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 394,
+   "kind": "assembler this.abortAssembly",
+   "message": "Empty file",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 398,
+   "kind": "assembler this.abortAssembly",
+   "message": "Errors encountered during Pass 1.",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 405,
+   "kind": "assembler this.unlocatedError",
+   "message": "Label on .start directive not in program",
+   "id": "asm-032",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 440,
+   "kind": "assembler this.abortAssembly",
+   "message": "Errors encountered during Pass 2.",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 544,
+   "kind": "assembler this.error",
+   "message": "invalid header entry error",
+   "id": "asm-017",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 574,
+   "kind": "fatalExit",
+   "message": "Usage: assembler.js <input filename>",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 577,
+   "kind": "cliErrorExit",
+   "message": "Usage: assembler.js <input filename>",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 587,
+   "kind": "cliErrorExit",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 635,
+   "kind": "cliErrorExit",
+   "message": "Cannot open output file ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 754,
+   "kind": "assembler this.error",
+   "message": "Bad label",
+   "id": "asm-001",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 758,
+   "kind": "assembler this.error",
+   "message": "Duplicate label",
+   "id": "asm-002",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 792,
+   "kind": "assembler this.error",
+   "message": "Program too big",
+   "id": "asm-003",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 857,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .hex file is not purely hexadecimal: \"${…}\"",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 860,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .hex file does not have exactly 4 nibbles: \"${…}\"",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 880,
+   "kind": "assembler this.abortAssembly",
+   "message": "Empty file",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 929,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .bin file is not purely binary: \"${…}\"",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 932,
+   "kind": "assembler this.abortAssembly",
+   "message": "Error: line ${…} in .bin file does not have exactly 16 bits: \"${…}\"",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 952,
+   "kind": "assembler this.abortAssembly",
+   "message": "Empty file",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1058,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing terminating quote",
+   "id": "asm-010",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1078,
+   "kind": "assembler this.error",
+   "message": "Unknown escape sequence: \\${…}",
+   "id": "asm-022",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1102,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1106,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad operand--not a valid label",
+   "id": "asm-008",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1116,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1123,
+   "kind": "assembler this.failAssembly",
+   "message": "Invalid number for .org directive",
+   "id": "asm-018",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1127,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1131,
+   "kind": "assembler this.failAssembly",
+   "message": "Backward address on .org",
+   "id": "asm-019",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1147,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1151,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad operand--not a valid label",
+   "id": "asm-008",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1168,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1172,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad operand--not a valid label",
+   "id": "asm-008",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1184,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1190,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1196,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1209,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1213,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1242,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1250,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing number",
+   "id": "asm-007",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1255,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1267,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1279,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1286,
+   "kind": "assembler this.failAssembly",
+   "message": "String constant missing leading quote",
+   "id": "asm-020",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1291,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing terminating quote",
+   "id": "asm-010",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1318,
+   "kind": "assembler this.failAssembly",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1337,
+   "kind": "assembler this.error",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1345,
+   "kind": "assembler this.error",
+   "message": "No machine word produced (internal assembler error)",
+   "id": "asm-031",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1367,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1372,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1396,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1402,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing number",
+   "id": "asm-007",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1411,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1414,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad label",
+   "id": "asm-001",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1421,
+   "kind": "assembler this.failAssembly",
+   "message": "Undefined label",
+   "id": "asm-009",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1426,
+   "kind": "assembler this.error",
+   "message": "pcoffset9 out of range",
+   "id": "asm-013",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1442,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1444,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1451,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1461,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1481,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1491,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1503,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1513,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1516,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1521,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad label",
+   "id": "asm-001",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1535,
+   "kind": "assembler this.error",
+   "message": "pcoffset9 out of range for ld",
+   "id": "asm-014",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1539,
+   "kind": "assembler this.error",
+   "message": "pcoffset9 out of range for st",
+   "id": "asm-015",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1542,
+   "kind": "assembler this.failAssembly",
+   "message": "pcoffset9 out of range",
+   "id": "asm-013",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1575,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad label",
+   "id": "asm-001",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1580,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad label",
+   "id": "asm-001",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1592,
+   "kind": "assembler this.error",
+   "message": "pcoffset11 out of range",
+   "id": "asm-016",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1606,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing operand",
+   "id": "asm-004",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1620,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1641,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1658,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing number",
+   "id": "asm-007",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1669,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing number",
+   "id": "asm-007",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1677,
+   "kind": "assembler this.failAssembly",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1683,
+   "kind": "assembler this.error",
+   "message": "Invalid mnemonic: ${…}",
+   "id": "asm-023",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1693,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad register",
+   "id": "asm-012",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1713,
+   "kind": "assembler this.failAssembly",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1771,
+   "kind": "assembler this.error",
+   "message": "Invalid escape sequence: ${…}",
+   "id": "asm-024",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1781,
+   "kind": "assembler this.error",
+   "message": "Character literal must contain exactly one character: '${…}'",
+   "id": "asm-025",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1871,
+   "kind": "assembler this.error",
+   "message": "Bad bit in binary number",
+   "id": "asm-033",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1952,
+   "kind": "assembler this.error",
+   "message": "Bad bit in binary number",
+   "id": "asm-033",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1969,
+   "kind": "assembler this.error",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1988,
+   "kind": "assembler this.error",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 1999,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2004,
+   "kind": "assembler this.failAssembly",
+   "message": "malformed character literal",
+   "id": "asm-021",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2006,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad label",
+   "id": "asm-001",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2008,
+   "kind": "assembler this.failAssembly",
+   "message": "Unspecified label error for: ${…}",
+   "id": "asm-026",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2030,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2036,
+   "kind": "assembler this.error",
+   "message": "${…} out of range",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2050,
+   "kind": "assembler this.failAssembly",
+   "message": "Bad number",
+   "id": "asm-006",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2057,
+   "kind": "assembler this.error",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2060,
+   "kind": "assembler this.abortAssembly",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2096,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2099,
+   "kind": "assembler this.abortAssembly",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2104,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/assembler.js",
+   "line": 2111,
+   "kind": "assembler this.abortAssembly",
+   "message": null,
+   "id": null,
+   "how": "message built at run time"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 296,
+   "kind": "new InterpreterRuntimeError",
+   "message": "userName is required when buildReports is true",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 434,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "${…} is not in lcc format",
+   "id": "int-010",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 505,
+   "kind": "cliErrorExit",
+   "message": "Usage: node interpreter.js <input filename> [options]",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 529,
+   "kind": "cliErrorExit",
+   "message": "Error: -L option requires a value",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 536,
+   "kind": "cliErrorExit",
+   "message": "Invalid load point value: ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 541,
+   "kind": "cliErrorExit",
+   "message": "Error: --max-steps requires a value",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 545,
+   "kind": "cliErrorExit",
+   "message": "Invalid --max-steps value: ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 566,
+   "kind": "cliErrorExit",
+   "message": "Unsupported file type for interpreter.js (expected .e)",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 569,
+   "kind": "cliErrorExit",
+   "message": "Unexpected argument: ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 581,
+   "kind": "cliErrorExit",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 592,
+   "kind": "cliErrorExit",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 599,
+   "kind": "cliErrorExit",
+   "message": "${…} is not in lcc format",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 623,
+   "kind": "cliErrorExit",
+   "message": "${…} is not in lcc format",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 627,
+   "kind": "cliErrorExit",
+   "message": "Runtime Error: ${…}",
+   "id": "(dynamic)",
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 652,
+   "kind": "cliErrorExit",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 677,
+   "kind": "cliErrorExit",
+   "message": "${…} is not a valid LCC executable file",
+   "id": "int-016",
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 693,
+   "kind": "cliErrorExit",
+   "message": null,
+   "id": "(dynamic)",
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 720,
+   "kind": "new MemoryOverflowError",
+   "message": "Memory overflow",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 730,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Invalid file signature: missing \"o\"",
+   "id": "int-011",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 749,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete start address in header",
+   "id": "int-012",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 757,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete G entry in header",
+   "id": "int-013",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 771,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete A entry in header",
+   "id": "int-014",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 779,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unknown header entry: '${…}'",
+   "id": "int-015",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 834,
+   "kind": "console.error",
+   "message": "Possible infinite loop",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 979,
+   "kind": "new InterpreterRuntimeError",
+   "message": "Unknown opcode: ${…}",
+   "id": "int-002",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1415,
+   "kind": "new InterpreterRuntimeError",
+   "message": "Floating point exception",
+   "id": "int-001",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1424,
+   "kind": "new InterpreterRuntimeError",
+   "message": "Floating point exception",
+   "id": "int-001",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1448,
+   "kind": "new InterpreterRuntimeError",
+   "message": "Unknown extended opcode: ${…}",
+   "id": "int-003",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1713,
+   "kind": "new InterpreterRuntimeError",
+   "message": "sin: unexpected EOF on stdin",
+   "id": "int-004",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1792,
+   "kind": "new InterpreterRuntimeError",
+   "message": "software breakpoint",
+   "id": "int-009",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1882,
+   "kind": "new InterpreterRuntimeError",
+   "message": "din: unexpected EOF on stdin",
+   "id": "int-005",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1912,
+   "kind": "new InterpreterRuntimeError",
+   "message": "hin: unexpected EOF on stdin",
+   "id": "int-006",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1939,
+   "kind": "new InterpreterRuntimeError",
+   "message": "ain: unexpected EOF on stdin",
+   "id": "int-007",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1968,
+   "kind": "console.error",
+   "message": "Error on line 0 of ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1969,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 1970,
+   "kind": "new InterpreterRuntimeError",
+   "message": "Trap vector out of range",
+   "id": "int-008",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 2084,
+   "kind": "new InterpreterRuntimeError",
+   "message": null,
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/core/interpreter.js",
+   "line": 2097,
+   "kind": "console.error",
+   "message": "[interpreter] ${…} ${…}${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 68,
+   "kind": "cliErrorExit",
+   "message": "Usage: node linker.js [-o outputfile.e] <object module 1> <object module 2> ...",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 75,
+   "kind": "cliErrorExit",
+   "message": "Missing output file name after -o",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 86,
+   "kind": "cliErrorExit",
+   "message": "Error: No input object modules specified",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 123,
+   "kind": "new LinkerError",
+   "message": "${…} not a linkable file",
+   "id": "lnk-001",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 150,
+   "kind": "new LinkerError",
+   "message": "Invalid S entry",
+   "id": "lnk-002",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 162,
+   "kind": "new LinkerError",
+   "message": "Invalid ${…} entry",
+   "id": "lnk-003",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 178,
+   "kind": "new LinkerError",
+   "message": "Unterminated label in ${…} entry",
+   "id": "lnk-004",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 185,
+   "kind": "new LinkerError",
+   "message": "Invalid A entry",
+   "id": "lnk-005",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 193,
+   "kind": "new LinkerError",
+   "message": "Unknown header entry ${…} in file ${…}",
+   "id": "lnk-006",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 198,
+   "kind": "new LinkerError",
+   "message": "${…} is not a linkable module",
+   "id": "lnk-007",
+   "how": "options.id"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 226,
+   "kind": "linker this.error",
+   "message": null,
+   "id": "(dynamic)",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 303,
+   "kind": "linker this.error",
+   "message": "Header address out of range: ${…} entry at ${…} in a ${…}-word module",
+   "id": "lnk-012",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 308,
+   "kind": "linker this.error",
+   "message": "Multiple entry points",
+   "id": "lnk-008",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 315,
+   "kind": "linker this.error",
+   "message": "More than one global declaration for ${…}",
+   "id": "lnk-009",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 344,
+   "kind": "linker this.error",
+   "message": "Invalid header entry: ${…}",
+   "id": "lnk-010",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 382,
+   "kind": "linker this.error",
+   "message": null,
+   "id": "lnk-011",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 392,
+   "kind": "linker this.error",
+   "message": null,
+   "id": "lnk-011",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 402,
+   "kind": "linker this.error",
+   "message": null,
+   "id": "lnk-011",
+   "how": "3rd arg (thrown error drops it: issue #1734)"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 567,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/core/linker.js",
+   "line": 570,
+   "kind": "new LinkerError",
+   "message": null,
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 60,
+   "kind": "fatalExit",
+   "message": "Cannot open file ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 68,
+   "kind": "fatalExit",
+   "message": "Invalid file signature",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 82,
+   "kind": "fatalExit",
+   "message": "Unexpected end of file while reading start address",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 94,
+   "kind": "fatalExit",
+   "message": "Invalid file: ${…} entry label has no null terminator",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 105,
+   "kind": "fatalExit",
+   "message": "Unknown header entry type: ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/extra/disassembler.js",
+   "line": 660,
+   "kind": "fatalExit",
+   "message": "Usage: node disassembler.js <filename>",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 663,
+   "kind": "console.error",
+   "message": "Linker Error: ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 680,
+   "kind": "cliErrorExit",
+   "message": "Usage: node linkerStepsPrinter.js [-o outputfile.e] <object module 1> <object module 2> ...",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 689,
+   "kind": "cliErrorExit",
+   "message": "Missing output file name after -o",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/extra/linkerStepsPrinter.js",
+   "line": 700,
+   "kind": "cliErrorExit",
+   "message": "Error: No input object modules specified",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/interactive/iinterpreter.js",
+   "line": 824,
+   "kind": "new Error",
+   "message": "ilcc COMMAND_REGISTRY: duplicate command key '${…}'",
+   "id": null,
+   "how": "plain Error: no id field"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 41,
+   "kind": "fatalExit",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 47,
+   "kind": "cliErrorExit",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 81,
+   "kind": "cliErrorExit",
+   "message": "Error assembling ${…}: ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 167,
+   "kind": "fatalExit",
+   "message": "Printing help message after -h flag used.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 173,
+   "kind": "cliErrorExit",
+   "message": "Missing value after --max-steps",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 177,
+   "kind": "cliErrorExit",
+   "message": "Invalid --max-steps value: ${…}",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/interactive/ilcc.js",
+   "line": 197,
+   "kind": "cliErrorExit",
+   "message": "Missing output file name after -o flag",
+   "id": null,
+   "how": "4th arg"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 70,
+   "kind": "console.error",
+   "message": "Usage: assemblerplus.js <input filename>",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 71,
+   "kind": "fatalExit",
+   "message": "Usage: assemblerplus.js <input filename>",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 82,
+   "kind": "console.error",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 83,
+   "kind": "fatalExit",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 90,
+   "kind": "console.error",
+   "message": "Unsupported file type (LCC+ only handles .ap files)",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 91,
+   "kind": "fatalExit",
+   "message": "Unsupported file type (LCC+ only handles .ap files)",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 105,
+   "kind": "console.error",
+   "message": "Empty file",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 106,
+   "kind": "fatalExit",
+   "message": "Empty file",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 109,
+   "kind": "fatalExit",
+   "message": "Errors encountered during Pass 1",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 117,
+   "kind": "fatalExit",
+   "message": "Errors encountered during Pass 2",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 142,
+   "kind": "assembler this.error",
+   "message": "Undefined label",
+   "id": "asm-009",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 143,
+   "kind": "fatalExit",
+   "message": "Undefined label",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 162,
+   "kind": "assembler this.error",
+   "message": "Missing register",
+   "id": "asm-005",
+   "how": "registry lookup of the message"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 171,
+   "kind": "assembler this.error",
+   "message": "Missing sound operand",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 182,
+   "kind": "assembler this.error",
+   "message": "sound operand must be a register or slot number",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 194,
+   "kind": "assembler this.error",
+   "message": "sound slot out of range",
+   "id": null,
+   "how": "message not in registry"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 227,
+   "kind": "console.error",
+   "message": "Missing .lccplus directive. Add \".lccplus\" near the top of your .ap source file.",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/assemblerplus.js",
+   "line": 228,
+   "kind": "fatalExit",
+   "message": "Missing .lccplus directive",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 103,
+   "kind": "console.error",
+   "message": "Usage: node interpreterplus.js <input filename> [options]",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 104,
+   "kind": "fatalExit",
+   "message": "Usage: node interpreterplus.js <input filename> [options]",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 119,
+   "kind": "console.error",
+   "message": "Error: -L option requires a value",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 120,
+   "kind": "fatalExit",
+   "message": "Error: -L option requires a value",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 126,
+   "kind": "console.error",
+   "message": "Invalid load point value: ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 127,
+   "kind": "fatalExit",
+   "message": "Invalid load point value: ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 130,
+   "kind": "console.error",
+   "message": "Bad command line switch: ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 131,
+   "kind": "fatalExit",
+   "message": "Bad command line switch: ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 137,
+   "kind": "console.error",
+   "message": "Unexpected argument: ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 138,
+   "kind": "fatalExit",
+   "message": "Unexpected argument: ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 145,
+   "kind": "console.error",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 146,
+   "kind": "fatalExit",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 152,
+   "kind": "console.error",
+   "message": "Unsupported file type for LCC+ (expected .ep)",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 153,
+   "kind": "fatalExit",
+   "message": "Unsupported file type",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 162,
+   "kind": "console.error",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 163,
+   "kind": "fatalExit",
+   "message": "Cannot open input file ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 168,
+   "kind": "console.error",
+   "message": "${…} is not in LCC+ format (missing 'op')",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 169,
+   "kind": "fatalExit",
+   "message": "Not an LCC+ .ep file",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 295,
+   "kind": "console.error",
+   "message": "[interpreter] ${…} ${…}${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 298,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 304,
+   "kind": "fatalExit",
+   "message": null,
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 318,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Invalid file signature: missing \"o\"",
+   "id": null,
+   "how": "options without id"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 322,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Invalid file signature: missing \"p\"",
+   "id": null,
+   "how": "options without id"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 340,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete start address in header",
+   "id": null,
+   "how": "options without id"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 348,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete G entry in header",
+   "id": null,
+   "how": "options without id"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 362,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Incomplete A entry in header",
+   "id": null,
+   "how": "options without id"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 369,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unknown header entry: '${…}'",
+   "id": null,
+   "how": "options without id"
+  },
+  {
+   "file": "src/plus/interpreterplus.js",
+   "line": 450,
+   "kind": "fatalExit",
+   "message": "breakpoint hit off-TTY",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 43,
+   "kind": "console.error",
+   "message": "Unknown flag: ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 44,
+   "kind": "fatalExit",
+   "message": "Unknown flag: ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 49,
+   "kind": "console.error",
+   "message": "Usage: lccplus.js <input file (.ap or .ep)> [-v|--verbose] [--explain] [--play]",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 50,
+   "kind": "fatalExit",
+   "message": "No input file specified.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 91,
+   "kind": "console.error",
+   "message": "Unsupported file type for lccplus (expected .ap or .ep)",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/plus/lccplus.js",
+   "line": 92,
+   "kind": "fatalExit",
+   "message": "Unsupported file type for lccplus (expected .ap or .ep)",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/testrunner/runner.js",
+   "line": 216,
+   "kind": "new TestRunnerError",
+   "message": "Test-runner program not found: ${…}",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 30,
+   "kind": "new TestSpecError",
+   "message": "Malformed test spec JSON: ${…}",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 34,
+   "kind": "new TestSpecError",
+   "message": "Test spec must be a JSON object with \"program\" and \"tests\".",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 38,
+   "kind": "new TestSpecError",
+   "message": "Test spec is missing a string \"program\" field.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 43,
+   "kind": "new TestSpecError",
+   "message": "Test spec \"tests\" must be an array of test cases.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 46,
+   "kind": "new TestSpecError",
+   "message": "Test spec \"tests\" must contain at least one test case.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 52,
+   "kind": "new TestSpecError",
+   "message": "${…} must be an object.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 55,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing a string \"input\" field.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 58,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing a string \"expected_output\" field.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 65,
+   "kind": "new TestSpecError",
+   "message": "${…} \"name\" must be a string.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 71,
+   "kind": "new TestSpecError",
+   "message": "${…} \"exit_code\" must be an integer.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 77,
+   "kind": "new TestSpecError",
+   "message": "${…} \"timeout_sec\" must be a positive number.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 121,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec must be a string or Buffer.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 131,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec is empty.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 135,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec must begin with a \"program:\" header (got: ${…}).",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 141,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec \"program:\" header has no value.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 157,
+   "kind": "new TestSpecError",
+   "message": "Expected a \"test:\" line to start a test case (got: ${…}).",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 175,
+   "kind": "new TestSpecError",
+   "message": "Expected \"exit:\", \"timeout:\", or \"--- input ---\" in ${…} (got: ${…}).",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 183,
+   "kind": "new TestSpecError",
+   "message": "\"exit:\" must be an integer in ${…} (got: ${…}).",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 189,
+   "kind": "new TestSpecError",
+   "message": "\"timeout:\" must be a positive number in ${…} (got: ${…}).",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 193,
+   "kind": "new TestSpecError",
+   "message": "Unknown key \"${…}:\" in ${…} (expected \"exit:\" or \"timeout:\").",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 200,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing its \"--- input ---\" block.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 206,
+   "kind": "new TestSpecError",
+   "message": "${…} reached \"--- end ---\" before \"--- expected ---\".",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 212,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing its \"--- expected ---\" block.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 223,
+   "kind": "new TestSpecError",
+   "message": "${…} is missing its \"--- end ---\" delimiter.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/testrunner/specLoader.js",
+   "line": 233,
+   "kind": "new TestSpecError",
+   "message": "Fenced test spec must contain at least one test case.",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 73,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 86,
+   "kind": "new Error",
+   "message": null,
+   "id": null,
+   "how": "plain Error: no id field"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 102,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 104,
+   "kind": "fatalExit",
+   "message": null,
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 121,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 123,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/cliExit.js",
+   "line": 126,
+   "kind": "fatalExit",
+   "message": "${…} ${…}",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/utils/errorIds.js",
+   "line": 145,
+   "kind": "new Error",
+   "message": "errorIds: malformed id '${…}' for '${…}' (expected <prefix>-NNN)",
+   "id": null,
+   "how": "plain Error: no id field"
+  },
+  {
+   "file": "src/utils/errorIds.js",
+   "line": 148,
+   "kind": "new Error",
+   "message": "errorIds: duplicate id '${…}'",
+   "id": null,
+   "how": "plain Error: no id field"
+  },
+  {
+   "file": "src/utils/hexDisplay.js",
+   "line": 57,
+   "kind": "console.error",
+   "message": "Usage: node hexDisplay.js <filename>",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/hexDisplay.js",
+   "line": 66,
+   "kind": "console.error",
+   "message": "Cannot open file ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/name.js",
+   "line": 95,
+   "kind": "fatalExit",
+   "message": "Fatal: name.nnn not found and stdin is not a terminal.",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/utils/name.js",
+   "line": 105,
+   "kind": "console.error",
+   "message": "Name cannot be empty",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/name.js",
+   "line": 106,
+   "kind": "fatalExit",
+   "message": "Name cannot be empty",
+   "id": null,
+   "how": "no id parameter"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 54,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unexpected end of file",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 59,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "File does not start with 'o'",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 74,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unexpected end of file while reading ${…} entry",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 86,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unexpected end of file while reading ${…} entry",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 96,
+   "kind": "new InvalidExecutableFormatError",
+   "message": "Unknown header entry type: ${…}",
+   "id": null,
+   "how": "no options"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 149,
+   "kind": "console.error",
+   "message": "Usage: node picture.js <filename>",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 158,
+   "kind": "console.error",
+   "message": "Cannot open file ${…}",
+   "id": null,
+   "how": "printed; no id parameter"
+  },
+  {
+   "file": "src/utils/picture.js",
+   "line": 165,
+   "kind": "console.error",
+   "message": null,
+   "id": null,
+   "how": "printed; no id parameter"
+  }
+ ]
+}
