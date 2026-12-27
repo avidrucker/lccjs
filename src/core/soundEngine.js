@@ -16,10 +16,10 @@ const { spawnSync } = require('child_process');
 const BUNDLED_SOUND_DIR = path.resolve(__dirname, '../../assets/sounds/lccplus');
 
 // Sound slot table — index = sound code used by the `sound` trap.
-// Override any slot via its LCCPLUS_SOUND_* env var (absolute path to a
-// .wav/.oga/.ogg file). When SOUND_FILES_FROM_SYSTEM=1, the osDefaults
-// paths are tried before the bundled fallback; otherwise only the bundled
-// WAV is used. See docs/lccplus-isa.md § Sounds.
+// Each slot's LCCPLUS_SOUND_* env var (absolute path to a .wav/.oga/.ogg file)
+// and its osDefaults are tried, in that order, only when SOUND_FILES_FROM_SYSTEM
+// is on; otherwise only the bundled WAV is used. (The docs say the env var always
+// wins: issue #1735.) See docs/lccplus-isa.md § Sounds.
 const SOUND_SLOTS = [
   {
     name: 'ding',
@@ -75,6 +75,11 @@ const SOUND_PLAYERS = [
 let dotenvLoaded = false;
 const TRUE_ENV_VALUES = new Set(['1', 'true', 'yes', 'on']);
 
+/**
+ * Loads `.env` from the working directory into `process.env`, once per process.
+ * Silently does nothing when `dotenv` isn't installed or the file is missing.
+ * @returns {void}
+ */
 function loadDotenvOnce() {
   if (dotenvLoaded) return;
   dotenvLoaded = true;
@@ -85,12 +90,24 @@ function loadDotenvOnce() {
   }
 }
 
+/**
+ * True when `SOUND_FILES_FROM_SYSTEM` is `1`, `true`, `yes` or `on` (any case,
+ * spaces trimmed).
+ * @returns {boolean}
+ */
 function soundFilesFromSystem() {
   const value = process.env.SOUND_FILES_FROM_SYSTEM;
   if (value == null) return false;
   return TRUE_ENV_VALUES.has(String(value).trim().toLowerCase());
 }
 
+/**
+ * The first sound file that exists for a slot. With `SOUND_FILES_FROM_SYSTEM` on,
+ * tries the slot's env var, then its OS defaults, then the bundled WAV; with it
+ * off, only the bundled WAV (issue #1735).
+ * @param {{envVar: string, bundled: string, osDefaults?: string[]}} slot
+ * @returns {string|undefined} undefined when none exists.
+ */
 function firstExistingSoundPath(slot) {
   const envPath = process.env[slot.envVar];
   const candidates = (soundFilesFromSystem()
@@ -105,6 +122,13 @@ function firstExistingSoundPath(slot) {
   });
 }
 
+/**
+ * Plays a file with the first audio player that works, trying `paplay`,
+ * `canberra-gtk-play`, `ffplay`, then `aplay`. Synchronous: waits up to 5 s
+ * per player.
+ * @param {string} filePath
+ * @returns {boolean} True when a player exited with status 0.
+ */
 function playSoundFile(filePath) {
   for (const player of SOUND_PLAYERS) {
     const result = spawnSync(player.command, player.args(filePath), {
@@ -121,12 +145,15 @@ function playSoundFile(filePath) {
   return false;
 }
 
-// Play the sound for `slotIndex`, or emit ASCII BEL (\x07) as a fallback when the
-// slot is unknown or no audio player succeeds — the shared play-or-BEL decision both
-// core LCC (--sounds-on, #1504) and LCC+ consume (ADR 1502 §Q4). `playFn` is
-// injectable (default the synchronous spawnSync `playSoundFile`) so InterpreterPlus
-// can route through its stubbable instance method (#1503 test seam) while core uses
-// the default. Returns { played }. Synchronous — no async loop required (§Q2).
+/**
+ * Plays a slot's sound, or writes ASCII BEL (`\x07`) to stdout when the slot is
+ * unknown, it has no file, or no player works. The one play-or-BEL decision for
+ * both core LCC (`--sounds-on`, #1504) and LCC+ (ADR 1502 §Q4). Synchronous (§Q2).
+ * @param {number} slotIndex 0–6.
+ * @param {(filePath: string) => boolean} [playFn=playSoundFile] Injectable so
+ *   `InterpreterPlus` can route through its stubbable method (#1503 test seam).
+ * @returns {{played: boolean}}
+ */
 function playSlot(slotIndex, playFn = playSoundFile) {
   const slot = SOUND_SLOTS[slotIndex];
   if (!slot) {

@@ -7,7 +7,11 @@
 
 'use strict';
 
-// Format a value as zero-padded, 4-digit, 16-bit hex (e.g. 5 -> "0005").
+/**
+ * A value as 4 lowercase hex digits, cut to 16 bits (e.g. 5 → `0005`, -1 → `ffff`).
+ * @param {number} v
+ * @returns {string}
+ */
 const h4 = (v) => (v & 0xFFFF).toString(16).padStart(4, '0');
 
 // Register display names by index. LCC convention: r5=fp, r6=sp, r7=lr.
