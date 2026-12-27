@@ -61,9 +61,20 @@ const { formatFlagDiagnostics } = require('../utils/flagDiagnostics');
 const DECODE_CACHE = new Array(0x10000);
 
 class Interpreter {
-  // NOTE: grouping these ~50 flat fields into cohesive sub-objects (cpu/io/diag/opts/acct) was
-  // scoped as #255 but closed as over-scoped (~225m, cross-cutting — see the #388 contract at
-  // docs/research/interpreter-state-grouping-contract.md). Re-strategy is tracked by #1352.
+  /**
+   * Makes an interpreter with zeroed memory and registers. Each field is
+   * described where it's set below.
+   *
+   * Grouping these ~50 flat fields into sub-objects was scoped as issue #255 and
+   * closed as too large (see docs/research/interpreter-state-grouping-contract.md);
+   * issue #1352 tracks a new approach.
+   *
+   * @param {object} [options]
+   * @param {(message: string) => void} [options.write] Receives program output
+   *   (default: `process.stdout.write`). The browser passes its own.
+   * @param {boolean} [options.echoInput=true] Echo input taken from `inputBuffer`.
+   * @param {boolean} [options.soundsOn=false] Enable the sound trap (0xF8).
+   */
   constructor(options = {}) {
     /**
      * Memory (16-bit unsigned integers)
@@ -262,8 +273,12 @@ class Interpreter {
     this.debugRunRemaining = 0;
   }
 
-  // Reset all per-run execution state so the interpreter core can be reused
-  // without depending on filesystem-backed entrypoints.
+  /**
+   * Clears all per-run execution state (memory, registers, flags, counters,
+   * header lines, `initialMem`), so one instance can run several programs without
+   * the file-based entry points. Leaves the configuration fields (`options`,
+   * `loadPoint`, `inputBuffer`, the debug and trace flags, `sourceMap`) alone.
+   */
   resetExecutionState() {
     this.mem = new Uint16Array(65536); // Memory (16-bit unsigned integers)
     this.r = new Uint16Array(8);       // Registers r0 to r7 (16-bit words, stored unsigned)
@@ -286,8 +301,19 @@ class Interpreter {
     this.allowRuntimeDebugging = false;
   }
 
-  // Capture the current in-memory execution state in a structured result so
-  // callers can inspect runtime behavior without depending on mutable instance fields.
+  /**
+   * Captures the current execution state as a result object, so callers don't
+   * depend on reading the instance's fields. Memory, registers and header lines
+   * are copies.
+   *
+   * @param {object} [options]
+   * @param {boolean} [options.buildReports=false] Also build the `.lst`/`.bst` texts.
+   * @param {string} [options.userName] Required when `buildReports` is true.
+   * @param {string} [options.inputFileName=this.inputFileName]
+   * @param {Date} [options.now]
+   * @returns {ExecutionResult}
+   * @throws {InterpreterRuntimeError} When `buildReports` is true without `userName`.
+   */
   createExecutionResult({ buildReports = false, userName, inputFileName = this.inputFileName, now } = {}) {
     let reports = { lst: null, bst: null };
 
@@ -319,16 +345,25 @@ class Interpreter {
     };
   }
 
-  // Only a real CLI run should ever enter the interactive symbolic debugger.
-  // Pure API callers and in-process tests must fail/continue without blocking.
+  /**
+   * Whether a suspected infinite loop or a `bp` trap may open the interactive
+   * debugger: only when `allowRuntimeDebugging` is on, stdin is a terminal, and
+   * this isn't a Jest run. In-memory and test callers never block on a prompt.
+   *
+   * @returns {boolean}
+   */
   canEnterInteractiveDebugger() {
     return this.allowRuntimeDebugging && process.stdin.isTTY && !isTestMode;
   }
 
-  // writePostRunDisplays(runtimeOptions) — the -m (memory) and -r (register)
-  // displays printed after a program ends (oracle parity). One method so both
-  // run paths reach it: executeBuffer() calls it, and so does the CLI after
-  // run() (#1628 — the CLI path used to skip it, so -r/-m printed nothing).
+  /**
+   * Prints the displays LCC prints after a program ends: `-m` (memory from the
+   * load point to `memMax`) and `-r` (pc, ir, NZCV and the registers). Both run
+   * paths call it: executeBuffer() and the CLI after run() (issue #1628, when the
+   * CLI path skipped it). resume() doesn't (issue #1752).
+   *
+   * @param {{memDisplay?: boolean, regDisplay?: boolean}} [runtimeOptions=this.options]
+   */
   writePostRunDisplays(runtimeOptions = this.options) {
     if (runtimeOptions.memDisplay) {
       let text = '\n---------------------------------------------- Memory display\n';
@@ -374,7 +409,8 @@ class Interpreter {
    * `write` sink given to the constructor (default: `process.stdout.write`) and is
    * also collected in the result's `output`.
    *
-   * @param {Buffer|Uint8Array} buffer The executable's bytes; must start with `o`.
+   * @param {Buffer} buffer The executable's bytes; must start with `o`. A plain
+   *   Uint8Array fails (`buffer.readUInt16LE is not a function`; observed 2026-12-27).
    * @param {object} [options]
    * @param {string} [options.inputFileName] Name used in messages and reports.
    * @param {number} [options.loadPoint] Address to load at (`-l`); the program
@@ -464,9 +500,16 @@ class Interpreter {
     });
   }
 
-  // Resume execution after a pauseOnInput suspension.
-  // Appends moreInput to inputBuffer and continues the run loop from
-  // the current PC (the TRAP instruction that caused the pause).
+  /**
+   * Continues a run that executeBuffer() paused with `pauseOnInput`: appends
+   * `moreInput` to the input and runs on from the input trap that paused, which
+   * runs again. Unlike executeBuffer(), it doesn't print the `-r`/`-m` displays
+   * (issue #1752).
+   *
+   * @param {string} [moreInput='']
+   * @returns {ExecutionResult|{status: 'waiting-for-input', trapType: string}}
+   *   Another pause when the input runs out again.
+   */
   resume(moreInput = '') {
     if (moreInput) {
       this.inputBuffer = (this.inputBuffer || '') + moreInput;
@@ -487,8 +530,15 @@ class Interpreter {
     return this.createExecutionResult({ buildReports, userName, now });
   }
 
-  // Build the listing/statistics file contents without writing them to disk.
-  // This lets tests and higher-level wrappers verify output in memory.
+  /**
+   * Builds the `.lst` and `.bst` texts in memory without writing them.
+   * Delegates to src/utils/reportArtifacts.js.
+   *
+   * @param {string} userName
+   * @param {string} [inputFileName=this.inputFileName]
+   * @param {Date} [now]
+   * @returns {{lstContent: string, bstContent: string}}
+   */
   buildReportArtifacts(userName, inputFileName = this.inputFileName, now) {
     return buildReportArtifacts({
       interpreter: this,
@@ -498,6 +548,21 @@ class Interpreter {
     });
   }
 
+  /**
+   * The command-line entry point, `node src/core/interpreter.js <file.e> [options]`.
+   * (lcc.js runs `.e` files through loadExecutableFile() and run() instead.)
+   *
+   * Options: `-nostats` (no `.lst`/`.bst`; when run directly the default writes
+   * them), `-d` (debugger), `-L <hex>` or `-L<hex>` (load point), `--max-steps <n>`.
+   * `-f` is accepted and reported as a documented deviation; other flags get a
+   * warning on stderr and are ignored (issue #1375). The file must end in `.e`.
+   *
+   * Errors print to stderr and exit 1: no file, a second file, a non-`.e` file, an
+   * unreadable file, a file not starting with `o`, and any runtime error
+   * (`Runtime Error: <message>`).
+   *
+   * @param {string[]} [args=process.argv.slice(2)]
+   */
   main(args) {
     args = args || process.argv.slice(2);
 
@@ -637,13 +702,24 @@ class Interpreter {
     }
   }
 
+  /**
+   * @param {string} inputFileName
+   * @param {boolean} isBST
+   * @returns {string} `inputFileName` with its extension replaced by `.bst` or `.lst`.
+   */
   constructBSTLSTFileName(inputFileName, isBST) {
     return constructSiblingFileName(inputFileName, isBST ? '.bst' : '.lst');
   }
 
-  // for use in lcc.js
-  // makes sure that the file is a valid executable file by checking 
-  // for the "o" file signature and "C" header termination character
+  /**
+   * Reads an executable from disk and loads it; used by lcc.js. The file must
+   * contain an `o` and, after it, a `C` (not necessarily as the first byte;
+   * loadExecutableBuffer then requires `o` first). Checks the program fits at the
+   * load point before printing `Starting interpretation of <file>`; one that
+   * doesn't fit throws MemoryOverflowError. Other errors print to stderr and exit 1.
+   *
+   * @param {string} fileName
+   */
   loadExecutableFile(fileName) {
     let buffer;
     try {
@@ -696,10 +772,16 @@ class Interpreter {
     this.initialMem = this.mem.slice(); // Makes a copy of the memory array
   }
 
-  // Throws MemoryOverflowError when the program's code words don't fit between the
-  // load point and 0xFFFE: LCC 6.3/6.5 reject load point + size > 0xFFFF (#1668).
-  // Only walks the header far enough to find the code; malformed headers are left
-  // for loadExecutableBuffer to report.
+  /**
+   * Throws when the program's words don't fit between the load point and 0xFFFE:
+   * LCC 6.3 and 6.5 reject load point + size > 0xFFFF (issue #1668). At load
+   * point 0 it checks nothing. It reads the header only far enough to find the
+   * code (`S`, `A`, `G` entries) and leaves any other entry for
+   * loadExecutableBuffer to report.
+   *
+   * @param {Buffer} buffer
+   * @throws {MemoryOverflowError}
+   */
   checkFitsAtLoadPoint(buffer) {
     if (!this.loadPoint) return;
     let offset = 1; // past 'o'
@@ -721,7 +803,16 @@ class Interpreter {
     }
   }
 
-  // extracts header entries and loads machine code into memory
+  /**
+   * Loads an executable's bytes: reads the header (`S`, `G`, `A` entries, up to
+   * `C`) into `headerLines`, copies the words to memory from the load point, sets
+   * `memMax`, adds the load point to each word an `A` entry marks (as LCC 6.3 and
+   * 6.5 do; issue #1687), and sets pc to load point + start address.
+   *
+   * @param {Buffer} buffer
+   * @throws {InvalidExecutableFormatError} When the first byte isn't `o`, a header
+   *   entry is cut short, or an entry type isn't `S`, `G`, `A` or `C`.
+   */
   loadExecutableBuffer(buffer) {
     let offset = 0;
 
@@ -803,6 +894,22 @@ class Interpreter {
     this.pc = (this.loadPoint + startAddress) & 0xFFFF;
   }
 
+  /**
+   * Runs until the program stops (halt, `q` in the debugger, an error) or hits
+   * the step cap.
+   *
+   * The cap is `maxSteps` when positive; none when `maxSteps` is `Infinity` or -1
+   * or `disableInfiniteLoopDetection` is set; otherwise 500,000. At the cap it sets
+   * `maxStepsReached` and stops quietly, or, when canEnterInteractiveDebugger(),
+   * prints `Possible infinite loop` and opens the debugger. Steps taken in the
+   * debugger don't count.
+   *
+   * Instructions run in batches through src/core/fastcore.js when nothing needs
+   * each step: `useFastCore` on, no debugger, trace or breakpoint, and `step` and
+   * `storeMem` not overridden. Otherwise step() runs one at a time.
+   *
+   * @throws {InterpreterRuntimeError}
+   */
   run() {
     this.spInitial = this.r[6];
 
@@ -873,6 +980,16 @@ class Interpreter {
   }
 
   // @todo #252:45m/DEV decomplect: lift traceMode source-emit + the post-execute register/flag diff printer (diffRegisters) out of this execution core into an observer that step() calls (step returns a delta). Blocked by #251. See #246 H1b
+  /**
+   * Runs one instruction: fetches the word at pc, advances pc (wrapping at
+   * 0xFFFF), decodes it (cached per word unless a subclass overrides decode()),
+   * and executes it. Before it: the `-t` trace line, the breakpoint check, and
+   * the debugger prompt in debug mode. After it, in debug or trace mode: the
+   * changed registers, NZCV and pc. Then it counts the instruction and updates
+   * `maxStackSize` (0xFFFF - sp + 1, or 0 when sp is 0).
+   *
+   * @throws {InterpreterRuntimeError}
+   */
   step() {
     // Fetch instruction
     // The pc is 16 bits: fetching the word at 0xFFFF leaves pc = 0.
@@ -1032,7 +1149,15 @@ class Interpreter {
     }
   }
 
-  // convert source hex to matching mnemonic
+  /**
+   * The uppercase name of an instruction word, for the debugger prompt; names
+   * come from isa.js. Two quirks are kept as they are: a trap is named by the low
+   * 4 bits of its vector, and a branch's name comes from `this.code` (set by
+   * step()), not from `hex`.
+   *
+   * @param {number} hex
+   * @returns {string} Such as `ADD`, `JMP/RET`, or `Unknown(<hex>)`.
+   */
   hexToMnemonic(hex) {
     // Names come from isa.js. Two long-standing quirks are kept as they are:
     //  - trap names are looked up by the low 4 bits of the vector, not 8, so a
@@ -1057,16 +1182,34 @@ class Interpreter {
   }
 
 
+  /**
+   * Formats `line: source` in hex. Has no callers in src/ or tests/ (observed
+   * 2026-12-27).
+   *
+   * @param {number} line
+   * @param {number} source
+   * @returns {string}
+   */
   formatDebugState(line, source) {
     return `${line.toString(16).padStart(3, ' ')}: ${source.toString(16).padStart(4, '0')}`;
   }
 
-  // Interactive debug interface — state, commands, and loop semantics:
-  //   - State format: source text (from sourceMap) instead of hex machine word
-  //   - Commands: Enter=step, q=quit, g=continue, r=regs, m/m addr [n]=memory,
-  //               i=next-instr, h=help, s=stack
-  //   - Loop: non-step commands repeat the prompt; only Enter or an unrecognized
-  //     input advances execution
+  /**
+   * The interactive debugger, called by step() before each instruction in debug
+   * mode. Prints a breakpoint banner on reaching the breakpoint, then prompts
+   * `<mnemonic>>>> ` and reads a command:
+   *
+   * - Enter: run the step count's worth of instructions, showing each.
+   * - `n` (a decimal number): set the step count to n and run.
+   * - `g`: leave debug mode and run on. `q`: stop the program.
+   * - `b <hex>`: set a breakpoint; `b`: cancel it.
+   * - `r`: registers. `m`: all memory. `m <hex> [n]`: n words at an address.
+   * - `s`: the stack. `i`: the next instruction. `h`: help.
+   * - `c <reg|label|hex> <hex>`: change a register or memory word; `c` or `c x`
+   *   alone prints `Missing operand` (LCC segfaults; issue #1349).
+   *
+   * Any other input runs this one instruction (Enter runs the step count).
+   */
   debug() {
     // Address of the instruction just fetched (pc wraps at 0xFFFF).
     const addr = (this.pc - 1) & 0xFFFF;
@@ -1224,8 +1367,10 @@ class Interpreter {
     }
   }
 
-  // Resolve a debugger location token to a register index (0-7) or null.
-  // Accepts r0-r7 and the aliases fp (r5), sp (r6), lr (r7). (#1349)
+  /**
+   * @param {string} name
+   * @returns {number|null} 0–7 for `r0`–`r7`, `fp`, `sp` or `lr`; otherwise null.
+   */
   _debugResolveRegister(name) {
     const m = /^r([0-7])$/.exec(name);
     if (m) return parseInt(m[1], 10);
@@ -1235,10 +1380,14 @@ class Interpreter {
     return null;
   }
 
-  // Resolve a debugger location token to a memory address (0..0xFFFF) or null.
-  // A known symbol wins; then `0x..` hex; then a bare token that *starts with a
-  // digit* is read as hex. A token starting with a letter that is not a known
-  // symbol is treated as an undefined label (the Oracle behaves the same). (#1349)
+  /**
+   * Reads a debugger address: a known symbol first, then `0x` hex, then a token
+   * starting with a digit as hex. A token starting with a letter that isn't a
+   * symbol is an undefined label, as in LCC (issue #1349).
+   *
+   * @param {string} loc
+   * @returns {number|null}
+   */
   _debugResolveAddress(loc) {
     if (this.symbolTable && Object.prototype.hasOwnProperty.call(this.symbolTable, loc)) {
       return this.symbolTable[loc] & 0xFFFF;
@@ -1248,16 +1397,21 @@ class Interpreter {
     return null;
   }
 
-  // Show the current instruction in oracle debug format:
-  //   "{addr padded 2}:     {source text}"
-  // Falls back to hex machine word if no sourceMap or PC not in map.
+  /**
+   * Prints `<addr>:     <source line>` (the word in hex when there's no source
+   * map entry).
+   *
+   * @param {number} addr
+   */
   _debugShowState(addr) {
     const entry = this.sourceMap && this.sourceMap.addressToLine.get(addr);
     const text  = entry ? entry.sourceLine : this.mem[addr].toString(16).padStart(4, '0');
     this.writeDebugOutput(`${addr.toString(16).padStart(2, ' ')}:     ${text}`);
   }
 
-  // Display all registers in oracle format.
+  /**
+   * Prints pc, ir, NZCV and the eight registers in LCC's layout.
+   */
   _debugShowRegs() {
     const nzcv = `${this.n}${this.z}${this.c}${this.v}`;
     this.writeDebugOutput(`pc = ${h4(this.pc)}  ir = ${h4(this.ir)}  NZCV = ${nzcv}`);
@@ -1265,7 +1419,9 @@ class Interpreter {
     this.writeDebugOutput(`r4 = ${h4(this.r[4])}  fp = ${h4(this.r[5])}  sp = ${h4(this.r[6])}  lr = ${h4(this.r[7])}  `);
   }
 
-  // Display all used memory words in oracle format.
+  /**
+   * Prints each word from the load point to `memMax`.
+   */
   _debugShowAllMem() {
     const base = this.loadPoint || 0;
     for (let a = base; a <= this.memMax; a++) {
@@ -1273,7 +1429,12 @@ class Interpreter {
     }
   }
 
-  // Display `count` memory words starting at `addr`.
+  /**
+   * Prints `count` words from `addr`, wrapping at 0xFFFF.
+   *
+   * @param {number} addr
+   * @param {number} count
+   */
   _debugShowMem(addr, count) {
     for (let i = 0; i < count; i++) {
       const a = (addr + i) & 0xFFFF;
@@ -1281,8 +1442,10 @@ class Interpreter {
     }
   }
 
-  // cmp    1000  000  sr1 000 sr2   nzcv sr1 - sr2 (set flags) 
-  // cmp    1000  000  sr1 1  imm5   nzcv sr1 - imm5 (set flags) 
+  /**
+   * `cmp sr1, sr2|imm5`: sets NZCV from sr1 - (sr2 or imm5) and stores nothing.
+   * The carry differs from LCC's in some cases (issue #1721).
+   */
   executeCMP() {
     if (this.bit5 === 0) {
         // Register mode
@@ -1305,6 +1468,11 @@ class Interpreter {
     }
   }
 
+  /**
+   * Branches by pcoffset9 when the condition holds: z (brz), not z (brnz), n
+   * (brn), n == z (brp), n != v (brlt), n == v and not z (brgt), c (brc/brb), or
+   * always (br).
+   */
   executeBR() {
     let conditionMet = false;
     switch (this.code) {
@@ -1339,6 +1507,16 @@ class Interpreter {
     this.hasJumped = conditionMet; // Set flag to indicate a jump/branch was executed
   }
 
+  /**
+   * The extended opcodes (opcode 10), chosen by eopcode: push, pop, the shifts and
+   * rotates (count from bits 8–5), mul, div, rem, or, xor, mvr, sext.
+   *
+   * div and rem are signed and truncate toward zero, as in C (issue #1237); a zero
+   * divisor is `Floating point exception`. An unknown eopcode is an error here,
+   * where LCC 6.3 exits silently.
+   *
+   * @throws {InterpreterRuntimeError}
+   */
   executeCase10() {
     // ct is a 4-bit shift count field (if omitted at the assembly level, it defaults to 1). 
     const ct = (this.ir >> 5) & 0xF;
@@ -1449,6 +1627,10 @@ class Interpreter {
     }
   }
 
+  /**
+   * `add dr, sr1, sr2|imm5`: sets NZCV. The carry is the unsigned carry out of bit
+   * 15 (checked against every imm5 and 16.8 million register pairs, 2026-12-27).
+   */
   executeADD() {
     if (this.bit5 === 0) {
       // Register mode
@@ -1465,6 +1647,10 @@ class Interpreter {
     }
   }
 
+  /**
+   * `sub dr, sr1, sr2|imm5`: sets NZCV, computed as sr1 + (-y). The carry differs
+   * from LCC's in some cases (issue #1721).
+   */
   executeSUB() {
     if (this.bit5 === 0) {
         // Register mode
@@ -1489,6 +1675,9 @@ class Interpreter {
     }
   }
 
+  /**
+   * `and dr, sr1, sr2|imm5` (imm5 sign-extended): sets N and Z.
+   */
   executeAND() {
     if (this.bit5 !== 0) {
       this.r[this.dr] = this.r[this.sr1] & this.imm5;
@@ -1498,56 +1687,87 @@ class Interpreter {
     this.setNZ(this.r[this.dr]);
   }
 
+  /**
+   * `not dr, sr1`: sets N and Z.
+   */
   executeNOT() {
     this.r[this.dr] = (~this.r[this.sr1]) & 0xFFFF;
     this.setNZ(this.r[this.dr]);
   }
 
+  /**
+   * `ld dr, label`: loads the word at pc + pcoffset9. Sets no flags.
+   */
   executeLD() {
     const address = (this.pc + this.pcoffset9) & 0xFFFF;
     this.r[this.dr] = this.mem[address];
   }
 
-  // storeMem(address, value) — the single choke point for every *runtime* memory
-  // store (ST/STR/PUSH and memory-writing traps). Subclasses observe stores here
-  // to record an undo-log / trace without re-scanning memory: the interactive
-  // debugger overrides this to capture address+old value so backward stepping can
-  // undo writes anywhere in the 64K space, including the stack above memMax
-  // (#1085; the store-observer #252 asks for). Load-time writes go direct to
-  // this.mem and are deliberately NOT routed here.
+  /**
+   * Writes one memory word. Every store at run time (st, str, push, the input
+   * traps) goes through here, so a subclass can watch them: the interactive
+   * debugger overrides it to log old values for stepping backward, anywhere in
+   * memory (issue #1085). Loading the program writes memory directly instead.
+   *
+   * @param {number} address
+   * @param {number} value
+   */
   storeMem(address, value) {
     this.mem[address] = value;
   }
 
+  /**
+   * `st sr, label`: stores at pc + pcoffset9 and raises `memMax` to that address
+   * when higher (str and push don't).
+   */
   executeST() {
     const address = (this.pc + this.pcoffset9) & 0xFFFF;
     this.storeMem(address, this.r[this.sr]);
     if (address > this.memMax) this.memMax = address;
   }
 
+  /**
+   * `mvi dr, imm9`: sets no flags.
+   */
   executeMVI() {
     this.r[this.dr] = this.imm9;
   }
 
+  /**
+   * `lea dr, label`: dr = pc + pcoffset9. Sets no flags.
+   */
   executeLEA() {
     this.r[this.dr] = (this.pc + this.pcoffset9) & 0xFFFF;
   }
 
+  /**
+   * `ldr dr, baser, offset6`: loads the word at baser + offset6.
+   */
   executeLDR() {
     const address = (this.r[this.baser] + this.offset6) & 0xFFFF;
     this.r[this.dr] = this.mem[address];
   }
 
+  /**
+   * `str sr, baser, offset6`: stores at baser + offset6.
+   */
   executeSTR() {
     const address = (this.r[this.baser] + this.offset6) & 0xFFFF;
     this.storeMem(address, this.r[this.sr]);
   }
 
+  /**
+   * `jmp baser, offset6` (and `ret`): pc = baser + offset6.
+   */
   executeJMP() {
     this.pc = (this.r[this.baser] + this.offset6) & 0xFFFF;
     this.hasJumped = true; // Set flag to indicate a jump was executed
   }
 
+  /**
+   * `bl label` (bit 11 set): lr = pc, pc += pcoffset11. `blr baser, offset6`:
+   * lr = pc, pc = baser + offset6.
+   */
   executeBLorBLR() {
     if (this.bit11 !== 0) {
       // BL (Branch and Link)
@@ -1561,8 +1781,10 @@ class Interpreter {
     this.hasJumped = true; // Set flag to indicate a jump was executed
   }
 
-  // Builds the whole string, then writes it once: one write per character
-  // made each character a separate process.stdout.write through the CLI.
+  /**
+   * `sout`: writes the 0-terminated string at the address in sr, in one write
+   * (one write per character was slow through the CLI).
+   */
   executeSOUT() {
     let address = this.r[this.sr];
     let charCode = this.mem[address];
@@ -1575,6 +1797,20 @@ class Interpreter {
     if (text !== '') this.writeOutput(text);
   }
 
+  /**
+   * Reads one line of input for din, hin, sin and the debugger prompt.
+   *
+   * From `inputBuffer` first (CRLF read as LF), echoed when `echoInput` is on.
+   * After a non-empty line, its line ending is left at the front of the buffer
+   * for a following `ain`, as LCC does; executeSIN() skips it. When the buffer is empty: with `pauseOnInput`,
+   * backs pc up to the trap and throws InputPauseSignal; with `readStdin` off,
+   * returns end-of-file; otherwise reads the real stdin byte by byte, waiting
+   * rather than spinning when no data is ready yet.
+   *
+   * @returns {{inputLine: string, isSimulated: boolean, isEOF?: boolean}}
+   *   `isSimulated` is true when the line came from `inputBuffer`.
+   * @throws {InputPauseSignal}
+   */
   readLineFromStdin() {
     if (this.inputBuffer && this.inputBuffer.length > 0) {
       // Use the inputBuffer to simulate user input
@@ -1655,6 +1891,13 @@ class Interpreter {
     }
   }
 
+  /**
+   * Reads one character for `ain`, from `inputBuffer` first (echoed with a line
+   * ending when `echoInput` is on), then as readLineFromStdin() does.
+   *
+   * @returns {{char: string, isSimulated: boolean, isEOF?: boolean}}
+   * @throws {InputPauseSignal}
+   */
   readCharFromStdin() {
     if (this.inputBuffer && this.inputBuffer.length > 0) {
       let ainChar = this.inputBuffer.charAt(0);
@@ -1697,6 +1940,12 @@ class Interpreter {
     }
   }
 
+  /**
+   * `sin sr`: reads a line into memory at the address in sr, 0-terminated.
+   * End of input is `sin: unexpected EOF on stdin`.
+   *
+   * @throws {InterpreterRuntimeError}
+   */
   executeSIN() {
     // Skip a leading '\n' left by the previous line-read trap for ain parity.
     // The debug prompt also uses readLineFromStdin and intentionally sends '\n'
@@ -1730,6 +1979,10 @@ class Interpreter {
     }
   }
 
+  /**
+   * The `m` trap: writes each word from address 0 (not the load point, unlike
+   * `-m`) to `memMax`.
+   */
   executeM() {
     // One write for the whole dump (see executeSOUT).
     let text = '';
@@ -1740,6 +1993,11 @@ class Interpreter {
     if (text !== '') this.writeOutput(text);
   }
 
+  /**
+   * The `r` trap: writes pc, ir, NZCV and the registers. `ir` is the word at pc,
+   * which is the next instruction, not the trap; LCC 6.3 and 6.5 print the same
+   * (observed 2026-12-27).
+   */
   executeR() {
     const pcStr = this.pc.toString(16).padStart(4, '0');
     const irValue = this.mem[(this.pc) & 0xFFFF];
@@ -1761,6 +2019,10 @@ class Interpreter {
     this.writeOutput(output);
   }
 
+  /**
+   * The `s` trap: writes `Stack empty` when sp is where it was when the run
+   * started, otherwise each word from sp to 0xFFFF, marking fp.
+   */
   executeS() {
     let sp = this.r[6];
     let fp = this.r[5];
@@ -1785,6 +2047,13 @@ class Interpreter {
     }
   }
 
+  /**
+   * The `bp` trap. Without `allowRuntimeDebugging` it's an error (`software
+   * breakpoint`). Otherwise it writes `software breakpoint` and, when
+   * canEnterInteractiveDebugger(), opens the debugger.
+   *
+   * @throws {InterpreterRuntimeError}
+   */
   handleSoftwareBreakpoint() {
     const breakpointMessage = `software breakpoint${newline}`;
 
@@ -1801,30 +2070,31 @@ class Interpreter {
   }
 
 
-  // This function writes output to stdout,
-  // and it also adds a newline at the end.
-  // It is used for writing debug output that should
-  // be followed by a newline, as in the case of
-  // debug messages, error messages, etc.
+  /**
+   * Writes a debugger line to `process.stdout` (not the `write` sink) with a
+   * line ending, and adds `message` to `output` without one.
+   */
   writeDebugOutput(message) {
     process.stdout.write(message + "\n");
     this.output += message;
   }
 
-  // This function writes output to stdout,
-  // but it does not add a newline at the end.
-  // It is used for writing output that should not
-  // be followed by a newline, as in the case of
-  // aout, dout, sout, etc.
+  /**
+   * Writes program output to the `write` sink and adds it to `output`.
+   *
+   * @param {string} message
+   */
   writeOutput(message) {
     this._write(message);
     this.output += message;
   }
 
-  // This function writes debug output to stdout,
-  // but it also checks if debugMode is enabled.
-  // If debugMode is off, it writes the message 
-  // without a newline.
+  /**
+   * Writes dout, udout, hout and aout output to the `write` sink, with a line
+   * ending in debug mode only. Overridden by the interactive debugger.
+   *
+   * @param {string} message
+   */
   writeDebugOutputOrElse(message) {
     if(this.debugMode) {
       this._write(message + "\n");
@@ -1834,6 +2104,17 @@ class Interpreter {
     this.output += message;
   }
 
+  /**
+   * Runs a trap by vector: halt, nl, dout, udout, hout (`-x` pads it to 4 digits),
+   * aout, sout, din, hin, ain, sin, m, r, s, bp; sound (0xF8) only with
+   * `--sounds-on`. din and hin skip blank lines and re-prompt on a bad number
+   * (`Invalid dec constant. Re-enter:`, `Invalid hex constant. Re-enter:`); end
+   * of input is an error. Any other
+   * vector prints `Error on line 0 of <file>` and a blank line to stderr, then
+   * raises `Trap vector out of range`.
+   *
+   * @throws {InterpreterRuntimeError}
+   */
   executeTRAP() {
     switch (this.trapvec) {
       case 0: // HALT
@@ -1971,14 +2252,20 @@ class Interpreter {
     }
   }
 
-  // sound (TRAP_SOUND, gated on --sounds-on) — decode the slot index (literal form
-  // reads sr directly; register form reads r[sr]) and delegate to the shared
-  // SoundEngine, which plays the slot or emits ASCII BEL as a fallback (#1504).
+  /**
+   * The sound trap (with `--sounds-on`): plays the slot named by sr (the literal
+   * form) or by the value in r[sr], through the shared SoundEngine, which falls
+   * back to the ASCII bell (issue #1504).
+   */
   executeSound() {
     const slotIndex = (this.ir & TRAP_SOUND_LITERAL_FLAG) ? this.sr : this.r[this.sr];
     soundEngine.playSlot(slotIndex);
   }
 
+  /**
+   * @param {number} value
+   * @returns {number} The low 16 bits as a signed number, -32768..32767.
+   */
   toSigned16(value) {
     value &= 0xFFFF; // Ensure 16-bit value
     if (value & 0x8000) {
@@ -1988,6 +2275,12 @@ class Interpreter {
     }
   }
 
+  /**
+   * Sets N and Z from a 16-bit result and marks the flags as changed for the
+   * debugger's display.
+   *
+   * @param {number} value
+   */
   setNZ(value) {
     this.flagsSet = true; // Set the flag set indicator
     value = this.toSigned16(value);
@@ -2003,6 +2296,16 @@ class Interpreter {
     }
   }
 
+  /**
+   * Sets C and V for `x + y` = `sum` (each read as signed 16-bit). V: x and y
+   * have the same sign and `sum` doesn't. C: 1 when both are negative, 0 when
+   * both aren't, else 1 when `sum` isn't negative. Called with `-y` for sub and
+   * cmp (issue #1721).
+   *
+   * @param {number} sum
+   * @param {number} x
+   * @param {number} y
+   */
   setCV(sum, x, y) {
     this.flagsSet = true; // Set the flag set indicator
     // Convert values to signed 16-bit integers
@@ -2035,6 +2338,15 @@ class Interpreter {
     }
   }
 
+  /**
+   * Sign-extends the low `bitWidth` bits, returning a negative number when the
+   * sign bit is set. Has no callers in src/ or tests/; decode() uses isa.js's
+   * field() (observed 2026-12-27).
+   *
+   * @param {number} value
+   * @param {number} bitWidth
+   * @returns {number}
+   */
   signExtend(value, bitWidth) {
     const signBit = 1 << (bitWidth - 1);
     const mask = (1 << bitWidth) - 1;
@@ -2046,6 +2358,14 @@ class Interpreter {
     return value;
   }
 
+  /**
+   * Sign-extends `value & mask` from the mask's highest set bit, for sext
+   * selectors above 0x0F.
+   *
+   * @param {number} value
+   * @param {number} mask
+   * @returns {number} A 16-bit word; 0 when the mask is 0.
+   */
   signExtendMaskedValue(value, mask) {
     value &= 0xFFFF;
     mask &= 0xFFFF;
@@ -2064,6 +2384,14 @@ class Interpreter {
     return result & 0xFFFF;
   }
 
+  /**
+   * The value of `sext`. Selectors 0–15 use the table LCC 6.3 matches (the low 5
+   * bits of `value` index it); larger selectors act as masks.
+   *
+   * @param {number} value
+   * @param {number} fieldSelector The sr1 register's value.
+   * @returns {number}
+   */
   executeSEXT(value, fieldSelector) {
     value &= 0xFFFF;
     fieldSelector &= 0xFFFF;
@@ -2077,6 +2405,16 @@ class Interpreter {
     return this.signExtendMaskedValue(value, fieldSelector);
   }
 
+  /**
+   * Stops the run and throws `error` (wrapped in InterpreterRuntimeError when
+   * it isn't an Error). With `-v`, first prints a context line to stderr; today
+   * that line names the next instruction and prints the registers as 0s
+   * (issue #1751).
+   *
+   * @param {*} error
+   * @returns {never}
+   * @throws {Error}
+   */
   raiseRuntimeError(error) {
     this.running = false;
 
