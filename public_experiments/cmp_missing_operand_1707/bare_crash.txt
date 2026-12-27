@@ -1,0 +1,16 @@
+blr LCC 63: exit 1, last line: Missing operand
+blr LCC 65: exit 139, last line: Segmentation fault
+jmp LCC 63: exit 1, last line: Missing operand
+jmp LCC 65: exit 139, last line: Segmentation fault
+ldr LCC 63: exit 1, last line: Missing operand
+ldr LCC 65: exit 139, last line: Segmentation fault
+str LCC 63: exit 1, last line: Missing operand
+str LCC 65: exit 139, last line: Segmentation fault
+jsrr LCC 63: exit 1, last line: Bad register
+jsrr LCC 65: exit 1, last line: Bad register
+ld LCC 63: exit 1, last line: Missing operand
+ld LCC 65: exit 1, last line: Missing operand
+st LCC 63: exit 1, last line: Missing operand
+st LCC 65: exit 1, last line: Missing operand
+lea LCC 63: exit 1, last line: Missing operand
+lea LCC 65: exit 1, last line: Missing operand
