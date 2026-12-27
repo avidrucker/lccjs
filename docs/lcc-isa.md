@@ -167,11 +167,17 @@ The same suffixes can also be used on the `jmp` instruction.
 
 > **This is the complete set of assembler directives (13 forms across 8 distinct directives).** There is no `.text`, `.data`, `.bss`, `.section`, `.align`, `.include`, `.macro`, `.equ`, or `.set`. LCC+ adds exactly one directive (`.lccplus`) — see [lccplus-isa.md](./lccplus-isa.md).
 
-## Binary Literals (undocumented in LCC)
+## Binary Literals
 
-LCC 6.3 and 6.5 accept binary literals wherever they accept a number: `.word 0b101` is 5. Neither LCC manual mentions them; the only source is the three-way probe in [`public_experiments/binary_literals_1639/`](../public_experiments/binary_literals_1639/README.md) (#1639). lccjs follows the same rules:
+LCC 6.3 and 6.5 accept binary literals wherever they accept a number: `.word 0b101` is 5.
 
-- `0b` or `0B`, with an optional `-` or `+` in front: `-0b101` is -5.
+**Documentation:** both LCC manuals document them, in `lcc.txt` "Constants in assembly language programs":
+- a constant starting with "0b" (upper or lower case) is a binary constant;
+- one with fewer than 16 bits is zero-extended to 16 bits.
+
+These lines are in LCC 6.3's `lcc.txt` at 361 and 367, and LCC 6.5's at 369 and 375. The details below that the manuals don't cover come from the three-way probe in [`public_experiments/binary_literals_1639/`](../public_experiments/binary_literals_1639/README.md) (#1639, corrected in #1704). lccjs follows the same rules:
+
+- `0b` or `0B`, with an optional `-` or `+` in front: `-0b101` is -5. LCC accepts the sign, although its manual says signs are for decimal constants only; that conflict is #1696.
 - Only the first 16 characters after `0b` are read. Anything after them is ignored: `0b` followed by 17 ones is `0xFFFF`.
 - A character other than 0 or 1 among those 16 is an error: `Bad bit in binary number`.
 - `0b` with no digits is 0.
