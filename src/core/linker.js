@@ -9,6 +9,11 @@ const { fatalExit, cliErrorExit, maybeExplain } = require('../utils/cliExit');
 const { suggestClosest } = require('../utils/suggest');
 
 class Linker {
+  /**
+   * Makes a linker with empty per-link state (resetState()) and its
+   * configuration off: `verboseModeOn`, `showErrIdOn` (`--show-err-id`) and
+   * `silent` (set by linkObjectModules() so it throws without printing).
+   */
   constructor() {
     // resetState() is the single source of truth for per-link instance fields;
     // the constructor just delegates, so a field can't be added in one place and
