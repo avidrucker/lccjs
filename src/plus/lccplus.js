@@ -11,10 +11,21 @@ const InterpreterPlus = require('./interpreterplus.js');
 const { fatalExit, setExplainMode } = require('../utils/cliExit');
 
 class LCCPlus {
+    /**
+     * Makes the LCC+ driver.
+     */
     constructor() {
       this.inputFileName = '';
     }
   
+    /**
+     * The `lccplus` command: `lccplus.js <file.ap|file.ep> [-v|--verbose]
+     * [--explain] [--play|-p]`. An `.ap` file is assembled to `.ep` and then run;
+     * an `.ep` file is run. `--play` loads src/plus/play.js into both. Any other
+     * flag, no file, or another extension prints an error and exits 1.
+     *
+     * @param {string[]} [args=process.argv.slice(2)]
+     */
     main(args) {
       args = args || process.argv.slice(2);
 

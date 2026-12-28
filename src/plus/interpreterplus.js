@@ -34,6 +34,10 @@ const {
   loadDotenvOnce,
 } = require('../core/soundEngine');
 
+/**
+ * On a terminal: leaves raw mode, pauses stdin and shows the cursor. Off a
+ * terminal it does nothing, so no escape code reaches piped output.
+ */
 function resetProcessStdin() {
   // setRawMode is TTY-only; off a TTY there is no raw mode to leave and no
   // terminal cursor to restore (the escape would leak into piped output).
@@ -45,13 +49,13 @@ function resetProcessStdin() {
   process.stdout.write('\u001B[?25h'); // show cursor
   }
 
-// Restore a screen-manipulated terminal before printing a runtime error, so the
-// message isn't clobbered by hidden-cursor / cleared-screen artifacts (#1032).
-// Superset of resetProcessStdin: it also drops to a fresh line when the program
-// moved or cleared the screen, so the error lands visibly below its output.
-// Cursor/screen escapes target stdout, so they're guarded on stdout.isTTY (the
-// pattern the `cursor`/`resetc` extras use) — never on stdin — to keep piped
-// output clean.
+/**
+ * Restores the terminal before a runtime error prints (issue #1032): leaves raw
+ * mode when stdin is a terminal; when stdout is one, shows the cursor and, if
+ * the program cleared the screen or moved the cursor, starts a new line.
+ *
+ * @param {boolean} screenManipulated
+ */
 function restoreTerminal(screenManipulated) {
   if (process.stdin.isTTY) {
     process.stdin.setRawMode(false);
@@ -67,12 +71,24 @@ function restoreTerminal(screenManipulated) {
   }
 }
 
+/**
+ * The shared fatalExit, after resetProcessStdin().
+ *
+ * @param {string} message
+ * @param {number} [code=1]
+ * @returns {never}
+ */
 function fatalExit(message, code = 1) {
   resetProcessStdin();
   exitProcess(message, code);
 }
 
 class InterpreterPlus extends Interpreter {
+  /**
+   * Makes a core Interpreter for `.ep` files: loads `.env` once (for the sound
+   * and boop settings), turns off the infinite-loop cap (LCC+ programs are often
+   * endless game loops), and starts with an empty key queue and a seed of 0.
+   */
   constructor() {
     super();
     loadDotenvOnce();
@@ -87,8 +103,12 @@ class InterpreterPlus extends Interpreter {
     this.screenManipulated = false;
   }
 
-  // Register an external extension module's trap handlers.
-  // ext.trapHandlers: { [trapVec]: function } — each fn is bound to this instance.
+  /**
+   * Adds an extension module's trap handlers, each bound to this instance.
+   * executeTRAP() checks them before any built-in trap.
+   *
+   * @param {{trapHandlers?: Object<string, Function>}} ext Trap vector → handler.
+   */
   registerExtension(ext) {
     this._extTrapHandlers = this._extTrapHandlers || {};
     for (const [vec, fn] of Object.entries(ext.trapHandlers || {})) {
@@ -96,6 +116,16 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
+  /**
+   * The command-line entry point for `.ep` files; lccplus.js calls it too.
+   * Options: `-L <hex>` / `-L<hex>` (load point; see issue #1755); any other switch
+   * is `Bad command line switch`. The file must
+   * end in `.ep` and start with `op`. On a terminal, puts stdin in raw mode and
+   * queues each key for `nbain` (Enter as `\n`; Ctrl-C exits). Then starts the
+   * run loop, which goes on after this returns. Errors print to stderr and exit 1.
+   *
+   * @param {string[]} [args=process.argv.slice(2)]
+   */
   main(args) {
     args = args || process.argv.slice(2);
 
@@ -234,6 +264,11 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
+  /**
+   * Runs the program in batches of 500 instructions, one batch per
+   * `setImmediate` tick, so key events and timers get a turn between batches. A
+   * runtime error in any batch goes to handleRuntimeError() (issue #1031).
+   */
   startNonBlockingLoop() {
     this.running = true;
 
@@ -265,12 +300,15 @@ class InterpreterPlus extends Interpreter {
     runBatch();
   }
 
-  // Single funnel for runtime errors thrown anywhere in the async run loop,
-  // regardless of which setImmediate batch raised them. Mirrors the core
-  // toolchain contract (lcc.js): print "Runtime Error: <msg>" and exit 1, so a
-  // runtime fault in an .ap is surfaced as reliably as in a plain .a/.e run.
-  // (#1031 — capture; #1032 — restore the terminal before printing.)
-  // Verbose branch mirrors core Interpreter.raiseRuntimeError() (#1078, req 4 of #1011).
+  /**
+   * Stops the run, restores the terminal, prints `Runtime Error: <message>` (and,
+   * under `--explain`, the error's explanation), then exits 1. Under `-v` it first
+   * prints the same context line as the core's raiseRuntimeError(), from the same
+   * code, so issue #1751 applies (read, not run).
+   *
+   * @param {*} error
+   * @returns {never}
+   */
   handleRuntimeError(error) {
     this.running = false;
     // Restore screen-manipulated state first (show cursor, leave raw mode, drop
@@ -304,12 +342,16 @@ class InterpreterPlus extends Interpreter {
     fatalExit(message, 1);
   }
 
-  // extracts header entries and loads machine code into memory.
-  // File-format/header faults raise typed InvalidExecutableFormatError carrying the
-  // same NOT_LCC_FORMAT / BAD_EXE_HEADER explain keys the core load path uses
-  // (interpreter.js loadExecutableBuffer), so `--explain` renders a block here too.
-  // raiseRuntimeError throws; the caller (main) catches and funnels through
-  // handleRuntimeError (#1273).
+  /**
+   * Loads an `.ep` file's bytes like the core loader, also requiring `p` as the
+   * second byte when `secondIntroHeader` is given. Unlike the core loader, it
+   * doesn't relocate `A`-marked words at a nonzero load point or check that the
+   * program fits (issue #1755), and its errors carry no IDs (issue #1744).
+   *
+   * @param {Buffer} buffer
+   * @param {string} [secondIntroHeader=''] `p` for an `.ep` file.
+   * @throws {InvalidExecutableFormatError}
+   */
   loadExecutableBuffer(buffer, secondIntroHeader = '') {
     let offset = 0;
 
@@ -390,9 +432,12 @@ class InterpreterPlus extends Interpreter {
     this.pc = (this.loadPoint + startAddress) & 0xFFFF;
   }
 
-  // Next we must override executeTRAP to handle the LCC+ extension traps.
-  // LCC+ trap vectors occupy the HIGH end of the 8-bit space (0xF9–0xFF) so
-  // they cannot alias future core traps that grow upward from 0x0F.
+  /**
+   * Runs an extension handler for the vector if one is registered; otherwise the
+   * LCC+ traps (halt also restores the terminal; bp waits for a key; clear,
+   * sleep, nbain, cursor, srand, millis, resetc, sound, who, boop); any other
+   * vector goes to the core's executeTRAP().
+   */
   executeTRAP() {
     if (this._extTrapHandlers && this._extTrapHandlers[this.trapvec]) {
       return this._extTrapHandlers[this.trapvec]();
@@ -444,6 +489,10 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
+  /**
+   * The `bp` trap in LCC+: pauses the run until a key is pressed. Off a terminal
+   * it prints `lcc+: breakpoint hit off-TTY …` and exits 1.
+   */
   executeLccPlusBreakpoint() {
     if (!process.stdin.isTTY) {
       process.stderr.write('lcc+: breakpoint hit off-TTY — interactive terminal required; exiting.\n');
@@ -457,6 +506,9 @@ class InterpreterPlus extends Interpreter {
     });
   }
 
+  /**
+   * Runs `rand` (`EOP_RAND`); any other extended opcode goes to the core.
+   */
   executeCase10() {
     switch (this.eopcode) {
       case EOP_RAND: // rand
@@ -468,12 +520,18 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
-  // We re-add the actual methods:
+  /**
+   * The `clear` trap: clears the console.
+   */
   executeClear() {
     console.clear();
     this.screenManipulated = true; // so a later runtime error restores first (#1032)
   }
 
+  /**
+   * The `sleep` trap: pauses the run for the number of milliseconds in sr, then
+   * resumes the loop.
+   */
   executeSleep() {
     const milliseconds = this.r[this.sr];
     // Stop the stepping, resume after setTimeout
@@ -486,6 +544,10 @@ class InterpreterPlus extends Interpreter {
     }, milliseconds);
   }  
 
+  /**
+   * The `nbain` trap: dr = the oldest queued key's character code, or 0 when no
+   * key is waiting. Never waits.
+   */
   executeNonBlockingAsciiInput() {
     // If the queue has data, pop the oldest key,
     // otherwise return 0 (or -1) to signify "no key"
@@ -499,6 +561,10 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
+  /**
+   * The `cursor` trap: hides the cursor when the register is 0, otherwise shows
+   * it. Does nothing when stdout isn't a terminal.
+   */
   executeToggleCursor() {
     // by default, in the beginning of all programs, the cursor is visible
     // if the passed in register is 0, hide the cursor
@@ -514,12 +580,21 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
+  /**
+   * The `srand` trap: sets the random seed to the value in sr.
+   */
   executeSrand() {
     // seed the random number generator
     // with the value in the passed in source register
     this.seed = this.r[this.sr];
   }
 
+  /**
+   * `rand dr, sr`: advances the seed and sets dr to a number between the two
+   * registers' values, inclusive (compared as unsigned). The seed step is an LCG
+   * (a = 48271, c = 10139, m = 2^16) and then three xorshifts; the `>> 17` one
+   * always gives 0 on a 16-bit seed, so it changes nothing.
+   */
   executeRand() {
     // Linear Congruential Generator (LCG) constants
     const a = 48271;    // Multiplier (commonly used LCG constant)
@@ -542,17 +617,28 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
-  // returns just the current milliseconds of the system clock
+  /**
+   * The `millis` trap: dr = the milliseconds part (0–999) of the current time.
+   */
   executeMillis() {
     this.r[this.dr] = Date.now() % 1000;
   }
 
+  /**
+   * The `resetc` trap: moves the cursor to the top left. Does nothing when stdout
+   * isn't a terminal.
+   */
   executeResetCursor() {
     if (!process.stdout.isTTY) return; // escape targets stdout — guard on stdout, not stdin
     process.stdout.write('\u001B[H'); // move cursor to home
     this.screenManipulated = true; // cursor moved — restore before an error print (#1032)
   }
 
+  /**
+   * The sound trap: plays the slot given by the instruction (literal form) or by
+   * the value in r[sr], through the shared SoundEngine with this instance's
+   * playSoundFile().
+   */
   executeSound() {
     const slotIndex = (this.ir & TRAP_SOUND_LITERAL_FLAG) ? this.sr : this.r[this.sr];
     // Delegate the slot-resolve / play / BEL decision to the shared engine (#1504),
@@ -560,10 +646,20 @@ class InterpreterPlus extends Interpreter {
     playSlot(slotIndex, (filePath) => this.playSoundFile(filePath));
   }
 
+  /**
+   * Plays a sound file through the SoundEngine; a seam tests can replace.
+   *
+   * @param {string} filePath
+   * @returns {*} Whatever the SoundEngine's playSoundFile returns.
+   */
   playSoundFile(filePath) {
     return playSoundFile(filePath);
   }
 
+  /**
+   * The `who`/`whodis` trap: writes the contents of `name.nnn` in the current
+   * folder, trimmed and without a line ending; nothing when the file is missing.
+   */
   executeWho() {
     try {
       const name = fs.readFileSync('name.nnn', 'utf8').trim();
@@ -573,19 +669,20 @@ class InterpreterPlus extends Interpreter {
     }
   }
 
-  // boop — a no-operand logging/testing trap that writes a message to stdout
-  // (distinct from `bop`, the sound-slot-6 alias). The message is resolved
-  // through bopMessage() (#1490 seam), which honors LCCPLUS_BOOP_MESSAGE (#1511).
+  /**
+   * The `boop` trap: writes bopMessage() to stdout (issue #1490).
+   */
   executeBoop() {
     process.stdout.write(this.bopMessage());
   }
 
-  // Resolve the boop message. Users may override the text via the
-  // LCCPLUS_BOOP_MESSAGE env var (consistent with the LCCPLUS_SOUND_* family),
-  // resolved through the same dotenv load the sound subsystem uses. The trap
-  // appends a single trailing newline, so the env value is just the text
-  // (LCCPLUS_BOOP_MESSAGE=Beep -> "Beep\n"). An unset or empty value falls back
-  // to the default "Boop!". (#1511)
+  /**
+   * The text `boop` writes: `LCCPLUS_BOOP_MESSAGE` (from the environment or
+   * `.env`) and a line ending, or `Boop!\n` when it's unset or empty
+   * (issue #1511).
+   *
+   * @returns {string}
+   */
   bopMessage() {
     loadDotenvOnce();
     const custom = process.env.LCCPLUS_BOOP_MESSAGE;
