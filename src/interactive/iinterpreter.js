@@ -18,6 +18,11 @@ const { diffRegisters, diffFlags } = require('../core/debug/stateDelta');
 const { suggestClosest } = require('../utils/suggest');
 
 class IInterpreter extends Interpreter {
+  /**
+   * Makes a core Interpreter with the debugger's state: the snapshot log for
+   * stepping backward, the display settings (memory base and rows, stack anchor,
+   * pane layout, code rows), and the captured program output.
+   */
   constructor() {
     super();
 
@@ -55,32 +60,38 @@ class IInterpreter extends Interpreter {
     this.programOutput = '';
   }
 
-  // writeOutput(message) — override Interpreter's stdout+buffer write.
-  // In interactive mode all program I/O goes here instead of stdout so it
-  // appears in the Output pane on the next render rather than polluting the UI.
+  /**
+   * Captures program output for the Output pane (and `output`) instead of writing
+   * it to stdout, so it doesn't break the interactive screen.
+   *
+   * @param {string} message
+   */
   writeOutput(message) {
     this.programOutput += message;
     this.output += message;
   }
 
-  // DOUT/UDOUT/HOUT/AOUT route through Interpreter.writeDebugOutputOrElse().
-  // In ilcc they are still program output, so keep them in the Output pane
-  // instead of letting the core implementation write through stdout directly.
+  /**
+   * Captures dout, udout, hout and aout output for the Output pane, as
+   * writeOutput() does (with a line ending in debug mode, as in the core).
+   *
+   * @param {string} message
+   */
   writeDebugOutputOrElse(message) {
     const rendered = this.debugMode ? message + '\n' : message;
     this.programOutput += rendered;
     this.output += rendered;
   }
 
-  // storeMem(address, value) — observe every runtime memory store so the undo-log
-  // can reverse it on backward step, regardless of where it lands. This replaces
-  // the old per-step full-region scan (loadPoint..memMax), which silently missed
-  // writes on the stack — `call`/`push`/locals all write high addresses above
-  // memMax — so step-back left the stack contents stale (#1085, Gap A of #1043).
-  // We record the OLD value before delegating the write; step() collects these
-  // into the snapshot. Each capture is {address, old, new}; a single instruction
-  // may produce several (e.g. the sin trap writes a whole string).
-  // Efficient mode disables backward stepping, so skip the bookkeeping there.
+  /**
+   * Records each run-time store as `{address, old, new}` before making it, so a
+   * backward step can undo it wherever it lands, stack included (issue #1085).
+   * One instruction can record several (sin writes a whole string). Efficient
+   * mode records nothing, since it can't step backward.
+   *
+   * @param {number} address
+   * @param {number} value
+   */
   storeMem(address, value) {
     if (!this.efficientMode) {
       this._stepWrites.push({ address, old: this.mem[address], new: value });
@@ -88,10 +99,11 @@ class IInterpreter extends Interpreter {
     super.storeMem(address, value);
   }
 
-  // initSnapshot() — capture the pre-execution initial machine state as snapshot[0].
-  // Must be called AFTER loadExecutableBuffer() and this.initialMem = this.mem.slice()
-  // so that this.loadPoint, this.memMax, this.pc, this.r, this.initialMem are all set.
-  // Analogous to Charlie's initializeLog() in interactive_lccjs/src/interactive/iinterpreter.js.
+  /**
+   * Records the state before the first instruction as `snapshot[0]` and resets
+   * `currentIteration` to 0. Call it after loading the program (pc, registers,
+   * `initialMem` set). `snapshot[0]` has no writes to undo.
+   */
   initSnapshot() {
     this.snapshot = [];
     this.currentIteration = 0;
@@ -113,20 +125,13 @@ class IInterpreter extends Interpreter {
     this.snapshot.push(logEntry);
   }
 
-  // step() — execute one instruction and record a state delta in snapshot[].
-  // Overrides Interpreter.step() to add snapshot logging.
-  //
-  // Memory-change capture: every store routes through storeMem() (overridden
-  // above), which records {address, old, new} into this._stepWrites — regardless
-  // of region. This replaces the old per-step full-region scan that missed stack
-  // writes (Gap A, #1085) and could only ever record one changed word per step.
-  // The delta stored in each snapshot entry is { writes: [...] }.
-  //
-  // Snapshot indexing:
-  //   - snapshot[0] = initial state (from initSnapshot())
-  //   - snapshot[N] = state after step N
-  //   - currentIteration tracks which snapshot index is the current position
-  //   - In efficient mode: only the two most-recent entries are kept
+  /**
+   * Runs one instruction (the core's step()) and records the state after it, with
+   * that step's memory writes, at `snapshot[currentIteration + 1]` (overwriting
+   * it after a backward step), then advances `currentIteration`. In efficient
+   * mode only the last two entries are kept while `currentIteration` keeps
+   * counting, so rendering fails from the second step (issue #1758).
+   */
   step() {
     // 1. Reset the per-step write log; storeMem() appends to it during execution.
     this._stepWrites = [];
@@ -170,17 +175,13 @@ class IInterpreter extends Interpreter {
     this.currentIteration = nextIdx;
   }
 
-  // handleSteps(N) — step forward N instructions (N > 0) or backward N (N < 0); N=0 is a no-op.
-  //
-  // Forward: calls step() N times while this.running; each call advances currentIteration
-  //   and appends/overwrites snapshot at currentIteration+1.
-  //
-  // Backward: restores state from snapshot[currentIteration - |N|] (clamped to 0).
-  //   Uses restorePrevState() which replays memory deltas in reverse without touching
-  //   the snapshot array, so a subsequent forward step can overwrite cleanly.
-  //
-  // Efficient mode: backward stepping is disabled (snapshot only has 1-2 entries);
-  //   a negative stepNumber is ignored silently.
+  /**
+   * Steps forward `stepNumber` instructions (stopping when the program halts) or,
+   * when negative, back to `snapshot[currentIteration + stepNumber]` (at least
+   * 0). 0 does nothing. Backward steps are ignored in efficient mode.
+   *
+   * @param {number} stepNumber
+   */
   handleSteps(stepNumber) {
     if (stepNumber === 0) return; // re-display without stepping
 
@@ -196,14 +197,15 @@ class IInterpreter extends Interpreter {
     }
   }
 
-  // restorePrevState(targetIteration) — restore CPU and memory to the state recorded
-  // in snapshot[targetIteration].
-  //
-  // CPU (pc, flags, registers) is read directly from the snapshot entry.
-  // Memory is restored by replaying write deltas in reverse: for each step from
-  // currentIteration down to targetIteration+1, undo that step's writes.
-  // We stop at targetIteration+1 (not targetIteration) because the writes recorded
-  // in snapshot[N] PRODUCED state N; they should remain applied.
+  /**
+   * Restores the state recorded in `snapshot[targetIteration]`: pc, running,
+   * flags and registers from the entry; memory by undoing each later step's
+   * writes, newest first (a step's own writes produced its state, so they stay);
+   * program output cut back to its length then. Input already read isn't put
+   * back (issue #1129).
+   *
+   * @param {number} targetIteration
+   */
   restorePrevState(targetIteration) {
     const log = this.snapshot[targetIteration];
 
@@ -226,10 +228,12 @@ class IInterpreter extends Interpreter {
     this.output = this.output.slice(0, log.outputLength || 0);
   }
 
-  // restorePrevMemory(state) — undo the memory writes recorded in snapshot[state]
-  // by writing each captured old value back into this.mem. Writes are undone in
-  // reverse capture order so overlapping writes within a single step (e.g. two
-  // stores to the same address) restore the correct earliest value.
+  /**
+   * Undoes the writes recorded in `snapshot[state]`, in reverse order, so two
+   * stores to the same address in one step restore the earliest old value.
+   *
+   * @param {number} state
+   */
   restorePrevMemory(state) {
     const entry = this.snapshot[state];
     const writes = entry && entry.memory && entry.memory.writes;
@@ -239,17 +243,15 @@ class IInterpreter extends Interpreter {
     }
   }
 
-  // displayRegisters(prevSnapshot, currSnapshot) — render the register pane.
-  // Returns a multi-line string.
-  //
-  // Format (one line per row):
-  //   r0: XXXX  r1: XXXX  r2: XXXX  r3: XXXX
-  //   r4: XXXX  fp: XXXX  sp: XXXX  lr: XXXX
-  //   pc: XXXX  ir: XXXX
-  //   NZCV: NZCV
-  //
-  // Changed registers are highlighted: ANSI green in normal mode;
-  // '*' prefix in colorblind mode (-c).
+  /**
+   * The register text: r0–lr in two rows, then pc and ir, then NZCV. Values
+   * that changed since `prevSnapshot` are bright green, or marked `*` in
+   * colorblind mode (`-c`); with no `prevSnapshot`, nothing is marked.
+   *
+   * @param {object|undefined} prevSnapshot
+   * @param {object} currSnapshot
+   * @returns {string}
+   */
   displayRegisters(prevSnapshot, currSnapshot) {
     const prev = prevSnapshot;
     const curr = currSnapshot;
@@ -296,10 +298,14 @@ class IInterpreter extends Interpreter {
     return lines.join('\n');
   }
 
-  // displayMemory(baseAddr, rows) — render the memory pane.
-  // Returns a multi-line string. Each output line shows 8 words:
-  //   ADDR: w0 w1 w2 w3 w4 w5 w6 w7
-  // All values are zero-padded 4-digit hex. Addresses wrap at 0xFFFF.
+  /**
+   * The memory text: `rows` lines of 8 words from `baseAddr`, each `ADDR: w0 … w7`
+   * in 4-digit hex, stopping at 0xFFFF.
+   *
+   * @param {number} baseAddr
+   * @param {number} rows
+   * @returns {string}
+   */
   displayMemory(baseAddr, rows) {
     let output = '';
     for (let row = 0; row < rows; row++) {
@@ -316,10 +322,15 @@ class IInterpreter extends Interpreter {
     return output;
   }
 
-  // displayStack(anchor) — render the stack pane showing 8 words around the anchor.
-  // anchor may be: a register name ('sp', 'fp', 'r0'–'r7') or a hex string ('fff2').
-  // The current SP position is marked with '>'.
-  // Returns a multi-line string.
+  /**
+   * The stack text: 8 words starting 4 below the anchor (not below 0), with sp
+   * marked `>` and `<- sp`.
+   *
+   * @param {number|string} anchor An address, a register name (`r0`–`r7`, `fp`,
+   *   `sp`, `lr`), or hex text. Anything else reads as NaN, which shows the
+   *   stack at 0.
+   * @returns {string}
+   */
   displayStack(anchor) {
     let baseAddr;
     if (typeof anchor === 'number') {
@@ -345,14 +356,15 @@ class IInterpreter extends Interpreter {
     return output;
   }
 
-  // displayCodeSnippet(sourceMap, contextRows)
-  //   sourceMap — { addressToLine: Map<number, {lineNumber, sourceLine}>, allLines: string[] }
-  //               Built by assembler after pass 2; null when running a pre-assembled .e file.
-  //   contextRows — number of lines to show above and below the current PC line (default 3).
-  //
-  // Returns a formatted string showing source context around the current PC.
-  // Lines are 0-indexed in allLines; lineNumber from listing is 1-indexed.
-  // The current-PC line is prefixed with "-> "; surrounding lines with "   ".
+  /**
+   * The source lines around pc, `contextRows` above and below, the pc line marked
+   * `->`. Without a source map (an `.e` file loaded directly) or when pc isn't a
+   * code-producing line, a one-line `[no source …]` / `[source unknown …]` note.
+   *
+   * @param {{addressToLine: Map<number, {lineNumber: number, sourceLine: string}>, allLines: string[]}|null} sourceMap
+   * @param {number} [contextRows=3]
+   * @returns {string}
+   */
   displayCodeSnippet(sourceMap, contextRows = 3) {
     if (!sourceMap || !sourceMap.addressToLine || !sourceMap.allLines) {
       return `   [no source — PC: ${this.pc.toString(16).padStart(4, '0')}]\n`;
@@ -385,7 +397,10 @@ class IInterpreter extends Interpreter {
   // All pane lines are exactly 48 visible characters wide so columns can be
   // placed side-by-side without misalignment.
 
-  // _boxTop(title) — 48-char box-drawing top border with centred title.
+  /**
+   * @param {string} title
+   * @returns {string} A 48-character box top with the title centred.
+   */
   _boxTop(title) {
     const label = `┤ ${title} ├`;
     const inner = 46; // chars between ┌ and ┐
@@ -395,18 +410,28 @@ class IInterpreter extends Interpreter {
     return `┌${'─'.repeat(left)}${label}${'─'.repeat(right)}┐`;
   }
 
-  // _boxBottom() — 48-char box-drawing bottom border.
+  /**
+   * @returns {string} A 48-character box bottom.
+   */
   _boxBottom() {
     return `└${'─'.repeat(46)}┘`;
   }
 
-  // _visibleLen(str) — string length ignoring ANSI escape sequences.
+  /**
+   * @param {string} str
+   * @returns {number} Its length without ANSI color codes.
+   */
   _visibleLen(str) {
     return str.replace(/\x1b\[[0-9;]*m/g, '').length;
   }
 
-  // _boxLine(content) — wrap content in a 48-char │ ... │ box line.
-  // Pads based on visible length so ANSI-colored content aligns correctly.
+  /**
+   * Puts `content` in a 48-character `│ … │` line, padded by its visible length
+   * so colored text lines up. Longer content isn't cut.
+   *
+   * @param {string} content
+   * @returns {string}
+   */
   _boxLine(content) {
     const vis = this._visibleLen(content);
     const pad = Math.max(0, 44 - vis);
@@ -415,7 +440,11 @@ class IInterpreter extends Interpreter {
 
   // ─── Pane rendering methods (each returns string[]) ───────────────────────
 
-  // registerPane — registers + stack in a 48-char box.
+  /**
+   * @param {object|undefined} prevSnap
+   * @param {object} currSnap
+   * @returns {string[]} The Registers box: registers and stack.
+   */
   registerPane(prevSnap, currSnap) {
     const text = this.displayRegisters(prevSnap, currSnap) + '\n' +
                  this.displayStack(this.stackAnchor);
@@ -423,8 +452,11 @@ class IInterpreter extends Interpreter {
     return [this._boxTop('Registers'), ...lines.map((l) => this._boxLine(l)), this._boxBottom()];
   }
 
-  // codePane — source snippet in a 48-char box.
-  // Returns [] when sourceMap is null or codeContextRows is 0 (pane hidden).
+  /**
+   * @param {object|null} sourceMap
+   * @returns {string[]} The Code Snippet box, or [] with no source map or when
+   *   `codeContextRows` is 0.
+   */
   codePane(sourceMap) {
     if (!sourceMap || this.codeContextRows === 0) return [];
     const text = this.displayCodeSnippet(sourceMap, this.codeContextRows);
@@ -432,14 +464,20 @@ class IInterpreter extends Interpreter {
     return [this._boxTop('Code Snippet'), ...lines.map((l) => this._boxLine(l)), this._boxBottom()];
   }
 
-  // memoryPane — memory display in a 48-char box.
+  /**
+   * @returns {string[]} The Memory box, from `memDisplayBase`, `memDisplayRows`
+   *   rows.
+   */
   memoryPane() {
     const text = this.displayMemory(this.memDisplayBase, this.memDisplayRows);
     const lines = text.split('\n').filter((l) => l !== '');
     return [this._boxTop('Memory'), ...lines.map((l) => this._boxLine(l)), this._boxBottom()];
   }
 
-  // outputPane — program I/O buffer in a 48-char box.
+  /**
+   * @returns {string[]} The Output box: the captured program output, one box
+   *   line per output line, without a trailing empty line or carriage returns.
+   */
   outputPane() {
     const raw = this.programOutput || '';
     const lines = raw.split('\n');
@@ -452,7 +490,13 @@ class IInterpreter extends Interpreter {
     ];
   }
 
-  // paneLines(paneId, prevSnap, currSnap, sourceMap) — dispatch to the right pane method.
+  /**
+   * @param {string} paneId `r`, `c`, `m` or `o`; anything else gives [].
+   * @param {object|undefined} prevSnap
+   * @param {object} currSnap
+   * @param {object|null} sourceMap
+   * @returns {string[]}
+   */
   paneLines(paneId, prevSnap, currSnap, sourceMap) {
     switch (paneId) {
       case 'r': return this.registerPane(prevSnap, currSnap);
@@ -465,9 +509,16 @@ class IInterpreter extends Interpreter {
 
   // ─── Multi-column display ─────────────────────────────────────────────────
 
-  // displayInteractiveMode — assemble pane columns from this.paneLayout and
-  // write them to stdout side-by-side (48 chars per column).
-  // Returns the number of lines written (for clearLines before the next render).
+  /**
+   * Writes the panes to stdout in up to three side-by-side columns, as
+   * `paneLayout` says, padding a shorter column with blanks.
+   *
+   * @param {object|undefined} prevSnap
+   * @param {object} currSnap
+   * @param {object|null} sourceMap
+   * @returns {number} The number of lines written plus 1, for clearLines() before
+   *   the next render.
+   */
   displayInteractiveMode(prevSnap, currSnap, sourceMap) {
     const BLANK = ' '.repeat(48);
     const columns = [[], [], []];
@@ -496,8 +547,14 @@ class IInterpreter extends Interpreter {
     return (out.match(/\n/g) || []).length + 1; // +1 for console.log trailing newline
   }
 
-  // handlePaneLayout(inputLine) — parse an l-command argument like "ro/mc" or "r/c/mo".
-  // Returns { error: string, paneLayout: { column0, column1, column2 } }.
+  /**
+   * Reads an `l` command's layout, such as `ro/mc` or `r/c/mo`: up to 3 columns
+   * separated by `/`, each made of `r`, `c`, `m`, `o`.
+   *
+   * @param {string} inputLine
+   * @returns {{error: string, paneLayout: {column0: string, column1: string, column2: string}}}
+   *   `error` is empty when the layout is valid.
+   */
   handlePaneLayout(inputLine) {
     const result = { error: '', paneLayout: { column0: '', column1: '', column2: '' } };
     const parts = inputLine.split('/');
@@ -517,7 +574,11 @@ class IInterpreter extends Interpreter {
     return result;
   }
 
-  // clearLines(n) — move cursor up n lines then clear to end of screen.
+  /**
+   * Moves the cursor up `n` lines and clears to the end of the screen.
+   *
+   * @param {number} n
+   */
   clearLines(n) {
     if (n > 0) {
       process.stdout.write(`\x1b[${n}A`);
@@ -525,10 +586,13 @@ class IInterpreter extends Interpreter {
     }
   }
 
-  // _readCommand() — read one interactive command line, consuming the trailing '\n'
-  // that readLineFromStdin() deliberately leaves in inputBuffer for ain parity.
-  // Program I/O traps (din/hin) need that '\n' so ain can read it; the interactive
-  // prompt has no ain reads between commands, so we strip it here instead.
+  /**
+   * Reads one prompt line, then drops the line ending readLineFromStdin() leaves
+   * at the front of the input buffer for `ain`, since no `ain` reads happen
+   * between commands.
+   *
+   * @returns {{inputLine: string, isSimulated: boolean, isEOF?: boolean}}
+   */
   _readCommand() {
     const result = this.readLineFromStdin();
     if (this.inputBuffer && this.inputBuffer[0] === '\n') {
@@ -537,24 +601,16 @@ class IInterpreter extends Interpreter {
     return result;
   }
 
-  // runInteractive(sourceMap) — main interactive prompt loop.
-  //
-  // Commands (entered at "Input: " prompt):
-  //   {N}         step forward N instructions
-  //   {-N}        step backward N instructions (time-travel)
-  //   0           re-display current state without stepping
-  //   <enter>     repeat last step count
-  //   a{hex}      set memory display base address  (e.g. a0010)
-  //   m{N}        set memory display row count     (e.g. m4)
-  //   c{N}        set code snippet context rows    (e.g. c5; c0 hides pane)
-  //   s{anchor}   set stack anchor: register name or hex addr (e.g. ssp, s0ff0)
-  //   l{layout}   set pane layout (e.g. lro/mc, lr/c/mo)
-  //   h           show help
-  //   q           quit
-  //
-  // sourceMap (optional) — { addressToLine: Map<pc, {lineNumber, sourceLine}>, allLines: string[] }
-  // Passed to displayCodeSnippet(), which shows source context around the current PC.
-  // null when running a pre-assembled .e file directly (no assembler in session).
+  /**
+   * The interactive prompt loop. Records the starting state, draws the panes,
+   * then reads `Input: ` lines until `q`. Each command goes to the first
+   * COMMAND_REGISTRY entry that matches it (issue #1342); an unmatched one
+   * prints `Unknown command`. Commands: `{N}` / `{-N}` step forward / back,
+   * Enter repeats the last step count, `0` redraws, `a{hex|label}`, `m{N}`,
+   * `c{N}`, `s{anchor}`, `l{layout}`, `h`, `q`.
+   *
+   * @param {object|null} sourceMap null when an `.e` file was loaded directly.
+   */
   runInteractive(sourceMap) {
     this.initSnapshot();
     this.spInitial = this.r[6];
@@ -611,14 +667,14 @@ class IInterpreter extends Interpreter {
     }
   }
 
-  // resolveMemAddress(arg) — resolve the a{...} memory command argument to a
-  // base address. Accepts either a symbol-table label or a hex address. (#1041)
-  //   - empty arg          → { address: null, error: null }  (no-op redisplay)
-  //   - known label        → { address, error: null }        (symbol table wins)
-  //   - hex string         → { address, error: null }
-  //   - unknown non-hex    → { address: null, error: '...' }  (with "did you mean?")
-  // A defined label takes precedence over a hex reading of the same token, so a
-  // label literally named e.g. "face" resolves to its address, not 0xface.
+  /**
+   * Reads an `a` command's argument: a label in the symbol table first (so a
+   * label named `face` isn't read as 0xface), then hex (issue #1041).
+   *
+   * @param {string} arg
+   * @returns {{address: number|null, error: string|null}} Both null for an empty
+   *   argument; an error, with a "Did you mean" when possible, for anything else.
+   */
   resolveMemAddress(arg) {
     if (!arg) return { address: null, error: null };
 
@@ -640,8 +696,12 @@ class IInterpreter extends Interpreter {
     return { address: null, error: msg };
   }
 
-  // displayHelp() — return the interactive mode help text, GENERATED from
-  // COMMAND_REGISTRY so it can never drift from the dispatch (#1342).
+  /**
+   * The help text, built from COMMAND_REGISTRY in reading order (steps first), so
+   * it can't drift from the commands (issue #1342).
+   *
+   * @returns {string}
+   */
   displayHelp() {
     // Rendered in a reader-friendly order (steps first), decoupled from dispatch
     // precedence. The parity guard (command-registry.spec.js) fails if a command
@@ -784,9 +844,17 @@ const COMMAND_REGISTRY = [
   },
 ];
 
-// matchCommand(cmd, entry) — does `cmd` match this entry, and what is its arg?
-// Entries are tried in array order, so this also encodes dispatch precedence
-// (exact/prefix before numeric; '0' before the numeric step so it stays exact).
+/**
+ * Whether a command line matches a registry entry, and its argument. An exact
+ * alias always matches; otherwise by the entry's `match`: `exact` (the key),
+ * `empty` (blank line), `numeric` (anything `parseInt` reads as a number, so
+ * `5abc` is 5), or `prefix` (starts with the key and is at least `minLen` long;
+ * the argument is the rest).
+ *
+ * @param {string} cmd The trimmed line.
+ * @param {object} entry A COMMAND_REGISTRY entry.
+ * @returns {{matched: boolean, arg?: string}}
+ */
 function matchCommand(cmd, entry) {
   // Exact aliases (#1531): an entry may carry `aliases: [...]` — extra tokens that
   // dispatch to the same `run` as the primary key. The collision guard already
@@ -814,8 +882,13 @@ function matchCommand(cmd, entry) {
   }
 }
 
-// Collision guard (#1342): no two entries (or aliases) may claim the same key.
-// Runs at module load so a double-booking is a hard error, not a silent shadow.
+/**
+ * Throws when two entries, or their aliases, claim the same key (issue #1342).
+ * Runs when the module loads.
+ *
+ * @param {object[]} registry
+ * @returns {object[]} The same registry.
+ */
 function validateCommandRegistry(registry) {
   const seen = new Set();
   for (const entry of registry) {

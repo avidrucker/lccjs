@@ -23,6 +23,9 @@ const { fatalExit, cliErrorExit } = require('../utils/cliExit');
 const { formatFlagDiagnostics } = require('../utils/flagDiagnostics');
 
 class ILCC {
+  /**
+   * Makes the `ilcc` driver with no file or options yet.
+   */
   constructor() {
     this.inputFileName = '';
     this.outputFileName = '';
@@ -33,6 +36,14 @@ class ILCC {
     this.inputBuffer = '';
   }
 
+  /**
+   * The `ilcc` command: `ilcc.js <file> [flags]`. With no arguments it prints the
+   * help and exits 0. An `.e` file is loaded as it is; any other file (`.a`,
+   * `.bin`, `.hex`, or another extension) is assembled first. Then it runs the
+   * program, at the interactive prompt unless `-n` is given.
+   *
+   * @param {string[]} [args=process.argv.slice(2)]
+   */
   main(args) {
     args = args || process.argv.slice(2);
 
@@ -67,6 +78,12 @@ class ILCC {
     this.runInteractiveFile();
   }
 
+  /**
+   * Assembles the input file with the core Assembler's `main()`, which writes the
+   * `.e` file and keeps the source map and symbol table for the panes. The `.e`
+   * name is taken before assembling, so a `-o` name doesn't match the file
+   * written (issue #1759). An assembly error exits 1.
+   */
   assembleFile() {
     const assembler = new Assembler();
     assembler.inputFileName = this.inputFileName;
@@ -82,6 +99,13 @@ class ILCC {
     }
   }
 
+  /**
+   * Loads the `.e` file into an IInterpreter with the parsed options (`-e`, `-c`,
+   * `-d`, `-t`, the step cap) and the assembler's symbol table, then runs it:
+   * with `-n`, to the end, printing the captured program output; otherwise at the
+   * interactive prompt. The load point (`-l`) isn't passed on, and `-n` doesn't
+   * print the `-m`/`-r` displays (issue #1759).
+   */
   runInteractiveFile() {
     const interpreter = new IInterpreter();
     interpreter.options = this.options;
@@ -121,6 +145,16 @@ class ILCC {
     }
   }
 
+  /**
+   * Reads the flags into `this.options` and the file names into `this.args`:
+   * `-n -m -r -f -x -t -e -c -d -h`, `--max-steps N`, `-ms<N>`, `-i<N>` (step cap),
+   * `-l<hex>`, `-o <file>`. Unknown flags and `-f` (a documented no-op) are
+   * reported on stderr as warnings, not errors (issues #1373, #1371). `-h` prints
+   * the help and exits 0; a missing or bad `--max-steps` value or a missing `-o`
+   * name exits 1.
+   *
+   * @param {string[]} args
+   */
   parseArguments(args) {
     // Collected during the loop, reported once as non-blocking warnings
     // (#1373): unknown, not-yet-implemented, and known LCCjs deviations (#1371).
@@ -214,6 +248,9 @@ class ILCC {
     }
   }
 
+  /**
+   * Prints the usage and flag list to stdout.
+   */
   printHelp() {
     console.log('Usage: ilcc.js <input.a | input.e>  [flags]');
     console.log('Flags:');
