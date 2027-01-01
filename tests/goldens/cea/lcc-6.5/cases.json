@@ -1,0 +1,844 @@
+{
+ "meta": {
+  "version": "6.5",
+  "banner": "LCC Assemble/Link/Interpret/Debug Ver 6.5  Fri Jan  1 15:14:28 2027",
+  "cases": 139,
+  "capturedAt": "2027-01-01T20:14:28.310Z"
+ },
+ "results": {
+  "dr:r0:cea": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r0:add": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r1:cea": {
+   "exit": 0,
+   "eHex": "6f43611300f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r1:add": {
+   "exit": 0,
+   "eHex": "6f43611300f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r2:cea": {
+   "exit": 0,
+   "eHex": "6f43611500f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r2:add": {
+   "exit": 0,
+   "eHex": "6f43611500f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r3:cea": {
+   "exit": 0,
+   "eHex": "6f43611700f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r3:add": {
+   "exit": 0,
+   "eHex": "6f43611700f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r4:cea": {
+   "exit": 0,
+   "eHex": "6f43611900f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r4:add": {
+   "exit": 0,
+   "eHex": "6f43611900f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r5:cea": {
+   "exit": 0,
+   "eHex": "6f43611b00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r5:add": {
+   "exit": 0,
+   "eHex": "6f43611b00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r6:cea": {
+   "exit": 0,
+   "eHex": "6f43611d00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r6:add": {
+   "exit": 0,
+   "eHex": "6f43611d00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r7:cea": {
+   "exit": 0,
+   "eHex": "6f43611f00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:r7:add": {
+   "exit": 0,
+   "eHex": "6f43611f00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:fp:cea": {
+   "exit": 0,
+   "eHex": "6f43611b00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:fp:add": {
+   "exit": 0,
+   "eHex": "6f43611b00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:sp:cea": {
+   "exit": 0,
+   "eHex": "6f43611d00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:sp:add": {
+   "exit": 0,
+   "eHex": "6f43611d00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:lr:cea": {
+   "exit": 0,
+   "eHex": "6f43611f00f0",
+   "output": "",
+   "error": null
+  },
+  "dr:lr:add": {
+   "exit": 0,
+   "eHex": "6f43611f00f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-16:cea": {
+   "exit": 0,
+   "eHex": "6f43701300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-16:add": {
+   "exit": 0,
+   "eHex": "6f43701300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-15:cea": {
+   "exit": 0,
+   "eHex": "6f43711300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-15:add": {
+   "exit": 0,
+   "eHex": "6f43711300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-14:cea": {
+   "exit": 0,
+   "eHex": "6f43721300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-14:add": {
+   "exit": 0,
+   "eHex": "6f43721300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-13:cea": {
+   "exit": 0,
+   "eHex": "6f43731300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-13:add": {
+   "exit": 0,
+   "eHex": "6f43731300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-12:cea": {
+   "exit": 0,
+   "eHex": "6f43741300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-12:add": {
+   "exit": 0,
+   "eHex": "6f43741300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-11:cea": {
+   "exit": 0,
+   "eHex": "6f43751300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-11:add": {
+   "exit": 0,
+   "eHex": "6f43751300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-10:cea": {
+   "exit": 0,
+   "eHex": "6f43761300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-10:add": {
+   "exit": 0,
+   "eHex": "6f43761300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-9:cea": {
+   "exit": 0,
+   "eHex": "6f43771300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-9:add": {
+   "exit": 0,
+   "eHex": "6f43771300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-8:cea": {
+   "exit": 0,
+   "eHex": "6f43781300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-8:add": {
+   "exit": 0,
+   "eHex": "6f43781300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-7:cea": {
+   "exit": 0,
+   "eHex": "6f43791300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-7:add": {
+   "exit": 0,
+   "eHex": "6f43791300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-6:cea": {
+   "exit": 0,
+   "eHex": "6f437a1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-6:add": {
+   "exit": 0,
+   "eHex": "6f437a1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-5:cea": {
+   "exit": 0,
+   "eHex": "6f437b1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-5:add": {
+   "exit": 0,
+   "eHex": "6f437b1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-4:cea": {
+   "exit": 0,
+   "eHex": "6f437c1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-4:add": {
+   "exit": 0,
+   "eHex": "6f437c1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-3:cea": {
+   "exit": 0,
+   "eHex": "6f437d1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-3:add": {
+   "exit": 0,
+   "eHex": "6f437d1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-2:cea": {
+   "exit": 0,
+   "eHex": "6f437e1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-2:add": {
+   "exit": 0,
+   "eHex": "6f437e1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-1:cea": {
+   "exit": 0,
+   "eHex": "6f437f1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:-1:add": {
+   "exit": 0,
+   "eHex": "6f437f1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:0:cea": {
+   "exit": 0,
+   "eHex": "6f43601300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:0:add": {
+   "exit": 0,
+   "eHex": "6f43601300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:1:cea": {
+   "exit": 0,
+   "eHex": "6f43611300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:1:add": {
+   "exit": 0,
+   "eHex": "6f43611300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:2:cea": {
+   "exit": 0,
+   "eHex": "6f43621300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:2:add": {
+   "exit": 0,
+   "eHex": "6f43621300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:3:cea": {
+   "exit": 0,
+   "eHex": "6f43631300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:3:add": {
+   "exit": 0,
+   "eHex": "6f43631300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:4:cea": {
+   "exit": 0,
+   "eHex": "6f43641300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:4:add": {
+   "exit": 0,
+   "eHex": "6f43641300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:5:cea": {
+   "exit": 0,
+   "eHex": "6f43651300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:5:add": {
+   "exit": 0,
+   "eHex": "6f43651300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:6:cea": {
+   "exit": 0,
+   "eHex": "6f43661300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:6:add": {
+   "exit": 0,
+   "eHex": "6f43661300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:7:cea": {
+   "exit": 0,
+   "eHex": "6f43671300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:7:add": {
+   "exit": 0,
+   "eHex": "6f43671300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:8:cea": {
+   "exit": 0,
+   "eHex": "6f43681300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:8:add": {
+   "exit": 0,
+   "eHex": "6f43681300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:9:cea": {
+   "exit": 0,
+   "eHex": "6f43691300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:9:add": {
+   "exit": 0,
+   "eHex": "6f43691300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:10:cea": {
+   "exit": 0,
+   "eHex": "6f436a1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:10:add": {
+   "exit": 0,
+   "eHex": "6f436a1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:11:cea": {
+   "exit": 0,
+   "eHex": "6f436b1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:11:add": {
+   "exit": 0,
+   "eHex": "6f436b1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:12:cea": {
+   "exit": 0,
+   "eHex": "6f436c1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:12:add": {
+   "exit": 0,
+   "eHex": "6f436c1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:13:cea": {
+   "exit": 0,
+   "eHex": "6f436d1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:13:add": {
+   "exit": 0,
+   "eHex": "6f436d1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:14:cea": {
+   "exit": 0,
+   "eHex": "6f436e1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:14:add": {
+   "exit": 0,
+   "eHex": "6f436e1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:15:cea": {
+   "exit": 0,
+   "eHex": "6f436f1300f0",
+   "output": "",
+   "error": null
+  },
+  "imm:15:add": {
+   "exit": 0,
+   "eHex": "6f436f1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0x3:cea": {
+   "exit": 0,
+   "eHex": "6f43631300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0x3:add": {
+   "exit": 0,
+   "eHex": "6f43631300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0xF:cea": {
+   "exit": 0,
+   "eHex": "6f436f1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0xF:add": {
+   "exit": 0,
+   "eHex": "6f436f1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0xf:cea": {
+   "exit": 0,
+   "eHex": "6f436f1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0xf:add": {
+   "exit": 0,
+   "eHex": "6f436f1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0x0:cea": {
+   "exit": 0,
+   "eHex": "6f43601300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0x0:add": {
+   "exit": 0,
+   "eHex": "6f43601300f0",
+   "output": "",
+   "error": null
+  },
+  "form:-0x3:cea": {
+   "exit": 0,
+   "eHex": "6f437d1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:-0x3:add": {
+   "exit": 0,
+   "eHex": "6f437d1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:-0x10:cea": {
+   "exit": 0,
+   "eHex": "6f43701300f0",
+   "output": "",
+   "error": null
+  },
+  "form:-0x10:add": {
+   "exit": 0,
+   "eHex": "6f43701300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0b11:cea": {
+   "exit": 0,
+   "eHex": "6f43631300f0",
+   "output": "",
+   "error": null
+  },
+  "form:0b11:add": {
+   "exit": 0,
+   "eHex": "6f43631300f0",
+   "output": "",
+   "error": null
+  },
+  "form:-0b11:cea": {
+   "exit": 0,
+   "eHex": "6f437d1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:-0b11:add": {
+   "exit": 0,
+   "eHex": "6f437d1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:'\\n':cea": {
+   "exit": 0,
+   "eHex": "6f436a1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:'\\n':add": {
+   "exit": 0,
+   "eHex": "6f436a1300f0",
+   "output": "",
+   "error": null
+  },
+  "form:'\\t':cea": {
+   "exit": 0,
+   "eHex": "6f43691300f0",
+   "output": "",
+   "error": null
+  },
+  "form:'\\t':add": {
+   "exit": 0,
+   "eHex": "6f43691300f0",
+   "output": "",
+   "error": null
+  },
+  "form:' ':cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "form:' ':add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "form:'A':cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "form:'A':add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:16:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:16:add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:-17:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:-17:add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:100:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:100:add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:-100:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:-100:add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:0x10:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:0x10:add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:-0x11:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "range:-0x11:add": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | imm5 out of range"
+  },
+  "run:r0,0:cea": {
+   "exit": 0,
+   "eHex": "6f43601102f001f000f0",
+   "output": "0",
+   "error": null
+  },
+  "run:r0,0:add": {
+   "exit": 0,
+   "eHex": "6f43601102f001f000f0",
+   "output": "0",
+   "error": null
+  },
+  "run:r0,-1:cea": {
+   "exit": 0,
+   "eHex": "6f437f1102f001f000f0",
+   "output": "-1",
+   "error": null
+  },
+  "run:r0,-1:add": {
+   "exit": 0,
+   "eHex": "6f437f1102f001f000f0",
+   "output": "-1",
+   "error": null
+  },
+  "run:r3,15:cea": {
+   "exit": 0,
+   "eHex": "6f436f1702f601f000f0",
+   "output": "15",
+   "error": null
+  },
+  "run:r3,15:add": {
+   "exit": 0,
+   "eHex": "6f436f1702f601f000f0",
+   "output": "15",
+   "error": null
+  },
+  "run:r4,-16:cea": {
+   "exit": 0,
+   "eHex": "6f43701902f801f000f0",
+   "output": "-16",
+   "error": null
+  },
+  "run:r4,-16:add": {
+   "exit": 0,
+   "eHex": "6f43701902f801f000f0",
+   "output": "-16",
+   "error": null
+  },
+  "run:r2,7:cea": {
+   "exit": 0,
+   "eHex": "6f43671502f401f000f0",
+   "output": "7",
+   "error": null
+  },
+  "run:r2,7:add": {
+   "exit": 0,
+   "eHex": "6f43671502f401f000f0",
+   "output": "7",
+   "error": null
+  },
+  "operand:no-operands:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | Missing operand"
+  },
+  "operand:one-operand:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | Missing operand"
+  },
+  "operand:three-operands:cea": {
+   "exit": 0,
+   "eHex": "6f43631100f00200",
+   "output": "",
+   "error": null
+  },
+  "operand:imm-first:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | Bad register"
+  },
+  "operand:register-imm:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | Bad number"
+  },
+  "operand:alias-imm:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | Bad number"
+  },
+  "operand:label-imm:cea": {
+   "exit": 1,
+   "eHex": "6f43",
+   "output": null,
+   "error": "Error on line 1 of t.a: | Bad number"
+  }
+ }
+}
