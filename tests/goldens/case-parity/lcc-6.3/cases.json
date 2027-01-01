@@ -1,9 +1,9 @@
 {
  "meta": {
   "version": "6.3",
-  "banner": "LCC Assemble/Link/Interpret/Debug Ver 6.3  Fri Jan  1 10:13:52 2027",
-  "cases": 180,
-  "capturedAt": "2027-01-01T15:13:52.912Z"
+  "banner": "LCC Assemble/Link/Interpret/Debug Ver 6.3  Fri Jan  1 13:23:01 2027",
+  "cases": 516,
+  "capturedAt": "2027-01-01T18:23:01.867Z"
  },
  "results": {
   "mnemonic:add:lower": {
@@ -904,6 +904,1686 @@
   "mnemonic:sra:mixed": {
    "exit": 0,
    "eHex": "6f4323a000f000f0050000000000000000000000000000000000680069000000",
+   "out": null
+  },
+  "register:add-dr:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43421000f0",
+   "out": null
+  },
+  "register:add-dr:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43421000f0",
+   "out": null
+  },
+  "register:add-dr:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43421200f0",
+   "out": null
+  },
+  "register:add-dr:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43421200f0",
+   "out": null
+  },
+  "register:add-dr:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43421400f0",
+   "out": null
+  },
+  "register:add-dr:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43421400f0",
+   "out": null
+  },
+  "register:add-dr:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43421600f0",
+   "out": null
+  },
+  "register:add-dr:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43421600f0",
+   "out": null
+  },
+  "register:add-dr:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43421800f0",
+   "out": null
+  },
+  "register:add-dr:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43421800f0",
+   "out": null
+  },
+  "register:add-dr:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43421a00f0",
+   "out": null
+  },
+  "register:add-dr:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43421a00f0",
+   "out": null
+  },
+  "register:add-dr:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43421c00f0",
+   "out": null
+  },
+  "register:add-dr:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43421c00f0",
+   "out": null
+  },
+  "register:add-dr:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43421e00f0",
+   "out": null
+  },
+  "register:add-dr:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43421e00f0",
+   "out": null
+  },
+  "register:add-sr1:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43211000f0",
+   "out": null
+  },
+  "register:add-sr1:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43211000f0",
+   "out": null
+  },
+  "register:add-sr1:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43611000f0",
+   "out": null
+  },
+  "register:add-sr1:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43611000f0",
+   "out": null
+  },
+  "register:add-sr1:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43a11000f0",
+   "out": null
+  },
+  "register:add-sr1:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43a11000f0",
+   "out": null
+  },
+  "register:add-sr1:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43e11000f0",
+   "out": null
+  },
+  "register:add-sr1:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43e11000f0",
+   "out": null
+  },
+  "register:add-sr1:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43211100f0",
+   "out": null
+  },
+  "register:add-sr1:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43211100f0",
+   "out": null
+  },
+  "register:add-sr1:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "out": null
+  },
+  "register:add-sr1:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "out": null
+  },
+  "register:add-sr1:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43a11100f0",
+   "out": null
+  },
+  "register:add-sr1:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43a11100f0",
+   "out": null
+  },
+  "register:add-sr1:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43e11100f0",
+   "out": null
+  },
+  "register:add-sr1:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43e11100f0",
+   "out": null
+  },
+  "register:add-sr2:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43401000f0",
+   "out": null
+  },
+  "register:add-sr2:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43401000f0",
+   "out": null
+  },
+  "register:add-sr2:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43411000f0",
+   "out": null
+  },
+  "register:add-sr2:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43411000f0",
+   "out": null
+  },
+  "register:add-sr2:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43421000f0",
+   "out": null
+  },
+  "register:add-sr2:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43421000f0",
+   "out": null
+  },
+  "register:add-sr2:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43431000f0",
+   "out": null
+  },
+  "register:add-sr2:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43431000f0",
+   "out": null
+  },
+  "register:add-sr2:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43441000f0",
+   "out": null
+  },
+  "register:add-sr2:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43441000f0",
+   "out": null
+  },
+  "register:add-sr2:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43451000f0",
+   "out": null
+  },
+  "register:add-sr2:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43451000f0",
+   "out": null
+  },
+  "register:add-sr2:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43461000f0",
+   "out": null
+  },
+  "register:add-sr2:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43461000f0",
+   "out": null
+  },
+  "register:add-sr2:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43471000f0",
+   "out": null
+  },
+  "register:add-sr2:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43471000f0",
+   "out": null
+  },
+  "register:and-sr1:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43015000f0",
+   "out": null
+  },
+  "register:and-sr1:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43015000f0",
+   "out": null
+  },
+  "register:and-sr1:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43415000f0",
+   "out": null
+  },
+  "register:and-sr1:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43415000f0",
+   "out": null
+  },
+  "register:and-sr1:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43815000f0",
+   "out": null
+  },
+  "register:and-sr1:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43815000f0",
+   "out": null
+  },
+  "register:and-sr1:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43c15000f0",
+   "out": null
+  },
+  "register:and-sr1:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43c15000f0",
+   "out": null
+  },
+  "register:and-sr1:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43015100f0",
+   "out": null
+  },
+  "register:and-sr1:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43015100f0",
+   "out": null
+  },
+  "register:and-sr1:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43415100f0",
+   "out": null
+  },
+  "register:and-sr1:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43415100f0",
+   "out": null
+  },
+  "register:and-sr1:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43815100f0",
+   "out": null
+  },
+  "register:and-sr1:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43815100f0",
+   "out": null
+  },
+  "register:and-sr1:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43c15100f0",
+   "out": null
+  },
+  "register:and-sr1:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43c15100f0",
+   "out": null
+  },
+  "register:not-sr:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43009000f0",
+   "out": null
+  },
+  "register:not-sr:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43009000f0",
+   "out": null
+  },
+  "register:not-sr:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43409000f0",
+   "out": null
+  },
+  "register:not-sr:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43409000f0",
+   "out": null
+  },
+  "register:not-sr:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43809000f0",
+   "out": null
+  },
+  "register:not-sr:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43809000f0",
+   "out": null
+  },
+  "register:not-sr:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43c09000f0",
+   "out": null
+  },
+  "register:not-sr:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43c09000f0",
+   "out": null
+  },
+  "register:not-sr:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43009100f0",
+   "out": null
+  },
+  "register:not-sr:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43009100f0",
+   "out": null
+  },
+  "register:not-sr:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43409100f0",
+   "out": null
+  },
+  "register:not-sr:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43409100f0",
+   "out": null
+  },
+  "register:not-sr:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43809100f0",
+   "out": null
+  },
+  "register:not-sr:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43809100f0",
+   "out": null
+  },
+  "register:not-sr:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43c09100f0",
+   "out": null
+  },
+  "register:not-sr:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43c09100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43018000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43018000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43418000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43418000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43818000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43818000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43c18000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43c18000f0",
+   "out": null
+  },
+  "register:cmp-sr1:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43018100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43018100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43418100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43418100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43818100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43818100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43c18100f0",
+   "out": null
+  },
+  "register:cmp-sr1:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43c18100f0",
+   "out": null
+  },
+  "register:mvr-dr:r0:lower": {
+   "exit": 0,
+   "eHex": "6f434ca000f0",
+   "out": null
+  },
+  "register:mvr-dr:r0:upper": {
+   "exit": 0,
+   "eHex": "6f434ca000f0",
+   "out": null
+  },
+  "register:mvr-dr:r1:lower": {
+   "exit": 0,
+   "eHex": "6f434ca200f0",
+   "out": null
+  },
+  "register:mvr-dr:r1:upper": {
+   "exit": 0,
+   "eHex": "6f434ca200f0",
+   "out": null
+  },
+  "register:mvr-dr:r2:lower": {
+   "exit": 0,
+   "eHex": "6f434ca400f0",
+   "out": null
+  },
+  "register:mvr-dr:r2:upper": {
+   "exit": 0,
+   "eHex": "6f434ca400f0",
+   "out": null
+  },
+  "register:mvr-dr:r3:lower": {
+   "exit": 0,
+   "eHex": "6f434ca600f0",
+   "out": null
+  },
+  "register:mvr-dr:r3:upper": {
+   "exit": 0,
+   "eHex": "6f434ca600f0",
+   "out": null
+  },
+  "register:mvr-dr:r4:lower": {
+   "exit": 0,
+   "eHex": "6f434ca800f0",
+   "out": null
+  },
+  "register:mvr-dr:r4:upper": {
+   "exit": 0,
+   "eHex": "6f434ca800f0",
+   "out": null
+  },
+  "register:mvr-dr:r5:lower": {
+   "exit": 0,
+   "eHex": "6f434caa00f0",
+   "out": null
+  },
+  "register:mvr-dr:r5:upper": {
+   "exit": 0,
+   "eHex": "6f434caa00f0",
+   "out": null
+  },
+  "register:mvr-dr:r6:lower": {
+   "exit": 0,
+   "eHex": "6f434cac00f0",
+   "out": null
+  },
+  "register:mvr-dr:r6:upper": {
+   "exit": 0,
+   "eHex": "6f434cac00f0",
+   "out": null
+  },
+  "register:mvr-dr:r7:lower": {
+   "exit": 0,
+   "eHex": "6f434cae00f0",
+   "out": null
+  },
+  "register:mvr-dr:r7:upper": {
+   "exit": 0,
+   "eHex": "6f434cae00f0",
+   "out": null
+  },
+  "register:mvr-sr:r0:lower": {
+   "exit": 0,
+   "eHex": "6f430ca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r0:upper": {
+   "exit": 0,
+   "eHex": "6f430ca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r1:lower": {
+   "exit": 0,
+   "eHex": "6f434ca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r1:upper": {
+   "exit": 0,
+   "eHex": "6f434ca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r2:lower": {
+   "exit": 0,
+   "eHex": "6f438ca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r2:upper": {
+   "exit": 0,
+   "eHex": "6f438ca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43cca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43cca200f0",
+   "out": null
+  },
+  "register:mvr-sr:r4:lower": {
+   "exit": 0,
+   "eHex": "6f430ca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r4:upper": {
+   "exit": 0,
+   "eHex": "6f430ca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r5:lower": {
+   "exit": 0,
+   "eHex": "6f434ca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r5:upper": {
+   "exit": 0,
+   "eHex": "6f434ca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r6:lower": {
+   "exit": 0,
+   "eHex": "6f438ca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r6:upper": {
+   "exit": 0,
+   "eHex": "6f438ca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43cca300f0",
+   "out": null
+  },
+  "register:mvr-sr:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43cca300f0",
+   "out": null
+  },
+  "register:push:r0:lower": {
+   "exit": 0,
+   "eHex": "6f4300a000f0",
+   "out": null
+  },
+  "register:push:r0:upper": {
+   "exit": 0,
+   "eHex": "6f4300a000f0",
+   "out": null
+  },
+  "register:push:r1:lower": {
+   "exit": 0,
+   "eHex": "6f4300a200f0",
+   "out": null
+  },
+  "register:push:r1:upper": {
+   "exit": 0,
+   "eHex": "6f4300a200f0",
+   "out": null
+  },
+  "register:push:r2:lower": {
+   "exit": 0,
+   "eHex": "6f4300a400f0",
+   "out": null
+  },
+  "register:push:r2:upper": {
+   "exit": 0,
+   "eHex": "6f4300a400f0",
+   "out": null
+  },
+  "register:push:r3:lower": {
+   "exit": 0,
+   "eHex": "6f4300a600f0",
+   "out": null
+  },
+  "register:push:r3:upper": {
+   "exit": 0,
+   "eHex": "6f4300a600f0",
+   "out": null
+  },
+  "register:push:r4:lower": {
+   "exit": 0,
+   "eHex": "6f4300a800f0",
+   "out": null
+  },
+  "register:push:r4:upper": {
+   "exit": 0,
+   "eHex": "6f4300a800f0",
+   "out": null
+  },
+  "register:push:r5:lower": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0",
+   "out": null
+  },
+  "register:push:r5:upper": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0",
+   "out": null
+  },
+  "register:push:r6:lower": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0",
+   "out": null
+  },
+  "register:push:r6:upper": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0",
+   "out": null
+  },
+  "register:push:r7:lower": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0",
+   "out": null
+  },
+  "register:push:r7:upper": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0",
+   "out": null
+  },
+  "register:pop:r0:lower": {
+   "exit": 0,
+   "eHex": "6f4301a000f0",
+   "out": null
+  },
+  "register:pop:r0:upper": {
+   "exit": 0,
+   "eHex": "6f4301a000f0",
+   "out": null
+  },
+  "register:pop:r1:lower": {
+   "exit": 0,
+   "eHex": "6f4301a200f0",
+   "out": null
+  },
+  "register:pop:r1:upper": {
+   "exit": 0,
+   "eHex": "6f4301a200f0",
+   "out": null
+  },
+  "register:pop:r2:lower": {
+   "exit": 0,
+   "eHex": "6f4301a400f0",
+   "out": null
+  },
+  "register:pop:r2:upper": {
+   "exit": 0,
+   "eHex": "6f4301a400f0",
+   "out": null
+  },
+  "register:pop:r3:lower": {
+   "exit": 0,
+   "eHex": "6f4301a600f0",
+   "out": null
+  },
+  "register:pop:r3:upper": {
+   "exit": 0,
+   "eHex": "6f4301a600f0",
+   "out": null
+  },
+  "register:pop:r4:lower": {
+   "exit": 0,
+   "eHex": "6f4301a800f0",
+   "out": null
+  },
+  "register:pop:r4:upper": {
+   "exit": 0,
+   "eHex": "6f4301a800f0",
+   "out": null
+  },
+  "register:pop:r5:lower": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0",
+   "out": null
+  },
+  "register:pop:r5:upper": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0",
+   "out": null
+  },
+  "register:pop:r6:lower": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0",
+   "out": null
+  },
+  "register:pop:r6:upper": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0",
+   "out": null
+  },
+  "register:pop:r7:lower": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0",
+   "out": null
+  },
+  "register:pop:r7:upper": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0",
+   "out": null
+  },
+  "register:ldr-base:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43006000f0",
+   "out": null
+  },
+  "register:ldr-base:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43006000f0",
+   "out": null
+  },
+  "register:ldr-base:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43406000f0",
+   "out": null
+  },
+  "register:ldr-base:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43406000f0",
+   "out": null
+  },
+  "register:ldr-base:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43806000f0",
+   "out": null
+  },
+  "register:ldr-base:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43806000f0",
+   "out": null
+  },
+  "register:ldr-base:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43c06000f0",
+   "out": null
+  },
+  "register:ldr-base:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43c06000f0",
+   "out": null
+  },
+  "register:ldr-base:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43006100f0",
+   "out": null
+  },
+  "register:ldr-base:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43006100f0",
+   "out": null
+  },
+  "register:ldr-base:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43406100f0",
+   "out": null
+  },
+  "register:ldr-base:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43406100f0",
+   "out": null
+  },
+  "register:ldr-base:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43806100f0",
+   "out": null
+  },
+  "register:ldr-base:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43806100f0",
+   "out": null
+  },
+  "register:ldr-base:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43c06100f0",
+   "out": null
+  },
+  "register:ldr-base:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43c06100f0",
+   "out": null
+  },
+  "register:str-base:r0:lower": {
+   "exit": 0,
+   "eHex": "6f43007000f0",
+   "out": null
+  },
+  "register:str-base:r0:upper": {
+   "exit": 0,
+   "eHex": "6f43007000f0",
+   "out": null
+  },
+  "register:str-base:r1:lower": {
+   "exit": 0,
+   "eHex": "6f43407000f0",
+   "out": null
+  },
+  "register:str-base:r1:upper": {
+   "exit": 0,
+   "eHex": "6f43407000f0",
+   "out": null
+  },
+  "register:str-base:r2:lower": {
+   "exit": 0,
+   "eHex": "6f43807000f0",
+   "out": null
+  },
+  "register:str-base:r2:upper": {
+   "exit": 0,
+   "eHex": "6f43807000f0",
+   "out": null
+  },
+  "register:str-base:r3:lower": {
+   "exit": 0,
+   "eHex": "6f43c07000f0",
+   "out": null
+  },
+  "register:str-base:r3:upper": {
+   "exit": 0,
+   "eHex": "6f43c07000f0",
+   "out": null
+  },
+  "register:str-base:r4:lower": {
+   "exit": 0,
+   "eHex": "6f43007100f0",
+   "out": null
+  },
+  "register:str-base:r4:upper": {
+   "exit": 0,
+   "eHex": "6f43007100f0",
+   "out": null
+  },
+  "register:str-base:r5:lower": {
+   "exit": 0,
+   "eHex": "6f43407100f0",
+   "out": null
+  },
+  "register:str-base:r5:upper": {
+   "exit": 0,
+   "eHex": "6f43407100f0",
+   "out": null
+  },
+  "register:str-base:r6:lower": {
+   "exit": 0,
+   "eHex": "6f43807100f0",
+   "out": null
+  },
+  "register:str-base:r6:upper": {
+   "exit": 0,
+   "eHex": "6f43807100f0",
+   "out": null
+  },
+  "register:str-base:r7:lower": {
+   "exit": 0,
+   "eHex": "6f43c07100f0",
+   "out": null
+  },
+  "register:str-base:r7:upper": {
+   "exit": 0,
+   "eHex": "6f43c07100f0",
+   "out": null
+  },
+  "alias:add-dr:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43421a00f0",
+   "out": null
+  },
+  "alias:add-dr:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43421a00f0",
+   "out": null
+  },
+  "alias:add-dr:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43421a00f0",
+   "out": null
+  },
+  "alias:add-dr:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43421a00f0",
+   "out": null
+  },
+  "alias:add-dr:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43421c00f0",
+   "out": null
+  },
+  "alias:add-dr:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43421c00f0",
+   "out": null
+  },
+  "alias:add-dr:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43421c00f0",
+   "out": null
+  },
+  "alias:add-dr:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43421c00f0",
+   "out": null
+  },
+  "alias:add-dr:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43421e00f0",
+   "out": null
+  },
+  "alias:add-dr:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43421e00f0",
+   "out": null
+  },
+  "alias:add-dr:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43421e00f0",
+   "out": null
+  },
+  "alias:add-dr:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43421e00f0",
+   "out": null
+  },
+  "alias:add-sr1:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "out": null
+  },
+  "alias:add-sr1:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "out": null
+  },
+  "alias:add-sr1:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "out": null
+  },
+  "alias:add-sr1:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43611100f0",
+   "out": null
+  },
+  "alias:add-sr1:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43a11100f0",
+   "out": null
+  },
+  "alias:add-sr1:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43a11100f0",
+   "out": null
+  },
+  "alias:add-sr1:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43a11100f0",
+   "out": null
+  },
+  "alias:add-sr1:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43a11100f0",
+   "out": null
+  },
+  "alias:add-sr1:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43e11100f0",
+   "out": null
+  },
+  "alias:add-sr1:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43e11100f0",
+   "out": null
+  },
+  "alias:add-sr1:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43e11100f0",
+   "out": null
+  },
+  "alias:add-sr1:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43e11100f0",
+   "out": null
+  },
+  "alias:add-sr2:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43451000f0",
+   "out": null
+  },
+  "alias:add-sr2:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43451000f0",
+   "out": null
+  },
+  "alias:add-sr2:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43451000f0",
+   "out": null
+  },
+  "alias:add-sr2:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43451000f0",
+   "out": null
+  },
+  "alias:add-sr2:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43461000f0",
+   "out": null
+  },
+  "alias:add-sr2:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43461000f0",
+   "out": null
+  },
+  "alias:add-sr2:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43461000f0",
+   "out": null
+  },
+  "alias:add-sr2:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43461000f0",
+   "out": null
+  },
+  "alias:add-sr2:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43471000f0",
+   "out": null
+  },
+  "alias:add-sr2:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43471000f0",
+   "out": null
+  },
+  "alias:add-sr2:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43471000f0",
+   "out": null
+  },
+  "alias:add-sr2:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43471000f0",
+   "out": null
+  },
+  "alias:and-sr1:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43415100f0",
+   "out": null
+  },
+  "alias:and-sr1:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43415100f0",
+   "out": null
+  },
+  "alias:and-sr1:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43415100f0",
+   "out": null
+  },
+  "alias:and-sr1:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43415100f0",
+   "out": null
+  },
+  "alias:and-sr1:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43815100f0",
+   "out": null
+  },
+  "alias:and-sr1:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43815100f0",
+   "out": null
+  },
+  "alias:and-sr1:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43815100f0",
+   "out": null
+  },
+  "alias:and-sr1:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43815100f0",
+   "out": null
+  },
+  "alias:and-sr1:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43c15100f0",
+   "out": null
+  },
+  "alias:and-sr1:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43c15100f0",
+   "out": null
+  },
+  "alias:and-sr1:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43c15100f0",
+   "out": null
+  },
+  "alias:and-sr1:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43c15100f0",
+   "out": null
+  },
+  "alias:not-sr:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43409100f0",
+   "out": null
+  },
+  "alias:not-sr:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43409100f0",
+   "out": null
+  },
+  "alias:not-sr:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43409100f0",
+   "out": null
+  },
+  "alias:not-sr:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43409100f0",
+   "out": null
+  },
+  "alias:not-sr:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43809100f0",
+   "out": null
+  },
+  "alias:not-sr:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43809100f0",
+   "out": null
+  },
+  "alias:not-sr:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43809100f0",
+   "out": null
+  },
+  "alias:not-sr:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43809100f0",
+   "out": null
+  },
+  "alias:not-sr:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43c09100f0",
+   "out": null
+  },
+  "alias:not-sr:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43c09100f0",
+   "out": null
+  },
+  "alias:not-sr:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43c09100f0",
+   "out": null
+  },
+  "alias:not-sr:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43c09100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43418100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43418100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43418100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43418100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43818100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43818100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43818100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43818100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43c18100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43c18100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43c18100f0",
+   "out": null
+  },
+  "alias:cmp-sr1:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43c18100f0",
+   "out": null
+  },
+  "alias:mvr-dr:fp:lower": {
+   "exit": 0,
+   "eHex": "6f434caa00f0",
+   "out": null
+  },
+  "alias:mvr-dr:fp:upper": {
+   "exit": 0,
+   "eHex": "6f434caa00f0",
+   "out": null
+  },
+  "alias:mvr-dr:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f434caa00f0",
+   "out": null
+  },
+  "alias:mvr-dr:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f434caa00f0",
+   "out": null
+  },
+  "alias:mvr-dr:sp:lower": {
+   "exit": 0,
+   "eHex": "6f434cac00f0",
+   "out": null
+  },
+  "alias:mvr-dr:sp:upper": {
+   "exit": 0,
+   "eHex": "6f434cac00f0",
+   "out": null
+  },
+  "alias:mvr-dr:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f434cac00f0",
+   "out": null
+  },
+  "alias:mvr-dr:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f434cac00f0",
+   "out": null
+  },
+  "alias:mvr-dr:lr:lower": {
+   "exit": 0,
+   "eHex": "6f434cae00f0",
+   "out": null
+  },
+  "alias:mvr-dr:lr:upper": {
+   "exit": 0,
+   "eHex": "6f434cae00f0",
+   "out": null
+  },
+  "alias:mvr-dr:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f434cae00f0",
+   "out": null
+  },
+  "alias:mvr-dr:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f434cae00f0",
+   "out": null
+  },
+  "alias:mvr-sr:fp:lower": {
+   "exit": 0,
+   "eHex": "6f434ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:fp:upper": {
+   "exit": 0,
+   "eHex": "6f434ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f434ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f434ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:sp:lower": {
+   "exit": 0,
+   "eHex": "6f438ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:sp:upper": {
+   "exit": 0,
+   "eHex": "6f438ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f438ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f438ca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43cca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43cca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43cca300f0",
+   "out": null
+  },
+  "alias:mvr-sr:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43cca300f0",
+   "out": null
+  },
+  "alias:push:fp:lower": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0",
+   "out": null
+  },
+  "alias:push:fp:upper": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0",
+   "out": null
+  },
+  "alias:push:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0",
+   "out": null
+  },
+  "alias:push:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0",
+   "out": null
+  },
+  "alias:push:sp:lower": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0",
+   "out": null
+  },
+  "alias:push:sp:upper": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0",
+   "out": null
+  },
+  "alias:push:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0",
+   "out": null
+  },
+  "alias:push:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0",
+   "out": null
+  },
+  "alias:push:lr:lower": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0",
+   "out": null
+  },
+  "alias:push:lr:upper": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0",
+   "out": null
+  },
+  "alias:push:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0",
+   "out": null
+  },
+  "alias:push:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0",
+   "out": null
+  },
+  "alias:pop:fp:lower": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0",
+   "out": null
+  },
+  "alias:pop:fp:upper": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0",
+   "out": null
+  },
+  "alias:pop:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0",
+   "out": null
+  },
+  "alias:pop:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0",
+   "out": null
+  },
+  "alias:pop:sp:lower": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0",
+   "out": null
+  },
+  "alias:pop:sp:upper": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0",
+   "out": null
+  },
+  "alias:pop:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0",
+   "out": null
+  },
+  "alias:pop:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0",
+   "out": null
+  },
+  "alias:pop:lr:lower": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0",
+   "out": null
+  },
+  "alias:pop:lr:upper": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0",
+   "out": null
+  },
+  "alias:pop:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0",
+   "out": null
+  },
+  "alias:pop:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0",
+   "out": null
+  },
+  "alias:ldr-base:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43406100f0",
+   "out": null
+  },
+  "alias:ldr-base:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43406100f0",
+   "out": null
+  },
+  "alias:ldr-base:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43406100f0",
+   "out": null
+  },
+  "alias:ldr-base:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43406100f0",
+   "out": null
+  },
+  "alias:ldr-base:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43806100f0",
+   "out": null
+  },
+  "alias:ldr-base:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43806100f0",
+   "out": null
+  },
+  "alias:ldr-base:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43806100f0",
+   "out": null
+  },
+  "alias:ldr-base:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43806100f0",
+   "out": null
+  },
+  "alias:ldr-base:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43c06100f0",
+   "out": null
+  },
+  "alias:ldr-base:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43c06100f0",
+   "out": null
+  },
+  "alias:ldr-base:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43c06100f0",
+   "out": null
+  },
+  "alias:ldr-base:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43c06100f0",
+   "out": null
+  },
+  "alias:str-base:fp:lower": {
+   "exit": 0,
+   "eHex": "6f43407100f0",
+   "out": null
+  },
+  "alias:str-base:fp:upper": {
+   "exit": 0,
+   "eHex": "6f43407100f0",
+   "out": null
+  },
+  "alias:str-base:fp:mixed": {
+   "exit": 0,
+   "eHex": "6f43407100f0",
+   "out": null
+  },
+  "alias:str-base:fp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43407100f0",
+   "out": null
+  },
+  "alias:str-base:sp:lower": {
+   "exit": 0,
+   "eHex": "6f43807100f0",
+   "out": null
+  },
+  "alias:str-base:sp:upper": {
+   "exit": 0,
+   "eHex": "6f43807100f0",
+   "out": null
+  },
+  "alias:str-base:sp:mixed": {
+   "exit": 0,
+   "eHex": "6f43807100f0",
+   "out": null
+  },
+  "alias:str-base:sp:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43807100f0",
+   "out": null
+  },
+  "alias:str-base:lr:lower": {
+   "exit": 0,
+   "eHex": "6f43c07100f0",
+   "out": null
+  },
+  "alias:str-base:lr:upper": {
+   "exit": 0,
+   "eHex": "6f43c07100f0",
+   "out": null
+  },
+  "alias:str-base:lr:mixed": {
+   "exit": 0,
+   "eHex": "6f43c07100f0",
+   "out": null
+  },
+  "alias:str-base:lr:mixed-last": {
+   "exit": 0,
+   "eHex": "6f43c07100f0",
    "out": null
   }
  }

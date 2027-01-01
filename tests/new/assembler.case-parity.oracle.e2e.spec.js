@@ -1,10 +1,13 @@
 // tests/new/assembler.case-parity.oracle.e2e.spec.js
 //
 // Issue #1767: does lccjs treat letter case the way LCC 6.3 and LCC 6.5 do?
-// This file covers scope item 1, mnemonics: every one of the 61 in lccjs's instruction
-// table, each spelled lowercase (control), UPPERCASE and Mixed case (prove arms). The
-// other scope items (register names, aliases in Mixed case, directives, literal prefixes,
-// labels) are still to be added under issue #1767.
+// This file covers scope items 1 to 3:
+//   1. mnemonics: all 61 in lccjs's instruction table;
+//   2. register names r0-r7, in 12 register-slot forms;
+//   3. register aliases fp/sp/lr, in the same 12 forms.
+// Each is spelled lowercase (control) and UPPERCASE (prove). Mnemonics and aliases also get
+// Mixed case, first letter up (prove), and aliases get last-letter-up too (fP; prove).
+// Items 4-6 (directives, literal prefixes, labels) are still to be added under issue #1767.
 //
 // Each case is a small program (tests/helpers/caseParityCases.js) assembled and run
 // through each tool's CLI. Exit status and .e bytes are compared. Nothing here assumes
@@ -28,7 +31,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const { cfg } = require('../helpers/env');
 const { checkBanner } = require('../helpers/oracleVersion');
-const { MNEMONIC_SAMPLES, src } = require('../helpers/caseParityCases');
+const { MNEMONIC_SAMPLES, src, REGISTER_FORMS, REGISTER_NAMES, REGISTER_ALIASES, registerSrc } = require('../helpers/caseParityCases');
 
 const CLI = path.join(__dirname, '../../src/cli/lcc.js');
 const GOLDEN_ROOT = path.resolve(__dirname, '../goldens/case-parity');
@@ -36,12 +39,14 @@ const VERSIONS = ['6.3', '6.5'];
 const ORACLE_ENV = { '6.3': 'LCC_ORACLE_63', '6.5': 'LCC_ORACLE_65' };
 
 const mixed = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-// lower is the control; UPPER and Mixed are prove arms (Mixed is dropped where it equals
-// UPPER, as for the one-letter mnemonics m, r and s).
-function spellings(word) {
-  const out = [['lower', word.toLowerCase()], ['upper', word.toUpperCase()]];
-  if (mixed(word) !== word.toUpperCase()) out.push(['mixed', mixed(word)]);
-  return out;
+const mixedLast = (s) => s.slice(0, -1) + s.slice(-1).toUpperCase();
+// lower is the control; every other spelling is a prove arm. A spelling that equals one
+// already listed is dropped (e.g. Mixed for one-letter mnemonics, or for r5 = R5).
+function spellings(word, { last = false } = {}) {
+  const cands = [['lower', word.toLowerCase()], ['upper', word.toUpperCase()], ['mixed', mixed(word)]];
+  if (last) cands.push(['mixed-last', mixedLast(word)]);
+  const seen = new Set();
+  return cands.filter(([, w]) => (seen.has(w) ? false : (seen.add(w), true)));
 }
 
 const CASES = [];
@@ -50,6 +55,17 @@ for (const s of MNEMONIC_SAMPLES) {
     CASES.push({ id: `mnemonic:${s.m}:${spelling}`, group: 'mnemonic', item: s.m, spelling, word, src: src(s, word), input: s.input });
   }
 }
+for (const [group, names, opts] of [['register', REGISTER_NAMES, {}], ['alias', REGISTER_ALIASES, { last: true }]]) {
+  for (const f of REGISTER_FORMS) {
+    for (const name of names) {
+      for (const [spelling, word] of spellings(name, opts)) {
+        CASES.push({ id: `${group}:${f.form}:${name}:${spelling}`, group, item: `${f.form}:${name}`, spelling, word, src: registerSrc(f, word), input: '' });
+      }
+    }
+  }
+}
+const GROUPS = ['mnemonic', 'register', 'alias'];
+const PROVE_SPELLINGS = ['upper', 'mixed', 'mixed-last'];
 
 // ---------------------------------------------------------------- running a tool
 
@@ -101,7 +117,7 @@ const show = (r) => `exit ${r.exit}, .e ${r.eHex}`;
 
 const d = haveGoldens ? describe : describe.skip;
 
-d('case parity, mnemonics: what LCC 6.3 and 6.5 do (goldens, issue #1767)', () => {
+d('case parity: what LCC 6.3 and 6.5 do (goldens, issue #1767)', () => {
   test.each(VERSIONS)('LCC %s goldens: banner names the version and every case is there', (v) => {
     expect(GOLD[v].meta.banner).toMatch(new RegExp(`\\bVer ${v.replace('.', '\\.')}\\b`));
     expect(Object.keys(GOLD[v].results).sort()).toEqual(CASES.map((c) => c.id).sort());
@@ -120,22 +136,23 @@ d('case parity, mnemonics: what LCC 6.3 and 6.5 do (goldens, issue #1767)', () =
   });
 });
 
-d('case parity, mnemonics: lccjs against LCC 6.5 (issue #1767)', () => {
+d('case parity: lccjs against LCC 6.5 (issue #1767)', () => {
   let JS;
   beforeAll(() => {
     JS = Object.fromEntries(CASES.map((c) => [c.id, runCli(process.execPath, [CLI], c)]));
   });
 
-  const againstLcc = (spelling) => () => {
-    const diff = CASES.filter((c) => c.spelling === spelling)
+  const againstLcc = (group, spellingsWanted) => () => {
+    const diff = CASES.filter((c) => c.group === group && spellingsWanted.includes(c.spelling))
       .filter((c) => !same(JS[c.id], GOLD['6.5'].results[c.id]))
       .map((c) => `${c.id} (${c.word}): lccjs ${show(JS[c.id])}; LCC 6.5 ${show(GOLD['6.5'].results[c.id])}`);
     expect(diff).toEqual([]);
   };
 
-  test('control: every lowercase mnemonic matches LCC 6.5', againstLcc('lower'));
-  test('prove: every UPPERCASE mnemonic matches LCC 6.5', againstLcc('upper'));
-  test('prove: every Mixed-case mnemonic matches LCC 6.5', againstLcc('mixed'));
+  describe.each(GROUPS)('%s', (group) => {
+    test('control: every lowercase spelling matches LCC 6.5', againstLcc(group, ['lower']));
+    test('prove: every other spelling (UPPER, Mixed) matches LCC 6.5', againstLcc(group, PROVE_SPELLINGS));
+  });
 });
 
 module.exports = { CASES };

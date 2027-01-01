@@ -26,4 +26,25 @@ const MNEMONIC_SAMPLES = [
 const src = (sample, spelled) => [...sample.lines, ...TAIL]
   .map((l) => l.replace(/\bM\b/, spelled))
   .map((l) => (/^[A-Za-z_]\w*:/.test(l) ? l : ' ' + l)).join('\n') + '\n';
-module.exports = { MNEMONIC_SAMPLES, src };
+
+// Register-slot forms for scope items 2 and 3 (issue #1767); `X` marks the register slot.
+// The same 12 forms as issue #1748's test. No jumps, calls or input traps, so running the
+// program can't loop or block.
+const REGISTER_FORMS = [
+  { form: 'add-dr', tpl: 'add X, r1, r2' },
+  { form: 'add-sr1', tpl: 'add r0, X, 1' },
+  { form: 'add-sr2', tpl: 'add r0, r1, X' },
+  { form: 'and-sr1', tpl: 'and r0, X, r1' },
+  { form: 'not-sr', tpl: 'not r0, X' },
+  { form: 'cmp-sr1', tpl: 'cmp X, r1' },
+  { form: 'mvr-dr', tpl: 'mvr X, r1' },
+  { form: 'mvr-sr', tpl: 'mvr r1, X' },
+  { form: 'push', tpl: 'push X' },
+  { form: 'pop', tpl: 'pop X' },
+  { form: 'ldr-base', tpl: 'ldr r0, X, 0' },
+  { form: 'str-base', tpl: 'str r0, X, 0' },
+];
+const REGISTER_NAMES = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'];
+const REGISTER_ALIASES = ['fp', 'sp', 'lr'];
+const registerSrc = (form, reg) => ` ${form.tpl.replace('X', reg)}\n halt\n`;
+module.exports = { MNEMONIC_SAMPLES, src, REGISTER_FORMS, REGISTER_NAMES, REGISTER_ALIASES, registerSrc };
