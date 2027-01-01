@@ -130,7 +130,8 @@ class IInterpreter extends Interpreter {
    * that step's memory writes, at `snapshot[currentIteration + 1]` (overwriting
    * it after a backward step), then advances `currentIteration`. In efficient
    * mode only the last two entries are kept while `currentIteration` keeps
-   * counting, so rendering fails from the second step (issue #1758).
+   * counting, so `runInteractive`'s render reads those two slots, not
+   * `snapshot[currentIteration]` (issue #1758).
    */
   step() {
     // 1. Reset the per-step write log; storeMem() appends to it during execution.
@@ -618,9 +619,13 @@ class IInterpreter extends Interpreter {
     let newlineCount = 0;
 
     const render = () => {
-      const prevIdx = Math.max(0, this.currentIteration - 1);
+      // Efficient mode keeps only the last two entries (see step()), so read
+      // those two slots instead of indexing by currentIteration, as Charlie's
+      // interactive_lccjs does with stateUpdates(0, 1) (issue #1758).
+      const currIdx = this.efficientMode ? this.snapshot.length - 1 : this.currentIteration;
+      const prevIdx = Math.max(0, currIdx - 1);
       const prev = this.snapshot[prevIdx];
-      const curr = this.snapshot[this.currentIteration];
+      const curr = this.snapshot[currIdx];
       this.clearLines(newlineCount);
       newlineCount = this.displayInteractiveMode(prev, curr, sourceMap);
       if (!this.running) {
