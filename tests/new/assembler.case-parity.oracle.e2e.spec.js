@@ -8,8 +8,10 @@
 //
 // Each case is a small program (tests/helpers/caseParityCases.js) assembled and run
 // through each tool's CLI. Exit status and .e bytes are compared. Nothing here assumes
-// case-insensitivity: whatever LCC 6.3 and 6.5 do, including rejecting a spelling, is
-// the spec.
+// case-insensitivity. What LCC 6.3 and 6.5 do (including rejecting a spelling) is the
+// default expected result, not automatically the spec: where LCC's behavior looks like a
+// bug, a gap or is unclear (as with sext, issue #1713), it goes to its own concern ticket
+// and to Avi instead of being locked in here (issue #1767 correction comment).
 //
 // What LCC does is read from committed goldens (tests/goldens/case-parity/lcc-6.3 and
 // lcc-6.5). Golden refresh (needs both binaries; never runs in plain `pnpm exec jest`):
