@@ -1,0 +1,442 @@
+{
+ "meta": {
+  "version": "6.3",
+  "banner": "LCC Assemble/Link/Interpret/Debug Ver 6.3  Fri Jan  1 10:04:26 2027",
+  "cases": 108,
+  "capturedAt": "2027-01-01T15:04:26.443Z"
+ },
+ "results": {
+  "add-dr:fp": {
+   "exit": 0,
+   "eHex": "6f43421a00f0"
+  },
+  "add-dr:FP": {
+   "exit": 0,
+   "eHex": "6f43421a00f0"
+  },
+  "add-dr:R5": {
+   "exit": 0,
+   "eHex": "6f43421a00f0"
+  },
+  "add-dr:sp": {
+   "exit": 0,
+   "eHex": "6f43421c00f0"
+  },
+  "add-dr:SP": {
+   "exit": 0,
+   "eHex": "6f43421c00f0"
+  },
+  "add-dr:R6": {
+   "exit": 0,
+   "eHex": "6f43421c00f0"
+  },
+  "add-dr:lr": {
+   "exit": 0,
+   "eHex": "6f43421e00f0"
+  },
+  "add-dr:LR": {
+   "exit": 0,
+   "eHex": "6f43421e00f0"
+  },
+  "add-dr:R7": {
+   "exit": 0,
+   "eHex": "6f43421e00f0"
+  },
+  "add-sr1:fp": {
+   "exit": 0,
+   "eHex": "6f43611100f0"
+  },
+  "add-sr1:FP": {
+   "exit": 0,
+   "eHex": "6f43611100f0"
+  },
+  "add-sr1:R5": {
+   "exit": 0,
+   "eHex": "6f43611100f0"
+  },
+  "add-sr1:sp": {
+   "exit": 0,
+   "eHex": "6f43a11100f0"
+  },
+  "add-sr1:SP": {
+   "exit": 0,
+   "eHex": "6f43a11100f0"
+  },
+  "add-sr1:R6": {
+   "exit": 0,
+   "eHex": "6f43a11100f0"
+  },
+  "add-sr1:lr": {
+   "exit": 0,
+   "eHex": "6f43e11100f0"
+  },
+  "add-sr1:LR": {
+   "exit": 0,
+   "eHex": "6f43e11100f0"
+  },
+  "add-sr1:R7": {
+   "exit": 0,
+   "eHex": "6f43e11100f0"
+  },
+  "add-sr2:fp": {
+   "exit": 0,
+   "eHex": "6f43451000f0"
+  },
+  "add-sr2:FP": {
+   "exit": 0,
+   "eHex": "6f43451000f0"
+  },
+  "add-sr2:R5": {
+   "exit": 0,
+   "eHex": "6f43451000f0"
+  },
+  "add-sr2:sp": {
+   "exit": 0,
+   "eHex": "6f43461000f0"
+  },
+  "add-sr2:SP": {
+   "exit": 0,
+   "eHex": "6f43461000f0"
+  },
+  "add-sr2:R6": {
+   "exit": 0,
+   "eHex": "6f43461000f0"
+  },
+  "add-sr2:lr": {
+   "exit": 0,
+   "eHex": "6f43471000f0"
+  },
+  "add-sr2:LR": {
+   "exit": 0,
+   "eHex": "6f43471000f0"
+  },
+  "add-sr2:R7": {
+   "exit": 0,
+   "eHex": "6f43471000f0"
+  },
+  "and-sr1:fp": {
+   "exit": 0,
+   "eHex": "6f43415100f0"
+  },
+  "and-sr1:FP": {
+   "exit": 0,
+   "eHex": "6f43415100f0"
+  },
+  "and-sr1:R5": {
+   "exit": 0,
+   "eHex": "6f43415100f0"
+  },
+  "and-sr1:sp": {
+   "exit": 0,
+   "eHex": "6f43815100f0"
+  },
+  "and-sr1:SP": {
+   "exit": 0,
+   "eHex": "6f43815100f0"
+  },
+  "and-sr1:R6": {
+   "exit": 0,
+   "eHex": "6f43815100f0"
+  },
+  "and-sr1:lr": {
+   "exit": 0,
+   "eHex": "6f43c15100f0"
+  },
+  "and-sr1:LR": {
+   "exit": 0,
+   "eHex": "6f43c15100f0"
+  },
+  "and-sr1:R7": {
+   "exit": 0,
+   "eHex": "6f43c15100f0"
+  },
+  "not-sr:fp": {
+   "exit": 0,
+   "eHex": "6f43409100f0"
+  },
+  "not-sr:FP": {
+   "exit": 0,
+   "eHex": "6f43409100f0"
+  },
+  "not-sr:R5": {
+   "exit": 0,
+   "eHex": "6f43409100f0"
+  },
+  "not-sr:sp": {
+   "exit": 0,
+   "eHex": "6f43809100f0"
+  },
+  "not-sr:SP": {
+   "exit": 0,
+   "eHex": "6f43809100f0"
+  },
+  "not-sr:R6": {
+   "exit": 0,
+   "eHex": "6f43809100f0"
+  },
+  "not-sr:lr": {
+   "exit": 0,
+   "eHex": "6f43c09100f0"
+  },
+  "not-sr:LR": {
+   "exit": 0,
+   "eHex": "6f43c09100f0"
+  },
+  "not-sr:R7": {
+   "exit": 0,
+   "eHex": "6f43c09100f0"
+  },
+  "cmp-sr1:fp": {
+   "exit": 0,
+   "eHex": "6f43418100f0"
+  },
+  "cmp-sr1:FP": {
+   "exit": 0,
+   "eHex": "6f43418100f0"
+  },
+  "cmp-sr1:R5": {
+   "exit": 0,
+   "eHex": "6f43418100f0"
+  },
+  "cmp-sr1:sp": {
+   "exit": 0,
+   "eHex": "6f43818100f0"
+  },
+  "cmp-sr1:SP": {
+   "exit": 0,
+   "eHex": "6f43818100f0"
+  },
+  "cmp-sr1:R6": {
+   "exit": 0,
+   "eHex": "6f43818100f0"
+  },
+  "cmp-sr1:lr": {
+   "exit": 0,
+   "eHex": "6f43c18100f0"
+  },
+  "cmp-sr1:LR": {
+   "exit": 0,
+   "eHex": "6f43c18100f0"
+  },
+  "cmp-sr1:R7": {
+   "exit": 0,
+   "eHex": "6f43c18100f0"
+  },
+  "mvr-dr:fp": {
+   "exit": 0,
+   "eHex": "6f434caa00f0"
+  },
+  "mvr-dr:FP": {
+   "exit": 0,
+   "eHex": "6f434caa00f0"
+  },
+  "mvr-dr:R5": {
+   "exit": 0,
+   "eHex": "6f434caa00f0"
+  },
+  "mvr-dr:sp": {
+   "exit": 0,
+   "eHex": "6f434cac00f0"
+  },
+  "mvr-dr:SP": {
+   "exit": 0,
+   "eHex": "6f434cac00f0"
+  },
+  "mvr-dr:R6": {
+   "exit": 0,
+   "eHex": "6f434cac00f0"
+  },
+  "mvr-dr:lr": {
+   "exit": 0,
+   "eHex": "6f434cae00f0"
+  },
+  "mvr-dr:LR": {
+   "exit": 0,
+   "eHex": "6f434cae00f0"
+  },
+  "mvr-dr:R7": {
+   "exit": 0,
+   "eHex": "6f434cae00f0"
+  },
+  "mvr-sr:fp": {
+   "exit": 0,
+   "eHex": "6f434ca300f0"
+  },
+  "mvr-sr:FP": {
+   "exit": 0,
+   "eHex": "6f434ca300f0"
+  },
+  "mvr-sr:R5": {
+   "exit": 0,
+   "eHex": "6f434ca300f0"
+  },
+  "mvr-sr:sp": {
+   "exit": 0,
+   "eHex": "6f438ca300f0"
+  },
+  "mvr-sr:SP": {
+   "exit": 0,
+   "eHex": "6f438ca300f0"
+  },
+  "mvr-sr:R6": {
+   "exit": 0,
+   "eHex": "6f438ca300f0"
+  },
+  "mvr-sr:lr": {
+   "exit": 0,
+   "eHex": "6f43cca300f0"
+  },
+  "mvr-sr:LR": {
+   "exit": 0,
+   "eHex": "6f43cca300f0"
+  },
+  "mvr-sr:R7": {
+   "exit": 0,
+   "eHex": "6f43cca300f0"
+  },
+  "push:fp": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0"
+  },
+  "push:FP": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0"
+  },
+  "push:R5": {
+   "exit": 0,
+   "eHex": "6f4300aa00f0"
+  },
+  "push:sp": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0"
+  },
+  "push:SP": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0"
+  },
+  "push:R6": {
+   "exit": 0,
+   "eHex": "6f4300ac00f0"
+  },
+  "push:lr": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0"
+  },
+  "push:LR": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0"
+  },
+  "push:R7": {
+   "exit": 0,
+   "eHex": "6f4300ae00f0"
+  },
+  "pop:fp": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0"
+  },
+  "pop:FP": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0"
+  },
+  "pop:R5": {
+   "exit": 0,
+   "eHex": "6f4301aa00f0"
+  },
+  "pop:sp": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0"
+  },
+  "pop:SP": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0"
+  },
+  "pop:R6": {
+   "exit": 0,
+   "eHex": "6f4301ac00f0"
+  },
+  "pop:lr": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0"
+  },
+  "pop:LR": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0"
+  },
+  "pop:R7": {
+   "exit": 0,
+   "eHex": "6f4301ae00f0"
+  },
+  "ldr-base:fp": {
+   "exit": 0,
+   "eHex": "6f43406100f0"
+  },
+  "ldr-base:FP": {
+   "exit": 0,
+   "eHex": "6f43406100f0"
+  },
+  "ldr-base:R5": {
+   "exit": 0,
+   "eHex": "6f43406100f0"
+  },
+  "ldr-base:sp": {
+   "exit": 0,
+   "eHex": "6f43806100f0"
+  },
+  "ldr-base:SP": {
+   "exit": 0,
+   "eHex": "6f43806100f0"
+  },
+  "ldr-base:R6": {
+   "exit": 0,
+   "eHex": "6f43806100f0"
+  },
+  "ldr-base:lr": {
+   "exit": 0,
+   "eHex": "6f43c06100f0"
+  },
+  "ldr-base:LR": {
+   "exit": 0,
+   "eHex": "6f43c06100f0"
+  },
+  "ldr-base:R7": {
+   "exit": 0,
+   "eHex": "6f43c06100f0"
+  },
+  "str-base:fp": {
+   "exit": 0,
+   "eHex": "6f43407100f0"
+  },
+  "str-base:FP": {
+   "exit": 0,
+   "eHex": "6f43407100f0"
+  },
+  "str-base:R5": {
+   "exit": 0,
+   "eHex": "6f43407100f0"
+  },
+  "str-base:sp": {
+   "exit": 0,
+   "eHex": "6f43807100f0"
+  },
+  "str-base:SP": {
+   "exit": 0,
+   "eHex": "6f43807100f0"
+  },
+  "str-base:R6": {
+   "exit": 0,
+   "eHex": "6f43807100f0"
+  },
+  "str-base:lr": {
+   "exit": 0,
+   "eHex": "6f43c07100f0"
+  },
+  "str-base:LR": {
+   "exit": 0,
+   "eHex": "6f43c07100f0"
+  },
+  "str-base:R7": {
+   "exit": 0,
+   "eHex": "6f43c07100f0"
+  }
+ }
+}
